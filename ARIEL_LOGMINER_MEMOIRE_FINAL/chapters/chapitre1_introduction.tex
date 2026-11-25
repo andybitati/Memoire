@@ -45,6 +45,8 @@ L'\textbf{hétérogénéité} visée est celle des \textbf{formats} : journaux t
 
 Un \textbf{agent} est une entité logicielle dotée de capacités déclarées, d'un état propre, d'une mémoire et d'une \textbf{politique de décision locale}. Lorsqu'un objectif borné lui est confié, il évalue les tâches disponibles, propose leur exécution ou les refuse, exécute un traitement compatible, produit au besoin des sous-tâches et délègue celles qui exigent une autre capacité ; l'état de l'objectif est conservé pour permettre la reprise et l'audit. Un \textbf{worker} est l'unité d'exécution (processus ou thread) qui consomme une tâche transportée par le bus de messages ; il peut héberger un agent ou, dans l'architecture de référence B, opérer sans capacités déclarées ni politique de décision. L'\textbf{autonomie} se limite à prendre localement les décisions d'offre, de refus, d'exécution, de reprise et de délégation, dans des bornes fixées sur le nombre d'actions, de tentatives et de niveaux de sous-tâches ; l'objectif reste fourni par le système ou l'utilisateur.
 
+Dans ce mémoire, \textit{légère} qualifie une chaîne dont les fonctions essentielles s'exécutent sur une machine locale, sans grappe (section~\ref{sec:erreurs-topologies}), qui privilégie des modèles d'apprentissage classiques aux modèles profonds (chapitre~\ref{chap:etat-art}) et dont le transport distribué repose sur un Redis unique (section~\ref{sec:erreurs-topologies}) ; ce terme ne signifie pas « rapide ».
+
 La politique de décision repose sur une utilité à poids fixes,
 \[
 U = 0{,}30C + 0{,}20H + 0{,}20M + 0{,}15A + 0{,}10L + 0{,}05T,

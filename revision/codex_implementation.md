@@ -72,5 +72,20 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Contrôle PDF :** page PDF 71 (page imprimée 50) inspectée textuellement et visuellement ; formulations lisibles, sans chevauchement ni nouveau débordement.
 - **Artefacts :** `revision/claude_review.md` conserve la revue reçue ; les rendus temporaires ont été supprimés.
 - **Problèmes non résolus :** aucun pour T-02b. RS-1 reste bloqué.
-- **Commit prévu :** `T-02b : appliquer les réserves de la revue Claude`.
+- **Commit :** `d2099ee` — `T-02b : appliquer les réserves de la revue Claude`.
+
+## T-07 — Définition de « légère »
+
+- **Statut Codex :** `VERIFIED`.
+- **Fichier modifié :** `ARIEL_LOGMINER_MEMOIRE_FINAL/chapters/chapitre1_introduction.tex`.
+- **Correction :** ajout d'une phrase de 43 mots hors commandes LaTeX dans « Positionnement et définition opérationnelle des termes ».
+- **Définition et preuves :** exécution des fonctions essentielles sur une machine locale sans grappe et transport distribué par un Redis unique renvoient à `sec:erreurs-topologies` ; préférence pour les modèles d'apprentissage classiques plutôt que profonds renvoie à `chap:etat-art`.
+- **Réserve explicite :** la phrase précise que « légère » ne signifie pas « rapide » ; aucune revendication de performance et aucune valeur numérique n'ont été ajoutées.
+- **Intégrité scientifique :** titre, protocoles, mesures, critères, résultats et conclusions inchangés.
+- **Compilation :** cycle `pdflatex` → `bibtex build/main` → `pdflatex` ×2 réussi. PDF : 143 pages, 4 981 531 octets.
+- **Avertissements :** aucune référence/citation indéfinie, aucune demande de relance ; seul `Overfull \hbox (2.71071pt too wide)` à `chapters/annexes.tex:218`, préexistant.
+- **Contrôle PDF :** page PDF 24 (page imprimée 3) inspectée textuellement et visuellement ; les deux renvois à la section 2.7 et le renvoi au chapitre 1 sont résolus, la phrase est lisible et sans débordement.
+- **Artefacts :** `build/main.pdf` et `build/main.log` locaux ; rendu temporaire supprimé.
+- **Problèmes non résolus :** aucun pour T-07.
+- **Commit prévu :** `T-07 : définir le caractère léger de l'architecture`.
 

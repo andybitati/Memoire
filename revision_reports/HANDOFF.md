@@ -1,5 +1,9 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 — T-07 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-07 est `VERIFIED`. Une phrase de 43 mots définit « légère » par l'exécution locale sans grappe, l'emploi de modèles d'apprentissage classiques plutôt que profonds et un transport distribué reposant sur un Redis unique, avec renvois résolus à `sec:erreurs-topologies` et `chap:etat-art`. Elle précise que le terme ne signifie pas « rapide » et n'ajoute aucune valeur ni revendication de performance. Cycle complet réussi : PDF 143 pages (4 981 531 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 24 contrôlée visuellement. Prochaine tâche : T-08.
+
 ## Entrée du 2026-11-25 — T-02b REVUE CLAUDE TERMINÉE par Codex
 
 Sur `codex-revision-v2-implementation-20261125`, les réserves de `revision/claude_review.md` sont appliquées et vérifiées : le CIC est distingué du répertoire `MachineLearningCVE`, la liste DDoS/PortScan/Bot n'est plus ambiguë, le développement de VM est déplacé après le syntagme gras, et le vérificateur bibliographique fonctionne désormais depuis la racine du dépôt. Contrôles : 67 citations = 67 entrées dans le même ordre ; 0 acronyme non développé. Cycle complet réussi : PDF 143 pages (4 980 574 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 71 contrôlée visuellement. Aucun contenu scientifique modifié. Prochaine tâche : T-07.
