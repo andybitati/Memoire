@@ -27,5 +27,19 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Contrôle PDF :** inspection textuelle et visuelle des résumés FR/EN/Bokuse, de la première page de l'introduction et des pages de schémas du chapitre 3. Les expansions sont rendues, lisibles et sans chevauchement ; les fichiers image temporaires de contrôle ont été supprimés.
 - **Artefacts :** `revision/acronyms_first_use.md` est le rapport d'acceptation versionné ; `build/main.pdf` et `build/main.log` sont les artefacts locaux de compilation.
 - **Problèmes non résolus :** aucun pour T-02. La relecture linguistique générale du Bokuse reste hors périmètre et bloquée selon le protocole V2.
-- **Commit prévu :** `T-02 : développer les acronymes à leur première occurrence`.
+- **Commit :** `bf816d1` — `T-02 : développer les acronymes à leur première occurrence`.
+
+## T-03 — Relevé de ponctuation
+
+- **Statut Codex :** `VERIFIED`, sans correction du manuscrit.
+- **Fichiers contrôlés :** `ARIEL_LOGMINER_MEMOIRE_FINAL/main.tex` et `ARIEL_LOGMINER_MEMOIRE_FINAL/chapters/*.tex`.
+- **Relevé automatique :** recherche des doubles espaces en milieu de ligne, espaces avant virgule ou point, doubles points hors `\ldots`, doubles virgules, guillemets droits et lignes `\item`. Aucun défaut avéré n'a été trouvé.
+- **Faux positifs préservés :** les doubles espaces de `chapitre4_implementation.tex:99` et `:105` alignent un bloc de pseudocode ; les guillemets droits et `...` de `annexes.tex:10-16` appartiennent à un exemple JSON ; le `...` de `main.tex:417` est dans un commentaire. Les listes utilisent de façon cohérente points, points d'interrogation, ou points-virgules avec un point au dernier item.
+- **Corrections (avant → après) :** aucune. Le protocole demande de ne corriger que les fautes avérées ; aucun diff de ponctuation n'a donc été introduit.
+- **Compilation :** après un premier essai non probant lancé depuis `build/` (chemins relatifs introuvables, PDF incomplet de 21 pages immédiatement remplacé), le cycle d'acceptation a été repris depuis `ARIEL_LOGMINER_MEMOIRE_FINAL/` avec `-output-directory=build` : `pdflatex` → `bibtex build/main` → `pdflatex` ×2 réussi. PDF final : 143 pages, 4 996 242 octets.
+- **Avertissements :** aucune référence/citation indéfinie, aucune demande de relance ; seul `Overfull \hbox (2.71071pt too wide)` à `chapters/annexes.tex:218`, préexistant.
+- **Contrôle PDF :** `pdfinfo` confirme un PDF A4 de 143 pages, non chiffré, avec les métadonnées attendues. Comme le manuscrit n'a pas changé pendant T-03, aucun contrôle visuel différentiel supplémentaire n'était requis.
+- **Artefacts :** `ARIEL_LOGMINER_MEMOIRE_FINAL/build/main.pdf` et `build/main.log` (locaux, non versionnés).
+- **Problèmes non résolus :** aucun pour T-03.
+- **Commit prévu :** `T-03 : consigner le relevé de ponctuation`.
 
