@@ -13,5 +13,19 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Contrôle PDF :** inspection textuelle et visuelle de la première page de bibliographie (page PDF 137, page imprimée 116) : ordre `[1]` à `[11]`, petites capitales, DOI cliquables et présentation conservés.
 - **Écart à la spécification :** aucun. Le premier lancement depuis la racine a écrit des auxiliaires ignorés au mauvais emplacement ; le cycle d'acceptation a été repris intégralement depuis `build/`, avec BibTeX lancé depuis la racine sur `build/main` afin qu'il trouve le style local.
 - **Problèmes non résolus :** aucun pour T-01.
-- **Commit :** `T-01 : ordonner la bibliographie par première citation` (commit de la présente étape).
+- **Commit :** `a1f76ea` — `T-01 : ordonner la bibliographie par première citation`.
+
+## T-02 — Développement des acronymes à la première occurrence
+
+- **Statut Codex :** `VERIFIED`.
+- **Fichiers modifiés :** `ARIEL_LOGMINER_MEMOIRE_FINAL/main.tex` ; `chapters/chapitre1_introduction.tex` à `chapters/chapitre5_resultats.tex` ; nouveaux `revision/scripts/first_use_acronyms.py` et `revision/acronyms_first_use.md`.
+- **Résumé du diff :** ajouts parenthétiques uniquement aux premières occurrences concernées dans les résumés français, anglais et Bokuse, puis dans le corps du mémoire. Les identifiants internes (`EF1`–`EF9`, `QR`) et les noms propres de jeux de données (`BGL`, `CICIDS2017`, `HDFS`) sont explicitement exemptés. Le Bokuse n'a subi aucune réécriture linguistique : seules des formes anglaises/françaises entre parenthèses ont été ajoutées conformément à T-02.
+- **Preuves consultées :** `revision/scripts/first_use_acronyms.py` lit la table des acronymes, parcourt les trois résumés puis les chapitres dans l'ordre d'inclusion et régénère `revision/acronyms_first_use.md`. Le rapport final conclut à **0 première occurrence non développée**. `FIPA` et `CFP`, exigés par T-02 mais absents de la table historique, sont couverts par deux définitions complémentaires déclarées dans le script.
+- **Intégrité scientifique :** aucun score, protocole, critère, statut d'hypothèse, résultat ou conclusion n'a été modifié. Les valeurs TP/FP/TN/FN et les autres mesures sont inchangées ; seuls leurs sigles ont reçu une expansion textuelle.
+- **Compilation :** cycle `pdflatex` → `bibtex build/main` → `pdflatex` ×2 réussi. PDF : `ARIEL_LOGMINER_MEMOIRE_FINAL/build/main.pdf`, 143 pages, 4 996 022 octets. Aucune référence/citation indéfinie et aucune demande de relance dans le journal final.
+- **Avertissements :** seul `Overfull \hbox (2.71071pt too wide)` à `chapters/annexes.tex:218`, préexistant. Aucun nouvel avertissement de mise en page attribuable à T-02.
+- **Contrôle PDF :** inspection textuelle et visuelle des résumés FR/EN/Bokuse, de la première page de l'introduction et des pages de schémas du chapitre 3. Les expansions sont rendues, lisibles et sans chevauchement ; les fichiers image temporaires de contrôle ont été supprimés.
+- **Artefacts :** `revision/acronyms_first_use.md` est le rapport d'acceptation versionné ; `build/main.pdf` et `build/main.log` sont les artefacts locaux de compilation.
+- **Problèmes non résolus :** aucun pour T-02. La relecture linguistique générale du Bokuse reste hors périmètre et bloquée selon le protocole V2.
+- **Commit prévu :** `T-02 : développer les acronymes à leur première occurrence`.
 

@@ -282,7 +282,7 @@ Le prototype fonctionne de bout en bout. Ses adaptateurs lisent tous les formats
 
 Ces propriétés tiennent toutefois à des mécanismes simples. L'absence de doublon provient du magasin d'idempotence : privés de ce magasin, les agents dupliquent l'effet comme les autres architectures. Face à une table statique, Contract Net réduit les échecs, mais un répartiteur au moindre chargé, sans négociation, obtient les mêmes taux d'échec avec un meilleur débit dans un seul processus, et une capacité équivalente sur deux machines virtuelles. Sur ces machines, la politique d'attribution d'origine laisse la seconde inoccupée ; une attribution selon la charge porte la capacité à 1,25 fois la précédente, gain que la règle préenregistrée ne confirme pas, une tâche ayant échoué. Dans Contract Net, la mémoire de fiabilité ne réduit les échecs que lorsque l'agent préféré échoue presque toujours ; greffée sur un répartiteur centralisé, elle les réduit à tous les niveaux de défaillance simulés, ce qui attribue son effet à un compteur simple plutôt qu'à l'organisation en agents.
 
-En détection, les scores dépendent d'abord du protocole. Sur CICIDS2017, le F1 d'un Random Forest passe de $0{,}9951$ en séparation aléatoire à $0{,}4374$ lorsque le test porte sur une journée et des attaques absentes de l'entraînement. Lorsqu'un scénario d'attaque est tenu à l'écart, aucun modèle ne dépasse en F1 la prédiction systématiquement positive : l'hypothèse selon laquelle un modèle léger bat la meilleure règle simple est réfutée sous son critère préenregistré. Les modèles classent pourtant mieux que le hasard, mais leur seuil ne se transfère pas à une attaque inconnue.
+En détection, les scores dépendent d'abord du protocole. Sur CICIDS2017, le F1 (F1-score, moyenne harmonique entre précision et rappel) d'un Random Forest passe de $0{,}9951$ en séparation aléatoire à $0{,}4374$ lorsque le test porte sur une journée et des attaques absentes de l'entraînement. Lorsqu'un scénario d'attaque est tenu à l'écart, aucun modèle ne dépasse en F1 la prédiction systématiquement positive : l'hypothèse selon laquelle un modèle léger bat la meilleure règle simple est réfutée sous son critère préenregistré. Les modèles classent pourtant mieux que le hasard, mais leur seuil ne se transfère pas à une attaque inconnue.
 
 Ces résultats valent pour un prototype de laboratoire : chaque source est analysée séparément, les flux réseau ne remplissent que deux à quatre des sept champs réseau du schéma, faute d'adresses dans les exports, et la corrélation n'est évaluée que sur des scénarios synthétiques. La contribution est méthodologique et d'ingénierie : une chaîne traçable et une méthode qui attribue chaque propriété au mécanisme qui la produit. Dans les conditions testées, ce mécanisme est le plus souvent une solution simple, que l'organisation en agents embarque sans la rendre nécessaire.
 
@@ -307,7 +307,7 @@ The prototype works end to end. Its adapters read every tested format, its route
 
 These properties, however, come from simple mechanisms. The absence of duplicates comes from the idempotency store: deprived of it, the agents duplicate the effect like the other architectures. Compared with a static table, Contract Net reduces failures, but a least-loaded dispatcher, without negotiation, reaches the same failure rates with higher throughput within a single process, and an equivalent capacity on two virtual machines. On these machines, the original allocation policy leaves the second one idle; load-aware allocation raises capacity to 1.25 times its previous value, a gain the preregistered rule does not confirm because one task failed. Within Contract Net, reliability memory reduces failures only when the preferred agent almost always fails; grafted onto a centralized dispatcher, it reduces them at every simulated failure level, which attributes its effect to a simple counter rather than to the agent organization.
 
-In detection, scores depend first on the protocol. On CICIDS2017, the F1 of a Random Forest falls from $0.9951$ under a random split to $0.4374$ when the test covers a day and attacks absent from training. When an attack scenario is held out, no model exceeds the always-positive predictor in F1: the hypothesis that a lightweight model beats the best simple rule is refuted under its preregistered criterion. The models nonetheless rank better than chance, but their threshold does not transfer to an unseen attack.
+In detection, scores depend first on the protocol. On CICIDS2017, the F1 (F1 score, harmonic mean of precision and recall) of a Random Forest falls from $0.9951$ under a random split to $0.4374$ when the test covers a day and attacks absent from training. When an attack scenario is held out, no model exceeds the always-positive predictor in F1: the hypothesis that a lightweight model beats the best simple rule is refuted under its preregistered criterion. The models nonetheless rank better than chance, but their threshold does not transfer to an unseen attack.
 
 These results hold for a laboratory prototype: each source is analyzed separately, network flows fill only two to four of the seven network fields of the schema, since the exports carry no addresses, and correlation is evaluated only on synthetic scenarios. The contribution is methodological and in engineering: a traceable pipeline and a method that attributes each property to the mechanism producing it. Under the tested conditions, this mechanism is most often a simple solution, which the agent organization embeds without making it necessary.
 
@@ -339,14 +339,16 @@ Motuna ya monene ezali boye : makoki oyo architecture yango emonisaka
 ewuti na organisation ya ba agents (E1), to na ba mécanismes ya pete oyo
 yango esalelaka mpe organisation centralisée ekoki kozongela (E2) ?
 
-Ba scores etalelaka liboso protocole ya évaluation. Na CICIDS2017, F1 ya
+Ba scores etalelaka liboso protocole ya évaluation. Na CICIDS2017, F1
+(F1-score, moyenne harmonique entre précision et rappel) ya
 Random Forest ekiti uta $0{,}9951$ na séparation aléatoire kino
 $0{,}4374$ tango test esalemi na mokolo ya mitano (vendredi), nsima ya
 entraînement uta lundi kino jeudi ; na protocole oyo, modèle oyo eleki
 malamu, régression logistique, ekomi kaka $0{,}5566$. Na holdout corrigé
 par scénario, modèle moko te kati na mitano eleki prédiction tout
 positif na F1. Na yango, H4 eréfutami na critère préenregistré, atako ba
-modèles ekabolaka malamu koleka hasard (MCC, PR-AUC) ; seuil na yango
+modèles ekabolaka malamu koleka hasard (Matthews Correlation Coefficient,
+MCC ; Area Under the Precision--Recall Curve, PR-AUC) ; seuil na yango
 eleki te na attaque oyo emonanaki te na entraînement. Constat oyo ezongeli
 ba critiques oyo esilaki kobimisama.
 

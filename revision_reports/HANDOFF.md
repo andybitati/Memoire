@@ -1,5 +1,9 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 — T-02 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-02 est `VERIFIED`. Le script `revision/scripts/first_use_acronyms.py` parcourt les résumés FR/EN/Bokuse puis le corps du mémoire et régénère `revision/acronyms_first_use.md` ; le rapport final compte 0 première occurrence non développée. Les modifications de `main.tex` et des chapitres 1 à 5 se limitent aux expansions d'acronymes ; aucun score, protocole, critère, résultat ou statut scientifique n'a changé. Le Bokuse n'a reçu que les parenthèses anglaises/françaises explicitement demandées, sans réécriture linguistique. Le cycle complet produit un PDF de 143 pages (4 996 022 octets), sans référence/citation indéfinie, sans demande de relance et sans nouvel Overfull ; seul le 2,71071 pt préexistant subsiste. Résumés, introduction et schémas contrôlés visuellement. Détails dans `revision/codex_implementation.md`. Prochaine tâche : T-03. RS-1, T-11b et T-13 restent intouchés ; la relecture linguistique générale du Bokuse reste bloquée.
+
 ## Entrée du 2026-11-25 — T-01 V2 TERMINÉE par Codex
 
 Branche dédiée `codex-revision-v2-implementation-20261125`, créée depuis `revision/corrections-jury-finales` à `6758cdb` ; aucune fusion vers `main`. T-01 est `VERIFIED` : nouveau style `unsrt-fr-doi.bst` (copie du style historique sans tri), `main.tex` l'utilise, et `revision/scripts/verify_bibliography_order.py` confirme 67 citations = 67 entrées dans le même ordre (`nist80092`, `rfc5424`, `denning1987intrusion` en tête). Cycle complet réussi ; `build/main.pdf` compte 143 pages ; aucune référence/citation indéfinie, aucun nouvel Overfull, seul le 2,71071 pt préexistant subsiste. Première page de bibliographie contrôlée visuellement, DOI et format conservés. Détails dans `revision/codex_implementation.md`. Prochaine tâche : T-02. RS-1, T-11b, le Bokuse et T-13 restent intouchés.

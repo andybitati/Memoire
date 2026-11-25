@@ -20,7 +20,7 @@ Cette organisation améliore la reproductibilité des expériences, sans la rend
 
 \section{Adaptateurs multiformats}
 
-Les adaptateurs intégrés au prototype couvrent plusieurs familles : HDFS, BGL, journaux Linux/auth, événements Windows, exports Wazuh, flux réseau tabulaires, syslog, JSONL, CEF/LEEF ainsi qu'une fixture Apache. Malgré leurs différences, ces adaptateurs suivent une logique commune : lecture de la source, validation minimale, parsing, puis normalisation.
+Les adaptateurs intégrés au prototype couvrent plusieurs familles : HDFS, BGL, journaux Linux/auth, événements Windows, exports Wazuh, flux réseau tabulaires, syslog, JSONL (\textit{JSON Lines}), CEF (\textit{Common Event Format})/LEEF ainsi qu'une fixture Apache. Malgré leurs différences, ces adaptateurs suivent une logique commune : lecture de la source, validation minimale, parsing, puis normalisation.
 
 Une erreur rencontrée pendant cette chaîne n'est pas silencieusement ignorée. Elle est comptabilisée afin de distinguer les unités réellement traitées de celles qui n'ont pas pu traverser l'adaptateur.
 
@@ -92,7 +92,7 @@ Une valeur jamais observée, en particulier un template inconnu du parseur gelé
 
 Pour HDFS, dont les labels portent sur le bloc, les scores sont agrégés par \texttt{block\_id}. Trois agrégateurs sont comparés sur la validation : le maximum, la moyenne $R(b) = \frac{1}{|b|}\sum_{e \in b} r(e)$ et la proportion d'événements dont le score dépasse un seuil événementiel. Pour BGL, l'unité évaluée est l'événement lui-même : aucune fenêtre ni agrégation n'est appliquée.
 
-Le seuil $\theta$ est choisi sur la validation parmi les points de la courbe précision--rappel, en maximisant le F1 ; les ex æquo sont départagés par le FPR le plus faible, puis le MCC le plus élevé, puis le seuil le plus élevé. Une unité est déclarée anormale si son score est supérieur ou égal à $\theta$.
+Le seuil $\theta$ est choisi sur la validation parmi les points de la courbe précision--rappel, en maximisant le F1 ; les ex æquo sont départagés par le FPR (\textit{False Positive Rate} -- taux de faux positifs) le plus faible, puis le MCC le plus élevé, puis le seuil le plus élevé. Une unité est déclarée anormale si son score est supérieur ou égal à $\theta$.
 
 \begin{verbatim}
 Entrée : événements train/validation/test, état Drain3 gelé
@@ -144,7 +144,7 @@ Le tableau de bord sert avant tout à examiner les alertes, les incidents candid
 
 \section{Validation fonctionnelle}
 
-Les tests automatisés vérifient notamment les contrats, les transitions du protocole, le routage, les chemins de fallback et le replay idempotent. Le module du noyau multi-agent comprend onze scénarios, dont l'enchaînement de handlers, la persistance et le rechargement d'un objectif, la délégation effective par Contract Net, l'arrêt sur épuisement du budget et la reprise après augmentation explicite de ce budget. Ils sont complétés par les campagnes expérimentales, qui produisent des artefacts CSV et JSON destinés à l'analyse.
+Les tests automatisés vérifient notamment les contrats, les transitions du protocole, le routage, les chemins de fallback et le replay idempotent. Le module du noyau multi-agent comprend onze scénarios, dont l'enchaînement de handlers, la persistance et le rechargement d'un objectif, la délégation effective par Contract Net, l'arrêt sur épuisement du budget et la reprise après augmentation explicite de ce budget. Ils sont complétés par les campagnes expérimentales, qui produisent des artefacts CSV (\textit{Comma-Separated Values}) et JSON destinés à l'analyse.
 
 Il faut toutefois distinguer deux types de conclusion. Un test fonctionnel réussi montre qu'un chemin du code produit le comportement attendu dans les conditions prévues. Il ne démontre pas qu'une méthode est statistiquement meilleure qu'une autre. Cette seconde question nécessite un protocole expérimental et des métriques adaptées.
 
