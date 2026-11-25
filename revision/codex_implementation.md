@@ -164,3 +164,12 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Ruptures déclarées :** divergence H/M (anomalie candidate pour la règle, normale pour le modèle recommandé) ; lien incident → unité reconstruit par hôte, source et fenêtre, non tracé.
 - **Compilation :** cycle de référence ; 147 pages ; 0 référence ou citation indéfinie ; seul l'Overfull préexistant. Pages PDF 68 et 69 contrôlées en image (le tableau a été rendu flottant pour supprimer une demi-page blanche).
 - **Commit :** `T-10 : ajouter l'exemple tracé d'une unité`.
+
+## T-15 — Perspectives hiérarchisées (Claude)
+
+- **Statut :** `VERIFIED` (implémenté par Claude).
+- **Fichier :** `chapters/chapitre6_conclusion.tex`, section Perspectives : phrase d'annonce du classement, puis trois `\paragraph` (Consolidation scientifique ; Extension fonctionnelle ; Industrialisation), chacun ordonné par dépendance.
+- **Liste de contrôle (perspective d'origine → groupe) :** (1) négociation en exécution réellement distribuée, sous défaillances et à plus grande échelle → Consolidation ; (2) bénéfice de l'hétérogénéité par l'analyse conjointe, schéma ECS/OCSF → Extension ; (3) même chaîne avec et sans routage (H3) → Consolidation ; (4) corrélation sur incidents authentifiés → Consolidation ; (5) gouvernance avec candidats issus des retours de l'analyste → Extension ; (6) extension temporelle et open-set, BGL avec anomalies sur templates connus → Consolidation ; (7) règles pour les futures campagnes (données corrigées, seuils, règles fixées, test des chargeurs) → Consolidation, en tête car elle conditionne les autres ; (8) « Ces expériences ne garantissent pas un résultat favorable… » → conservée en fin de Consolidation ; (9) réplication, partition et basculement, chiffrement, contrôle d'accès, secrets, observabilité, et principe de traçabilité → Industrialisation. Couverture : 9/9 ; aucune perspective ajoutée ni retirée.
+- **Ajouts de forme :** phrase d'annonce du classement ; « Aucun de ces points n'est validé par le prototype » (industrialisation) ; ordre explicite (« d'abord… puis… ensuite… enfin ») ; « elle suppose d'abord une projection vers un schéma reconnu ». Choix de l'auditeur que l'auteur peut changer : la négociation distribuée classée en consolidation.
+- **Compilation :** cycle de référence ; 147 pages ; 0 indéfini ; seul l'Overfull préexistant. Page PDF 125 contrôlée en image.
+- **Commit :** `T-15 : hiérarchiser les perspectives`.

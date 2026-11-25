@@ -1,5 +1,12 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 (matin) — Reprise par Claude après l'arrêt de Codex (limite de débit)
+
+Branche `codex-revision-v2-implementation-20261125`. Codex s'est arrêté après avoir implémenté T-05 sans le commiter. Claude a relu et commité T-05 (`1ef28a4`, avec harmonisation des statuts des objectifs) et T-08b (`2892860`, citation de Hmimou et al. au singulier), puis implémenté T-06 (`7d6825d`, tableau de vérification EF1–EF9), T-09 (`a833db7`, matrice de positionnement, tableaux 3 et 5 en `\footnotesize`) et T-10 (`6a675f7`, exemple tracé de l'unité Windows 151, H contre M). PDF : 147 pages, aucune référence indéfinie.
+**Piège de compilation corrigé (à respecter) :** ne jamais compiler depuis la racine du dépôt ni depuis `build/`. Dans `ARIEL_LOGMINER_MEMOIRE_FINAL/` : `pdflatex -interaction=nonstopmode -output-directory=build main.tex`, puis `(cd build && bibtex --include-directory=.. main)`, puis pdflatex ×2. Des `.aux` périmés dans `chapters/` et `frontmatter/` faussaient les renvois et l'ordre BibTeX ; ils ont été déplacés hors du dépôt.
+**Piège d'outil :** dans le shell Bash de cet environnement, `\\` est réduit à `\`, même dans un heredoc entre apostrophes ; écrire le LaTeX avec l'outil d'édition, pas par script shell.
+Reste : T-15, T-16, T-14, T-11a, T-12 ; T-11b et RS-1 bloquées ; T-13 optionnelle ; T-17 en dernier.
+
 ## Entrée du 2026-11-25 — T-05 V2 TERMINÉE par Codex
 
 Sur `codex-revision-v2-implementation-20261125`, T-05 est `VERIFIED`. Le tableau 1 relie désormais OS1–OS5 aux QR, énoncés, mesures et preuves existantes ; R3 apparaît comme `OS5 (proposé)` avec `% A VALIDER`. Les objectifs sont numérotés OS1 à OS5 et leurs statuts, recopiés de la matrice de traçabilité sans changement scientifique, figurent après le tableau 26. Cycle complet réussi : PDF 144 pages (4 986 488 octets), aucune référence/citation indéfinie ni relance ; seul l'Overfull préexistant de 2,71071 pt subsiste, avec les messages de coupure de tables longues déjà connus. Pages PDF 27 et 122 contrôlées visuellement. Point restant : faire valider scientifiquement le rattachement R3 → OS5. Prochaine tâche : T-06.
