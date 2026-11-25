@@ -1,5 +1,9 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 (fin de journée) — Claude
+
+Branche `codex-revision-v2-implementation-20261125`, rien de poussé. Demandes de l'auteur traitées : (1) numérotation des références (le PDF lisait un `main.bbl` périmé ; compilation désormais sur place, PDF de référence `ARIEL_LOGMINER_MEMOIRE_FINAL/main.pdf`, [1] = NIST vérifié dans le PDF) ; (2) mentions de re-téléchargement, d'empreintes de fichiers et de tailles en octets retirées du § 4.5 et de l'annexe ; (3) paramètres des protocoles : tableau CICIDS2017 (`26a3b7a`, avec l'équilibrage 50/50 du test temporel désormais déclaré) et tableau HDFS/BGL/CSE-CIC-IDS2018 (`52c36ae`) ; (4) RS-1 : l'auteur a choisi la lecture B (`142cb2b`, phrase de transparence sous le tableau des statuts et note dans le tableau de correspondance). PDF : 146 pages, 0 indéfini. Restent : T-13 (optionnelle), T-17 (contrôle final), lacune 5 de `numerical_audit.md` (nombres d'exécutions d'E-H5 et d'E-MULTIVM-SATURATION-DIAG), relecture du Bokuse par un locuteur.
+
 ## Entrée du 2026-11-25 (matin) — Reprise par Claude après l'arrêt de Codex (limite de débit)
 
 Branche `codex-revision-v2-implementation-20261125`. Codex s'est arrêté après avoir implémenté T-05 sans le commiter. Claude a relu et commité T-05 (`1ef28a4`, avec harmonisation des statuts des objectifs) et T-08b (`2892860`, citation de Hmimou et al. au singulier), puis implémenté T-06 (`7d6825d`, tableau de vérification EF1–EF9), T-09 (`a833db7`, matrice de positionnement, tableaux 3 et 5 en `\footnotesize`) et T-10 (`6a675f7`, exemple tracé de l'unité Windows 151, H contre M). PDF : 147 pages, aucune référence indéfinie.

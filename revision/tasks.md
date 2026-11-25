@@ -41,14 +41,14 @@ T-01 vient en premier : il renumérote toutes les citations, et les tâches suiv
 | T-09 | VWK-13, 14, 15 | Haute | VERIFIED (`a833db7`, Claude ; revue de l'auteur souhaitée) | T-01 |
 | T-10 | VWK-17 / RS-3, RS-5 | Moyenne | VERIFIED (`6a675f7`, Claude) | — |
 | T-11a | VWK-18 (extraction) | Haute | VERIFIED (Claude, `revision/numerical_audit.md`) | — |
-| T-11b | VWK-18 (intégration) | Haute | BLOCKED (arbitrages du §3 de `numerical_audit.md`) | T-11a |
+| T-11b | VWK-18 (intégration) | Haute | VERIFIED (`26a3b7a` CICIDS2017, `52c36ae` HDFS/BGL/CSE-CIC) | T-11a |
 | T-15 | VWK-21 | Moyenne | VERIFIED (`e0f6457`, Claude) | — |
 | T-16 | VWK-22 | Basse | VERIFIED (`ce58489`, Claude) | T-15 |
 | T-14 | VWK-20 | Haute | VERIFIED (`f6ea739`, Claude) | T-05 |
 | T-12 | VWK-02, 03 | Haute | VERIFIED (`9543842`, Claude ; Bokuse aligné sans relecture par un locuteur) | T-14, T-16 |
 | T-13 | VWK-19 | Optionnelle | TODO | — |
 | T-17 | Contrôle final | Obligatoire | TODO | toutes |
-| RS-1 | Statut de H2 | Critique | BLOCKED (auteur) | — |
+| RS-1 | Statut de H2 | Critique | VERIFIED (`142cb2b`, lecture B choisie par l'auteur) | — |
 
 ---
 
