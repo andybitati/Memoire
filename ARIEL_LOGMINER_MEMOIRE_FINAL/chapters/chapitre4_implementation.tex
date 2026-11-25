@@ -71,6 +71,40 @@ La condition H utilise une logique heuristique. La condition M charge au contrai
 Pour chaque unité traitée, le pipeline enregistre la source, la voie empruntée, le statut final, la latence et l'utilisation éventuelle d'un fallback. Dans la campagne M, $1\,400$ unités sur $1\,401$ passent effectivement par une inférence de modèle. La fixture Apache constitue l'unique fallback. Aucun échec d'inférence n'est enregistré dans cet artefact.
 
 
+\subsection{Exemple tracé d'une unité}
+\label{sec:exemple-trace}
+
+Une même unité suit ici la chaîne dans les deux conditions de la campagne multi-source (section~\ref{sec:inference-e2e}, run \texttt{multisource\_cnp\_model\_inference\_20260911T003432Z}). Chaque valeur est extraite, sans ré-exécution, de la trace par unité et du journal des messages Contract Net de ce run, par le script \texttt{revision/scripts/extract\_e2e\_example.py}. L'exemple illustre la traçabilité ; il ne mesure pas la qualité de détection, cette source n'ayant pas de vérité terrain.
+
+\begin{enumerate}
+    \item \textbf{Unité brute.} Événement n°~151 de l'extrait Windows tiré de \texttt{data/samples/Application.evtx} : fournisseur \texttt{Microsoft-Windows-Perflib}, identifiant d'événement 1008, niveau 3, message « Service=BITS | Library=…\textbackslash bitsperf.dll | Win32Error=2 ». Le nom d'hôte et l'identifiant de l'utilisateur sont masqués ici.
+    \item \textbf{Adaptateur et représentation normalisée.} L'adaptateur EVTX remplit l'horodatage, l'hôte, l'utilisateur, la source, la sévérité (\texttt{WARNING}), l'événement (1008) et le message ; la catégorie, la sous-catégorie, le protocole et le port restent vides.
+    \item \textbf{Famille et routage.} Famille \texttt{windows} ; modèle recommandé \texttt{isolation\_forest\_windows\_local.joblib}.
+    \item \textbf{Négociation.} Le coordinateur émet un CFP portant une clé d'idempotence de la forme \texttt{<run>:<condition>:windows\_event:151}. \texttt{agent-network} refuse (\texttt{capability\_missing}) ; \texttt{agent-security} propose avec $U=0{,}842$ et \texttt{agent-system} avec $U=0{,}9796$ en condition H ($0{,}9763$ en M). Les composantes transmises confirment que $M$, $A$ et $L$ valent 1 (section~\ref{sec:spec-utilite}) : l'écart tient à la capacité déclarée ($0{,}94$ contre $0{,}89$), à la fiabilité historique ($0{,}993$ contre $0{,}5$) et à la latence. Suivent AWARD à \texttt{agent-system}, REJECT à \texttt{agent-security}, ACCEPT, RESULT et FEEDBACK, soit neuf messages par contrat.
+    \item \textbf{Traitement et décision.} Le tableau~\ref{tab:exemple-trace} compare les deux conditions.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Unité Windows n°~151 dans les deux conditions de la campagne multi-source.}
+\label{tab:exemple-trace}
+\footnotesize
+\begin{tabularx}{\textwidth}{p{0.24\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+ & \textbf{Condition H (heuristique)} & \textbf{Condition M (modèle réel)} \\
+\midrule
+Traitement exécuté & Règle \texttt{severity\_candidate\_rule} ; modèle non chargé (repli) & Isolation Forest chargé, empreinte \texttt{64f87318…} \\
+Règle de décision & Sévérité \texttt{WARNING} ou plus grave : candidate, score $0{,}65$ & Étiquette du modèle ; score $= -$\texttt{decision\_function} \\
+Résultat & Anomalie candidate & Normale (score $-0{,}0515$) \\
+Sortie persistée & Ligne de \texttt{…\_H\_candidate\_anomalies.csv}, avec \texttt{task\_id} & Aucune ligne dans \texttt{…\_M\_candidate\_anomalies.csv} \\
+Incident & \texttt{INC-000001} : 7 anomalies, même hôte et même source, en 0,8~s & --- \\
+Identifiants & \texttt{task\_id} \texttt{fb4c0717…} ; \texttt{contract\_id} \texttt{b6485e9b…} & \texttt{task\_id} \texttt{1f39007d…} ; \texttt{contract\_id} \texttt{afc86b0f…} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Deux ruptures bornent cet exemple. La même unité est une anomalie candidate pour la règle de sévérité, mais non pour le modèle que le routeur recommande : la décision dépend du traitement exécuté, et l'exemple ne dit pas lequel a raison. Ensuite, l'incident \texttt{INC-000001} ne liste que des identifiants d'événements Windows (1008, 1018, 1022, 1023), sans identifiant de tâche ni d'unité ; son lien avec l'unité n°~151 se reconstruit par l'hôte, la source et la fenêtre temporelle, non par une trace (section~\ref{sec:r1-lineage}).
+
 \section{Parsing HDFS et BGL}
 
 Le traitement de HDFS respecte une séparation préalable des données. Drain3 est ajusté à partir de la partie d'entraînement uniquement ; les templates et les séquences obtenus définissent alors la représentation utilisée par la suite. La validation sert au choix du seuil, puis l'état du parseur est gelé avant le test.
