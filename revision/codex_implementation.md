@@ -124,3 +124,21 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Problème :** T-08 écrivait « Des architectures multi-agents récentes fixent les rôles... » en ne citant qu'un seul travail (`hmimou2025multiagent`) : pluriel non soutenu.
 - **Correction :** `chapitre1_introduction.tex` l. 33 : « Une architecture multi-agents récente fixe les rôles de ses agents à la conception, sans comparer sa politique d'allocation à une alternative \cite{hmimou2025multiagent}. » Caractérisation identique au tableau 5 (« Rôles fixés à la conception ; aucune comparaison de la politique d'allocation »).
 - **Compilation :** voir T-05 (même cycle, 144 pages, sans référence indéfinie).
+
+## Correctif de la chaîne de compilation (Claude, 2026-11-25)
+
+- **Constat :** avec `-output-directory=build`, `build/main.aux` contient `\@input{chapters/<chapitre>.aux}`. pdflatex et BibTeX, lancés depuis `ARIEL_LOGMINER_MEMOIRE_FINAL/`, lisaient alors les `.aux` **périmés** de `chapters/` et `frontmatter/` dans le dossier source (créés à 02:24 par le premier essai de T-01 depuis la racine), au lieu de ceux de `build/chapters/`. Conséquences : (1) un nouveau `\label` restait indéfini (constaté avec `tab:verification-ef`) ; (2) BibTeX calculait l'ordre de première citation sur l'état du texte à 02:24, ce qui aurait été faux pour toute citation déplacée depuis (T-08 a ajouté `le2022logbased` dans la problématique).
+- **Correction :** les `.aux` périmés (non suivis, ignorés par `.gitignore`) ont été déplacés hors du dépôt (sauvegarde dans le scratchpad de session) ; BibTeX est désormais lancé depuis `build/` : `cd build && bibtex --include-directory=.. main`.
+- **Cycle de référence :** dans `ARIEL_LOGMINER_MEMOIRE_FINAL/` : `pdflatex -interaction=nonstopmode -output-directory=build main.tex` ; `(cd build && bibtex --include-directory=.. main)` ; puis `pdflatex` ×2 comme la première commande.
+- **Vérification :** `bibtex` sans erreur (`The style file: unsrt-fr-doi.bst`, `Database file #1: references.bib`) ; `verify_bibliography_order.py` : 67 citations = 67 entrées, ordre identique, `nist80092`, `rfc5424`, `denning1987intrusion` en tête. Ne plus lancer `pdflatex` depuis la racine du dépôt ni depuis `build/`.
+
+## T-06 — Vérification des exigences fonctionnelles (Claude)
+
+- **Statut :** `VERIFIED` (implémenté par Claude après l'arrêt de Codex).
+- **Fichiers modifiés :** `chapters/chapitre4_implementation.tex` (§ Validation fonctionnelle : paragraphe de renvoi + tableau `tab:verification-ef`, 9 lignes, colonnes ID / Critère d'acceptation / Preuve / Statut, note « Non testé ») ; `chapters/chapitre3_modele_propose.tex` l. 37 (phrase de renvoi après le tableau 6).
+- **Contenu :** repris de `revision/traceability_matrix.md` §5. Statuts : EF1, EF2, EF9 satisfaites dans le périmètre testé ; EF3, EF4, EF7 partiellement satisfaites ; EF5 satisfaite comme fonction ; EF6 satisfaite sur corpus synthétiques seulement ; EF8 vérifiée fonctionnellement.
+- **Vérifications préalables (§5 de la matrice) :** `data/processed/final_experiments_2026/correlation_synthetic_summary.json` existe ; la capture `dashboard_vue_ensemble.png` est légendée « Source : prototype local » et ne provient d'aucune campagne identifiée, ce que dit la note ; l'instantané `experiments/phase_final_scientific_consolidation/aggregated/multisource_cnp_model_api_dashboard_snapshot.json` existe.
+- **Cohérence :** R1 partielle ⇔ EF3 et EF7 partielles ; EF9 = R3 ; aucune valeur nouvelle (7 001/7 001, 20/20, 3/46, 1 400/1 401 déjà au chapitre 4).
+- **Compilation :** cycle de référence ci-dessus ; 145 pages ; 0 référence ou citation indéfinie ; seul l'Overfull préexistant de 2,71 pt. Page PDF 71 (tableau 9) contrôlée en image.
+- **Incident corrigé en cours de route :** une insertion par script avait réduit `\` en `\` et transformé `\ref` en retour chariot (l'outil shell réduit les barres obliques inverses doublées) ; corrigé et vérifié (aucun retour chariot isolé dans les `.tex` modifiés).
+- **Commit :** `T-06 : vérifier les exigences fonctionnelles`.

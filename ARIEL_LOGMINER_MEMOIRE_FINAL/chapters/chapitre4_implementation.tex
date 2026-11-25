@@ -148,6 +148,34 @@ Les tests automatisés vérifient notamment les contrats, les transitions du pro
 
 Il faut toutefois distinguer deux types de conclusion. Un test fonctionnel réussi montre qu'un chemin du code produit le comportement attendu dans les conditions prévues. Il ne démontre pas qu'une méthode est statistiquement meilleure qu'une autre. Cette seconde question nécessite un protocole expérimental et des métriques adaptées.
 
+Le tableau~\ref{tab:verification-ef} rattache chaque exigence fonctionnelle du tableau~\ref{tab:exigences-fonctionnelles} à son critère d'acceptation, à la preuve qui le vérifie et au statut obtenu. Une exigence est satisfaite lorsque le comportement spécifié est démontré dans les conditions prévues ; ce statut ne dit rien de la qualité prédictive, qui relève des hypothèses.
+
+\begin{table}[H]
+\centering
+\caption{Vérification des exigences fonctionnelles.}
+\label{tab:verification-ef}
+\footnotesize
+\begin{tabularx}{\textwidth}{p{0.05\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth}}
+\toprule
+\textbf{ID} & \textbf{Critère d'acceptation} & \textbf{Preuve} & \textbf{Statut} \\
+\midrule
+EF1 & Toute unité du protocole multiformat est lue sans erreur d'adaptateur. & Figure~\ref{fig:couverture-multiformat} ; $7\,001/7\,001$ unités. & Satisfaite dans le périmètre testé. \\
+EF2 & Les formats reconnus sont parsés ; un cas non pris en charge reçoit un statut explicite. & Figure~\ref{fig:couverture-multiformat} (repli Apache) ; figure~\ref{fig:routeur-open-set} (20/20 inconnus rejetés). & Satisfaite dans le périmètre testé$^{a}$. \\
+EF3 & Chaque source est émise dans le schéma commun, avec un remplissage mesuré par champ. & Section~\ref{sec:r1-lineage} ; adaptateur de flux (E-NORM-NETWORK-FLOWS). & Partiellement satisfaite. \\
+EF4 & Les sources inconnues sont rejetées et les sources acceptées correctement orientées. & Figure~\ref{fig:routeur-open-set} ; 3 faux rejets sur 46. & Partiellement satisfaite. \\
+EF5 & Une inférence réelle est exécutée pour chaque unité supportée, sans erreur. & Figure~\ref{fig:e2e-couverture-modeles} ; $1\,400/1\,401$, un repli. & Satisfaite comme fonction. \\
+EF6 & Le regroupement est mesuré face à des baselines sur un corpus de regroupement connu. & Section~\ref{sec:correlation-resultats}. & Satisfaite sur corpus synthétiques seulement. \\
+EF7 & Chaque résultat est rattachable à sa tâche, à son agent et à son unité. & Section~\ref{sec:r1-lineage} ; journal des messages Contract Net. & Partiellement satisfaite. \\
+EF8 & Les vues affichent les données produites par la chaîne. & Figure~\ref{fig:dashboard-vue-ensemble} ; instantané de l'API. & Vérifiée fonctionnellement. \\
+EF9 & Un candidat n'est promu qu'après comparaison au modèle courant (R3). & Section~\ref{sec:r3-cycle}. & Satisfaite dans le périmètre testé. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\raggedright\footnotesize
+$^{a}$ Pour les journaux texte, le rejet dépend en partie du parseur de format. Non testé : EF1, autres formats et flux continus ; EF3, conformité à ECS ou OCSF ; EF4, effet sur les exécutions incompatibles (H3) ; EF6, incidents réels ; EF7, lien entre incident et unité ; EF8, utilisabilité et effet sur l'analyste, la capture ne provenant pas d'une campagne identifiée ; EF9, candidats issus des retours de l'analyste.
+\end{table}
+
 Les manifestes conservent la provenance des jeux de données ainsi que l'unité d'analyse retenue pour chaque campagne. Dans le cas du routeur open-set, les contrôles évitent également d'interpréter le score heuristique comme une probabilité calibrée. De la même manière, les expériences distribuées distinguent le fonctionnement du transport Redis de la décision des agents.
 
 Chaque campagne possède un identifiant d'exécution et enregistre ses paramètres avec ses résultats ; les figures du chapitre suivant sont générées à partir de ces artefacts CSV ou JSON. La correspondance entre chaque résultat et ses preuves est donnée en annexe (tableau~\ref{tab:preuves-experimentales}).

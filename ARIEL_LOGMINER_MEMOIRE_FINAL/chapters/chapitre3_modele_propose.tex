@@ -34,7 +34,7 @@ EF9 & Mise à jour contrôlée & Comparer un modèle candidat au modèle courant
 \end{tabularx}
 \end{table}
 
-Ces fonctions ne relèvent pas du même type de preuve. Le parsing se vérifie par le nombre d'entrées effectivement transformées ; un classifieur exige des métriques de prédiction ; le bus de messages, des mesures d'acquittement et de reprise ; le tableau de bord, une vérification fonctionnelle qui ne constitue pas une étude d'utilisabilité.
+Leur vérification, critère d'acceptation et preuve compris, est donnée au tableau~\ref{tab:verification-ef}. Ces fonctions ne relèvent pas du même type de preuve. Le parsing se vérifie par le nombre d'entrées effectivement transformées ; un classifieur exige des métriques de prédiction ; le bus de messages, des mesures d'acquittement et de reprise ; le tableau de bord, une vérification fonctionnelle qui ne constitue pas une étude d'utilisabilité.
 
 Cinq exigences non fonctionnelles complètent ce tableau. La \textbf{modularité} donne à chaque composant une responsabilité principale identifiable. L'\textbf{auditabilité} impose que les traitements importants laissent des traces suffisantes pour reconstruire une décision ou diagnostiquer une erreur du pipeline. La \textbf{reproductibilité} relie chaque résultat aux données, paramètres, versions de modèles et artefacts qui l'ont produit. La \textbf{dégradation contrôlée} interdit qu'une source inconnue ou mal formée soit déclarée correctement traitée : le système signale l'erreur, emprunte une route de repli ou conserve les éléments disponibles. Enfin, la \textbf{sobriété opérationnelle} exige que les fonctions essentielles s'exécutent sur une machine locale, sans cluster.
 
