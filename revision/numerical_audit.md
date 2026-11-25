@@ -59,3 +59,19 @@ Légende des statuts : **V** = vérifiée dans l'artefact cité ; **M** = prése
 4. **BGL :** la stratégie de séparation (temporelle) et la taille d'entraînement (49 999) ne figurent que dans le manuscrit, pas dans l'artefact consulté.
 5. **E-H5-MEMORY-RELIABILITY et E-MULTIVM-SATURATION-DIAG :** nombres d'exécutions ou de tâches non relevés dans le registre ; à lire dans leurs `summary.json`.
 6. **Comparabilité :** les F1 des colonnes du tableau du §1 ne sont pas comparables entre eux (unités, prévalences et partitions différentes : 0,5 pour le temporel et la partie 1 de CSE-CIC ; 1,46 % pour HDFS ; 14,5 % pour BGL). Le futur tableau doit le dire.
+
+## 4. Mise à jour du 2026-11-25 — paramètres CICIDS2017 retrouvés et intégrés
+
+Les cellules **NR** des colonnes CICIDS2017 du §1 sont résolues :
+
+| Champ | Valeur | Source (V) |
+|---|---|---|
+| Séparation aléatoire : échantillonnage | Réserve équilibrée de 12 000 lignes par classe tirée de tous les fichiers (au plus 2 blocs de 100 000 lignes par fichier, soit les 200 000 premières lignes), graine de réserve 2026, puis découpage stratifié 2/3 – 1/3 par graine | `docs/memoire/final_experiments_2026/configs/cicids_final_protocol.json` (`sampling.random_control`, `chunksize`, `max_chunks_per_file`, `random_pool_seed`) |
+| Séparation aléatoire : effectifs | 16 000 / 8 000, prévalence 0,5 / 0,5, 78 variables, graines 42–46 | `data/processed/final_experiments_2026/cicids_random_multiseed_raw.csv` ; `phase_1/e1_random_stratified_seed42.json` |
+| Hyperparamètres (5 candidats) | RF : 100 arbres, profondeur 28, feuille ≥ 2, balanced ; ExtraTrees : 140, profondeur 32, feuille ≥ 2, balanced ; HGB : 120 itérations, taux 0,08, 31 feuilles, L2 0,05 ; LR : `StandardScaler`, lbfgs, 1 000 itérations, balanced ; SGD : log_loss, alpha 1e-4, 1 500 itérations, balanced | `scripts/evaluate_cicids_model_candidates.py` (`_candidate_models`), repris par `run_e_cicids_holdout_fix.py` |
+| Sélection des hyperparamètres | Aucune recherche : valeurs fixées dans la configuration | Même configuration |
+| Seuil | `predict` par défaut (0,5) | Docstring de `run_e_cicids_holdout_fix.py` |
+| Prétraitement | Colonnes numériques sauf Label, Flow ID, adresses, Timestamp, SimillarHTTP ; non-finis → 0 ; écrêtage ±1e12 ; `StandardScaler` ajusté sur l'entraînement | `cicids_final_protocol.json` (`features`) ; `evaluate_supervised_strict_splits._network_features` |
+| Version corrigée : variables | 77 (identifiants retirés) | `E-CICIDS-WTMC2021-HOLDOUT/run_metadata.json` |
+
+**Intégration dans le mémoire :** tableau `tab:cicids-parametres` (tableau 13) dans `sec:cicids-resultats`, avec la phrase qui déclare l'équilibrage 50/50 des tests aléatoire et temporel (lacune 1 du §3, résolue). Les lacunes 2 et 3 du §3 sont résolues. Restent les lacunes 4 et 5 (BGL ; nombres d'exécutions d'E-H5 et d'E-MULTIVM-SATURATION-DIAG) et l'intégration des autres jeux (T-11b).
