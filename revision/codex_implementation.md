@@ -190,3 +190,19 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Choix de condensation à valider par l'auteur :** QR5 résume HDFS et BGL par « une règle simple égale ou dépasse le détecteur » (HDFS : surprise moyenne des templates 0,8724 contre 0,8684 ; BGL : égalité avec la règle « sévérité absente de l'entraînement ») ; QR3 ne mentionne plus la correction de la liste de repli, qui reste dans `sec:e-cnp-moindre`.
 - **Compilation :** cycle de référence ; 147 pages ; 0 indéfini ; seul l'Overfull préexistant. Pages PDF 122 et 123 contrôlées en image.
 - **Commit :** `T-14 : structurer les réponses aux questions de recherche`.
+
+## T-12 — Résumés compacts FR, EN et Bokuse (Claude)
+
+- **Statut :** `VERIFIED` (implémenté par Claude). **Le Bokuse a été aligné par Claude, sur autorisation de l'auteur du 2026-11-25 ; ce n'est pas une relecture linguistique indépendante par un locuteur du lingala.**
+- **Fichier :** `ARIEL_LOGMINER_MEMOIRE_FINAL/main.tex` (trois résumés ; mots-clés inchangés).
+- **Structure (les six éléments et la phrase qui porte chacun) :** contexte et problème (« Les architectures multi-agents proposées pour analyser… sans que l'on sache si elles tiennent à l'organisation en agents ou à des mécanismes plus simples… ») ; objectif (« Ce mémoire a pour objectif de concevoir et d'évaluer… afin d'attribuer chaque propriété au mécanisme qui la produit ») ; méthodologie (« Chaque mécanisme est confronté, sur un ou deux hôtes, à une alternative plus simple, selon des protocoles versionnés avant leur exécution ») ; résultats (deuxième paragraphe, jusqu'à « Aucun avantage mesuré n'est donc propre à l'organisation en agents ») ; contribution (« La contribution est méthodologique et d'ingénierie… ») ; portée (« Ces résultats valent pour un prototype de laboratoire… »).
+- **Valeurs conservées (3, toutes déjà au chapitre 4 et dans l'ancien résumé) :** 2 % ; 0,9951 ; 0,4374. Supprimées du résumé, conservées dans le corps : 0,4 ms, 20 ms, 6 %, 1,25, deux à quatre champs sur sept.
+- **Contrôle automatique :** `revision/scripts/check_abstracts.py` → Résumé 298 mots, Abstract 275, Bokuse 291 (avant : 571, 527, ≈ 500) ; 7/7 réserves obligatoires présentes en FR et en EN. `first_use_acronyms.py` → 0 première occurrence non développée (F1 développé dans les trois résumés ; MCC et PR-AUC ne figurent plus dans le Bokuse).
+- **Bokuse :** réécrit à partir des tournures lingala existantes (phrases E1/E2, magasin d'idempotence, moindre charge, F1 CICIDS2017, H4 réfutée, « litomba », « eanalyser séparément ») ; tournures nouvelles à faire relire : « ekomamaki liboso ya komeka » (versionnés avant l'exécution), « Prototype esalaka mobimba », « résultat moko na moko ezongaka na unité na yango kaka ndambo », « Organisation ya ba agents ememi litomba moko te oyo emekami », « Ba résultats etali kaka prototype ya laboratoire ».
+- **H2 (RS-1) :** les résumés disent seulement que « la mémoire de fiabilité produit aussi son effet dans un répartiteur centralisé », formulation neutre qui reste vraie quelle que soit la décision de l'auteur.
+- **Compilation :** cycle de référence ; 144 pages (chaque résumé tient désormais sur une page) ; 0 indéfini ; ordre bibliographique vérifié ; seul l'Overfull préexistant. Page PDF 6 contrôlée en image.
+- **Commit :** `T-12 : condenser les résumés français, anglais et lingala`.
+
+## T-02c — Acronymes introduits par T-09 et T-10 (Claude)
+
+- `chapitre2_etat_art.tex` (matrice) : « Deux VM » → « Deux machines virtuelles » (VM n'était pas encore défini) ; `chapitre4_implementation.tex` (exemple tracé) : EVTX développé à sa première occurrence avec la formulation de la liste des acronymes. `revision/acronyms_first_use.md` régénéré : 0 première occurrence non développée.
