@@ -57,5 +57,20 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Contrôle PDF :** inspection textuelle et visuelle de la page PDF 69 (page imprimée 48), section 3.12 : « dix-sept tests » est présent, lisible et sans débordement.
 - **Artefacts :** `build/main.pdf`, `build/main.log` et la sortie pytest sont locaux ; les rendus de contrôle temporaires ont été supprimés.
 - **Problèmes non résolus :** aucun pour T-04.
-- **Commit prévu :** `T-04 : actualiser le nombre de tests multi-agents`.
+- **Commit :** `f45177e` — `T-04 : actualiser le nombre de tests multi-agents`.
+
+## T-02b — Correctifs issus de la revue Claude
+
+- **Statut Codex :** `VERIFIED`, en réponse à `revision/claude_review.md`.
+- **Fichiers modifiés :** `chapters/chapitre5_resultats.tex`, `chapters/chapitre3_modele_propose.tex`, `revision/scripts/verify_bibliography_order.py`, rapport régénéré `revision/acronyms_first_use.md`.
+- **Corrections demandées :** séparation explicite du CIC et du répertoire `MachineLearningCVE` ; liste d'attaques reformulée en « DDoS, pour Distributed Denial of Service ; PortScan ; Bot » ; développement de VM déplacé après le syntagme gras pour améliorer la lecture.
+- **Amélioration T-01 signalée par Claude :** les chemins par défaut du vérificateur bibliographique sont désormais résolus depuis l'emplacement du script. Exécuté depuis la racine du dépôt, il confirme 67 citations, 67 entrées et l'ordre `nist80092`, `rfc5424`, `denning1987intrusion`.
+- **Contrôle T-02 :** `first_use_acronyms.py` régénère le rapport avec **0 première occurrence non développée**.
+- **Intégrité scientifique :** sens, scores, protocoles, critères, résultats et conclusions inchangés ; seules deux ambiguïtés rédactionnelles et une disposition typographique sont corrigées.
+- **Compilation :** cycle `pdflatex` → `bibtex build/main` → `pdflatex` ×2 réussi. PDF : 143 pages, 4 980 574 octets.
+- **Avertissements :** aucune référence/citation indéfinie, aucune demande de relance ; seul `Overfull \hbox (2.71071pt too wide)` à `chapters/annexes.tex:218`, préexistant.
+- **Contrôle PDF :** page PDF 71 (page imprimée 50) inspectée textuellement et visuellement ; formulations lisibles, sans chevauchement ni nouveau débordement.
+- **Artefacts :** `revision/claude_review.md` conserve la revue reçue ; les rendus temporaires ont été supprimés.
+- **Problèmes non résolus :** aucun pour T-02b. RS-1 reste bloqué.
+- **Commit prévu :** `T-02b : appliquer les réserves de la revue Claude`.
 

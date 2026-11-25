@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vérifie que la bibliographie suit l'ordre de première citation de LaTeX."""
+"""Vérifie l'ordre bibliographique, quel que soit le répertoire courant."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from pathlib import Path
 CITATION_RE = re.compile(r"\\citation\{([^}]*)\}")
 INPUT_RE = re.compile(r"\\@input\{([^}]*)\}")
 BIBITEM_RE = re.compile(r"\\bibitem(?:\[[^]]*\])?\{([^}]*)\}")
+PROJECT_DIR = Path(__file__).resolve().parents[2] / "ARIEL_LOGMINER_MEMOIRE_FINAL"
 
 
 def citation_order(aux_path: Path) -> list[str]:
@@ -51,8 +52,8 @@ def bibliography_order(bbl_path: Path) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--aux", type=Path, default=Path("build/main.aux"))
-    parser.add_argument("--bbl", type=Path, default=Path("build/main.bbl"))
+    parser.add_argument("--aux", type=Path, default=PROJECT_DIR / "build/main.aux")
+    parser.add_argument("--bbl", type=Path, default=PROJECT_DIR / "build/main.bbl")
     args = parser.parse_args()
 
     citations = citation_order(args.aux)

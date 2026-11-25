@@ -1,5 +1,9 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 — T-02b REVUE CLAUDE TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, les réserves de `revision/claude_review.md` sont appliquées et vérifiées : le CIC est distingué du répertoire `MachineLearningCVE`, la liste DDoS/PortScan/Bot n'est plus ambiguë, le développement de VM est déplacé après le syntagme gras, et le vérificateur bibliographique fonctionne désormais depuis la racine du dépôt. Contrôles : 67 citations = 67 entrées dans le même ordre ; 0 acronyme non développé. Cycle complet réussi : PDF 143 pages (4 980 574 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 71 contrôlée visuellement. Aucun contenu scientifique modifié. Prochaine tâche : T-07.
+
 ## Entrée du 2026-11-25 — T-04 V2 TERMINÉE par Codex
 
 Sur `codex-revision-v2-implementation-20261125`, T-04 est `VERIFIED`. `tests/test_true_multi_agent.py` contient 17 tests : 7 initiaux, puis 1 Redis multi-VM, 3 objectifs bornés (ancien total 11), 3 re-CFP et 3 allocations dynamiques. La commande via l'environnement virtuel donne `17 passed, 1 warning in 4.45s` ; l'unique avertissement est une dépréciation `CallSpec2` du plugin tiers `anyio.pytest_plugin`. `chapitre4_implementation.tex:147` dit désormais « dix-sept tests » au lieu de « onze scénarios ». Cycle complet réussi : PDF 143 pages (4 996 239 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 69 contrôlée visuellement. Liste explicite et historique dans `revision/codex_implementation.md`. Prochaine tâche : T-07.
