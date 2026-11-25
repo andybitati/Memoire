@@ -173,3 +173,10 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Ajouts de forme :** phrase d'annonce du classement ; « Aucun de ces points n'est validé par le prototype » (industrialisation) ; ordre explicite (« d'abord… puis… ensuite… enfin ») ; « elle suppose d'abord une projection vers un schéma reconnu ». Choix de l'auditeur que l'auteur peut changer : la négociation distribuée classée en consolidation.
 - **Compilation :** cycle de référence ; 147 pages ; 0 indéfini ; seul l'Overfull préexistant. Page PDF 125 contrôlée en image.
 - **Commit :** `T-15 : hiérarchiser les perspectives`.
+
+## T-16 — Ce qui reste à démontrer (Claude)
+
+- **Statut :** `VERIFIED` (implémenté par Claude).
+- **Fichier :** `chapters/chapitre6_conclusion.tex`, dernière phrase de la conclusion générale (41 mots) : routage contre chaîne sans routage ; négociation sous défaillances et à plus grande échelle ; corrélation sur incidents authentifiés ; analyse conjointe des sources. Les quatre éléments reprennent les perspectives de T-15 ; aucun n'est nouveau.
+- **Compilation :** cycle de référence ; 147 pages ; 0 indéfini ; seul l'Overfull préexistant.
+- **Commit :** `T-16 : énoncer ce qui reste à démontrer`.
