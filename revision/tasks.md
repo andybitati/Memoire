@@ -30,22 +30,22 @@ T-01 vient en premier : il renumérote toutes les citations, et les tâches suiv
 
 | ID | Remarque | Priorité | Statut | Dépend de |
 |---|---|---|---|---|
-| T-01 | VWK-06 | Obligatoire | READY | — |
-| T-02 | VWK-07 | Obligatoire | READY | — |
-| T-03 | VWK-09 | Basse | READY | — |
-| T-04 | RS-4 | Basse | READY | — |
-| T-07 | VWK-01 / RS-2 | Moyenne | READY | — |
-| T-08 | VWK-08, VWK-10 | Moyenne | READY | T-01 |
-| T-05 | VWK-11 | Haute | READY | T-01 |
-| T-06 | VWK-16 | Haute | READY | — |
-| T-09 | VWK-13, 14, 15 | Haute | READY (revue Claude obligatoire) | T-01 |
-| T-10 | VWK-17 / RS-3, RS-5 | Moyenne | READY | — |
-| T-11a | VWK-18 (extraction) | Haute | READY | — |
-| T-11b | VWK-18 (intégration) | Haute | BLOCKED (revue de T-11a) | T-11a |
-| T-15 | VWK-21 | Moyenne | READY | — |
-| T-16 | VWK-22 | Basse | READY | T-15 |
-| T-14 | VWK-20 | Haute | READY | T-05 |
-| T-12 | VWK-02, 03 | Haute | READY pour FR/EN/Bokuse (autorisation auteur du 2026-11-25) | T-14, T-16 |
+| T-01 | VWK-06 | Obligatoire | REVIEWED (`a1f76ea`, Codex) | — |
+| T-02 | VWK-07 | Obligatoire | REVIEWED (`bf816d1`, `d2099ee` T-02b, `26969b3` T-02c) | — |
+| T-03 | VWK-09 | Basse | REVIEWED (`2875c1d`, aucune faute trouvée) | — |
+| T-04 | RS-4 | Basse | REVIEWED (`f45177e`) | — |
+| T-07 | VWK-01 / RS-2 | Moyenne | VERIFIED (`bcde9f8`, Codex) | — |
+| T-08 | VWK-08, VWK-10 | Moyenne | VERIFIED (`5b72730`, Codex ; correctif `2892860` T-08b, Claude) | T-01 |
+| T-05 | VWK-11 | Haute | VERIFIED (`1ef28a4`, Codex + finalisation Claude) | T-01 |
+| T-06 | VWK-16 | Haute | VERIFIED (`7d6825d`, Claude) | — |
+| T-09 | VWK-13, 14, 15 | Haute | VERIFIED (`a833db7`, Claude ; revue de l'auteur souhaitée) | T-01 |
+| T-10 | VWK-17 / RS-3, RS-5 | Moyenne | VERIFIED (`6a675f7`, Claude) | — |
+| T-11a | VWK-18 (extraction) | Haute | VERIFIED (Claude, `revision/numerical_audit.md`) | — |
+| T-11b | VWK-18 (intégration) | Haute | BLOCKED (arbitrages du §3 de `numerical_audit.md`) | T-11a |
+| T-15 | VWK-21 | Moyenne | VERIFIED (`e0f6457`, Claude) | — |
+| T-16 | VWK-22 | Basse | VERIFIED (`ce58489`, Claude) | T-15 |
+| T-14 | VWK-20 | Haute | VERIFIED (`f6ea739`, Claude) | T-05 |
+| T-12 | VWK-02, 03 | Haute | VERIFIED (`9543842`, Claude ; Bokuse aligné sans relecture par un locuteur) | T-14, T-16 |
 | T-13 | VWK-19 | Optionnelle | TODO | — |
 | T-17 | Contrôle final | Obligatoire | TODO | toutes |
 | RS-1 | Statut de H2 | Critique | BLOCKED (auteur) | — |
