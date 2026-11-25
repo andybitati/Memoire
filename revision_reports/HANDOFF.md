@@ -3,7 +3,7 @@
 ## Entrée du 2026-11-25 (soir) — T-17 terminé ; révision stylistique PROPOSÉE
 
 - **T-17 :** `revision/final_validation.md` (`4fa0c4e`). Compilation propre, 146 pages, 0 référence indéfinie ; comparaison avec la référence `3948922` ; aucune valeur scientifique perdue (`check_removed_numbers.py`) ; les 22 remarques de l'encadreur ont un statut final.
-- **Révision stylistique (demande de l'auteur) :** 21 propositions dans `revision/style_review.md`, **non appliquées**, en attente de validation entrée par entrée. Chaque texte initial est vérifié présent dans les sources (`revision/scripts/check_style_quotes.py`). Ce fichier sert aussi de mandat à tout autre agent chargé d'améliorer le style : il en reprend les règles (aucun chiffre ni critère modifié, réserves conservées, déclaration IA intouchée, **aucune tentative de contourner les détecteurs d'IA**).
+- **Révision stylistique (demande de l'auteur) :** 21 propositions dans `revision/style_review.md`, **appliquées toutes les 21** à la demande de l'auteur (voir l'en-tête du fichier pour les contrôles). Chaque texte initial est vérifié présent dans les sources (`revision/scripts/check_style_quotes.py`). Ce fichier sert aussi de mandat à tout autre agent chargé d'améliorer le style : il en reprend les règles (aucun chiffre ni critère modifié, réserves conservées, déclaration IA intouchée, **aucune tentative de contourner les détecteurs d'IA**).
 
 ## Entrée du 2026-11-25 (fin de journée) — Claude
 

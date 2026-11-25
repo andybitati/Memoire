@@ -1,6 +1,6 @@
 # Révision stylistique ciblée — propositions (non appliquées)
 
-**Auteur :** Claude, 2026-11-25. **Statut :** PROPOSÉ. Rien n'est appliqué au mémoire ; l'auteur valide entrée par entrée (accepter, refuser, modifier).
+**Auteur :** Claude, 2026-11-25. **Statut :** APPLIQUÉ (21/21) le 2026-11-25 à la demande de l'auteur (« procède à l'humanisation du texte »), interprétée comme l'application de ces propositions de lisibilité, sans viser les détecteurs d'IA. Seul écart : S-05 garde explicitement « la conservation des décisions » dans la chaîne (« de l'acquisition et du parsing jusqu'à la conservation des décisions, l'audit et la restitution à l'analyste »). Contrôles après application : compilation propre (146 pages, 0 indéfini), ordre bibliographique OK, réserves des QR 9/9 et des résumés 14/14, aucune nouvelle valeur perdue, 0 acronyme non développé, citations identiques et renvois conservés dans les quatre fichiers modifiés ; déclaration IA intacte.
 **Branche de référence :** `codex-revision-v2-implementation-20261125`, commit `4fa0c4e` ou suivant. Les numéros de ligne renvoient à cet état.
 
 ## Mandat et règles (à respecter par tout agent qui reprendra ce travail)

@@ -34,8 +34,8 @@ Gouvernance, interface & Promotion, tableau de bord & Essai à blanc ; deux cycl
 \end{table}
 
 Chaque mécanisme est implémenté, et la plupart sont testés ; aucun ne montre d'avantage
-général sur l'alternative simple qui lui est opposée. Les propriétés observées du prototype
-s'expliquent par des mécanismes simples qu'il embarque, et non par l'organisation en agents.
+général sur l'alternative simple qui lui est opposée, ce qui oriente la lecture des sections
+suivantes.
 
 \section{Du score isolé à la validité du protocole}
 
@@ -50,7 +50,7 @@ caractéristiques et d'étiquetage du corpus sont documentées
 scénario reste pourtant le même sur la version corrigée. Pour les journaux, Le et Zhang
 montrent que la sélection des données, le regroupement et le déséquilibre transforment
 l'évaluation des détecteurs \cite{le2022logbased}, et Histogram suit le principe de HBOS
-\cite{goldstein2012hbos}, dont la référence qui l'égale est une version réduite. Les
+\cite{goldstein2012hbos} ; la référence qui l'égale sur HDFS en est une version réduite. Les
 expériences de ce mémoire en fournissent une réplication sur quatre jeux, non une découverte
 théorique : chaque score doit être présenté avec son unité, sa partition et la meilleure
 règle simple évaluée sur le même test.
@@ -65,19 +65,19 @@ plus simple. Le gain observé face à la table statique provient de la prise en 
 charge : un répartiteur au moindre chargé, sans négociation, l'obtient aussi. Ce résultat
 était prévisible : affecter chaque tâche à la file la plus courte est une politique très
 efficace \cite{winston1977shortest}, et interroger seulement deux files tirées au hasard en
-conserve l'essentiel du bénéfice \cite{azar1999balanced,mitzenmacher2001power}. Le
-répartiteur lit toutefois l'état des agents sans coût de communication ni information
-périmée : sur deux machines virtuelles, sous des utilités égales et sans défaillance injectée,
-la négociation n'apporte pas davantage qu'un répartiteur qui lit la charge des agents dans Redis ;
-la comparaison sous défaillances, en exécution répartie, reste à faire.
+conserve l'essentiel du bénéfice \cite{azar1999balanced,mitzenmacher2001power}. Dans un
+seul processus, ce répartiteur lit toutefois l'état des agents sans coût de communication ni
+information périmée. Sur deux machines virtuelles, où il lit la charge des agents dans Redis,
+la négociation ne lui apporte pas davantage, sous des utilités égales et sans défaillance
+injectée ; la comparaison sous défaillances, en exécution répartie, reste à faire.
 
 \paragraph{Reprise et idempotence.}
 La reprise combine deux mécanismes : le transport conserve ou réattribue une tâche non
 acquittée, et le magasin d'idempotence empêche que la nouvelle tentative répète l'effet
 métier. Redis Streams documente une sémantique au moins une fois \cite{redis2026streams} ;
 Celery exige des tâches idempotentes lorsque l'acquittement est tardif
-\cite{celery2026tasks} ; Kafka rappelle que l'exactement-une-fois dépend du périmètre
-transactionnel \cite{kafka2026semantics}. L'ablation, dans les deux sens, confirme cette
+\cite{celery2026tasks} ; Kafka rappelle que la livraison « exactement une fois » dépend du
+périmètre transactionnel \cite{kafka2026semantics}. L'ablation, dans les deux sens, confirme cette
 séparation : l'idempotence n'est pas un bénéfice propre aux agents. La réattribution, elle,
 suppose un autre agent capable de traiter la tâche : dans la chaîne multi-source, où un seul
 agent sait traiter la plupart des types de tâches, la panne n'est reprise que pour une source
@@ -102,7 +102,7 @@ préservent ou améliorent la performance de bout en bout. Aucune campagne ne la
 l'évaluation de H3b suppose une affectation parfaite de la famille, et le routeur n'a pas été
 chaîné aux modèles spécialisés sur un corpus étiqueté. Ainsi décomposée, H3 n'est pas réfutée,
 mais une seule de ses trois propositions a été mise à l'épreuve, et elle n'est pas établie.
-L'énoncé initial était sans doute trop large pour être tranché par une seule campagne.
+L'énoncé initial réunissait trop de propositions pour être tranché par une seule campagne.
 
 \paragraph{Mémoire et gouvernance.}
 La mémoire persistante fournit un état aux décisions sans démontrer, par sa présence, une
@@ -111,8 +111,8 @@ même, le registre, l'essai à blanc et les chemins de promotion sont des brique
 validation MLOps : la littérature en exige des tests, une surveillance et des revues
 continues \cite{sculley2015debt,breck2017mltest,nist2023airmf}. Les cycles réalisés
 vérifient que la règle décide comme prévu et que chaque remplacement est réversible ; ils
-montrent aussi ses limites. Avec un seuil de 0,02, un modèle initial déjà à 0,99 ne peut
-plus être remplacé, si bien que le premier cycle n'exerce que le rejet ; dans le second, un
+montrent aussi ses limites. Avec un gain minimal exigé de 0,02, un modèle initial dont le F1 de
+validation atteint déjà 0,99 ne peut plus être remplacé, si bien que le premier cycle n'exerce que le rejet ; dans le second, un
 modèle promu peut faire obstacle à de meilleurs candidats, et la validation, tirée de la
 même distribution, ne prévient pas l'échec sur le scénario DDoS
 (section~\ref{sec:r3-cycle}). Une gouvernance en exploitation devrait donc évaluer les
