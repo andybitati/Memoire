@@ -180,3 +180,13 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Fichier :** `chapters/chapitre6_conclusion.tex`, dernière phrase de la conclusion générale (41 mots) : routage contre chaîne sans routage ; négociation sous défaillances et à plus grande échelle ; corrélation sur incidents authentifiés ; analyse conjointe des sources. Les quatre éléments reprennent les perspectives de T-15 ; aucun n'est nouveau.
 - **Compilation :** cycle de référence ; 147 pages ; 0 indéfini ; seul l'Overfull préexistant.
 - **Commit :** `T-16 : énoncer ce qui reste à démontrer`.
+
+## T-14 — Réponses aux QR synthétiques (Claude)
+
+- **Statut :** `VERIFIED` (implémenté par Claude).
+- **Fichier :** `chapters/chapitre6_conclusion.tex`, section « Réponse aux questions de recherche » : chaque QR a quatre rubriques à la ligne (*Réponse*, *Preuve* avec renvois et identifiants de campagne, *Portée*, *Statut*). Les détails chiffrés (55 à 72×, 0,4 ms, 1,95 %, 1,5 ms, 1,25, 2 520, p = 0,3/0,6) sont renvoyés au chapitre 4 et au tableau de statut.
+- **Contrôle automatique :** `revision/scripts/check_qr_answers.py` → QR1 96 mots, QR2 108, QR3 120, QR4 95, QR5 116 ; au plus deux valeurs numériques par QR (QR2 : 2 % et 6 % ; QR3 : p = 0,9) ; les 9 réserves obligatoires de la spécification sont présentes (OK 9/9).
+- **Statuts :** identiques au tableau 26 ; libellé de H2 inchangé (« soutenue conditionnellement dans Contract Net et généralement dans le répartiteur centralisé, non attribuable aux agents »), dans l'attente de RS-1.
+- **Choix de condensation à valider par l'auteur :** QR5 résume HDFS et BGL par « une règle simple égale ou dépasse le détecteur » (HDFS : surprise moyenne des templates 0,8724 contre 0,8684 ; BGL : égalité avec la règle « sévérité absente de l'entraînement ») ; QR3 ne mentionne plus la correction de la liste de repli, qui reste dans `sec:e-cnp-moindre`.
+- **Compilation :** cycle de référence ; 147 pages ; 0 indéfini ; seul l'Overfull préexistant. Pages PDF 122 et 123 contrôlées en image.
+- **Commit :** `T-14 : structurer les réponses aux questions de recherche`.
