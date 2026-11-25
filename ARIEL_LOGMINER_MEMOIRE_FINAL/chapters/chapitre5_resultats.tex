@@ -31,6 +31,30 @@ Corrélation & paire d'anomalies & Regroupement en incidents sur corpus synthét
 \end{tabularx}
 \end{table}
 
+Les paramètres de CICIDS2017 sont donnés avec ses résultats (tableau~\ref{tab:cicids-parametres}) ; ceux des trois autres jeux de détection figurent au tableau~\ref{tab:parametres-hdfs-bgl-csecic}, et le détail de HDFS en annexe (tableau~\ref{tab:hdfs-parametres-annexe}). Les hyperparamètres y sont fixés avant l'évaluation, sans recherche ; seuls le seuil et, pour HDFS, l'agrégateur sont choisis, et toujours sur la validation.
+
+\begin{table}[htbp]
+\centering
+\caption{Paramètres des protocoles HDFS, BGL et CSE-CIC-IDS2018.}
+\label{tab:parametres-hdfs-bgl-csecic}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth} *{3}{>{\raggedright\arraybackslash\hspace{0pt}}X}}
+\toprule
+ & \textbf{HDFS} & \textbf{BGL} & \textbf{CSE-CIC-IDS2018} \\
+\midrule
+Unité & Bloc (\texttt{block\_id}) & Événement & Flux \\
+Séparation & Blocs ordonnés par première apparition, 60/20/20 & Trois fenêtres chronologiques disjointes (juillet, septembre, novembre 2005), choisies sans les étiquettes & Entraînement le 15 février 2018, test le 16 \\
+Effectifs (train / validation / test) & $345\,036$ / $115\,012$ / $115\,013$ blocs ; parseur ajusté sur $6\,000$ blocs par graine & $49\,999$ / $17\,764$ / $19\,908$ événements & Échantillons équilibrés : $10\,000$ lignes par classe et par graine ; à la prévalence observée : $50\,000$ lignes d'entraînement, test sur un tirage de 15~\% de la journée \\
+Part des positifs & 3,2~\% / 3,5~\% / 1,5~\% & 0~\% / 45,7~\% / 14,5~\% & 50~\% (équilibré) ; 5,0~\% le 15, 57,1~\% le 16 (observée) \\
+Ajusté sur l'entraînement seul & Drain3 (similarité 0,4, profondeur 4), puis gelé & Drain3, mêmes paramètres, 7 templates, puis gelé ; statistiques de templates & Normalisation des modèles linéaires \\
+Modèles & Histogram (HBOS), score agrégé par bloc & Histogram (HBOS) sur template, source et sévérité & Random Forest (120 arbres, profondeur 28), régression logistique \\
+Seuil & \multicolumn{2}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.5\textwidth}}{Sur la validation : F1 maximal, puis taux de faux positifs minimal, MCC maximal et seuil le plus élevé} & 0,5, par défaut \\
+Graines & 42 à 46 & Une exécution & 42 à 46 \\
+Référence simple & Surprise moyenne des templates et autres règles de bloc & Template inconnu ; sévérité absente de l'entraînement & Port de destination seul \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{CICIDS2017 : influence du protocole}
 \label{sec:cicids-resultats}
 

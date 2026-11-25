@@ -219,3 +219,9 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Modifications :** `chapitre6_conclusion.tex`, paragraphe sous le tableau des statuts : le libellé a été choisi après l'exécution ; la règle préfixée d'E-H5 visait l'hypothèse initiale (mémoire + promotion) et concluait à « non tranchée » pour un gain à un seul niveau, faute d'avoir éprouvé la promotion ; cette composante est devenue R3 ; résultat inchangé. `annexes.tex`, tableau de correspondance, ligne H2 : mention de la règle préfixée et du libellé fixé après la scission.
 - **Inchangé :** aucun chiffre, aucun autre statut ; les résumés, déjà neutres sur H2, ne sont pas touchés.
 - **Compilation :** sur place ; 0 indéfini ; seul l'Overfull préexistant.
+
+## T-11b — Paramètres de HDFS, BGL et CSE-CIC-IDS2018 (Claude, 2026-11-25)
+
+- **Modification :** `chapitre5_resultats.tex`, « Cadre de lecture » : phrase de renvoi (CICIDS2017 → tableau dédié ; HDFS → annexe ; hyperparamètres fixés d'avance, seul le seuil et l'agrégateur HDFS choisis sur la validation) et tableau flottant `tab:parametres-hdfs-bgl-csecic` (unité, séparation, effectifs, part des positifs, éléments ajustés sur l'entraînement, modèles, seuil, graines, référence simple).
+- **Preuves :** `revision/numerical_audit.md` §5. Pourcentages recalculés (11 158 / 345 036 = 3,2 % ; 4 001 / 115 012 = 3,5 % ; 1 679 / 115 013 = 1,5 %).
+- **Compilation :** sur place ; 146 pages ; 0 indéfini ; seul l'Overfull préexistant. Pages PDF 72 et 73 contrôlées en image (tableau rendu flottant pour éviter une demi-page blanche).

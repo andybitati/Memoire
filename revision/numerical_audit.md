@@ -75,3 +75,15 @@ Les cellules **NR** des colonnes CICIDS2017 du §1 sont résolues :
 | Version corrigée : variables | 77 (identifiants retirés) | `E-CICIDS-WTMC2021-HOLDOUT/run_metadata.json` |
 
 **Intégration dans le mémoire :** tableau `tab:cicids-parametres` (tableau 13) dans `sec:cicids-resultats`, avec la phrase qui déclare l'équilibrage 50/50 des tests aléatoire et temporel (lacune 1 du §3, résolue). Les lacunes 2 et 3 du §3 sont résolues. Restent les lacunes 4 et 5 (BGL ; nombres d'exécutions d'E-H5 et d'E-MULTIVM-SATURATION-DIAG) et l'intégration des autres jeux (T-11b).
+
+## 5. Mise à jour du 2026-11-25 — HDFS, BGL et CSE-CIC-IDS2018 intégrés
+
+Tableau `tab:parametres-hdfs-bgl-csecic` ajouté dans le « Cadre de lecture » du chapitre 4, avec renvoi au tableau CICIDS2017 et à l'annexe HDFS (`tab:hdfs-parametres-annexe`, déjà complète).
+
+| Jeu | Valeurs nouvellement vérifiées | Source |
+|---|---|---|
+| BGL (lacune 4 résolue) | Trois fenêtres de lignes contiguës et disjointes, choisies sans les étiquettes (`selection_uses_labels = false`) : lignes 1 399 389–1 449 388 (3–4 juillet 2005), 3 313 574–3 333 573 (1er–3 septembre), 4 263 167–4 283 166 (22–25 novembre) ; 49 999 / 17 764 / 19 908 événements ; positifs 0 / 8 126 / 2 885 ; Drain3 0.9.11, similarité 0,4, profondeur 4, 100 enfants, ajusté sur l'entraînement seul, 7 templates, 0 mise à jour ; statistiques de templates sur l'entraînement normal ; seuil sur la validation (F1 max, puis FPR min, MCC max, seuil le plus élevé) | `data/processed/final_experiments_2026/phase_3/prepared/bgl_preparation.json` ; `phase_3/e3_strict_bgl_seed42_histogram.json` |
+| HDFS | Positifs par partition : 11 158 / 4 001 / 1 679 ; Drain3 0,4 / 4 / 100 ; agrégateur choisi sur la validation ; même règle de seuil | `agent2_hdfs_full_20261104T131314Z__result.json` ; annexe |
+| CSE-CIC-IDS2018 | Partie équilibrée : 10 000 lignes par classe et par graine, seuil 0,5 ; prévalence observée : tirage de Bernoulli à 15 % par journée (graines 7000/7001), 50 000 lignes d'entraînement, test = échantillon de la journée (157 366 lignes pour le 16) ; RF 120 arbres, profondeur 28, feuille ≥ 2, balanced ; LR `StandardScaler` + lbfgs, balanced ; `selection_on_test = False` | `agent4_csecic_shortcut_20261104T144738Z__result.json` |
+
+Il ne reste que la lacune 5 du §3 (nombres d'exécutions d'E-H5 et d'E-MULTIVM-SATURATION-DIAG), qui ne concerne pas les jeux de détection.
