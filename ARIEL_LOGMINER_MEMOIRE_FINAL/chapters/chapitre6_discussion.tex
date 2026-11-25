@@ -133,26 +133,13 @@ priorisation \cite{cuppens2002alert,valeur2004correlation}. Le mécanisme étudi
 fenêtre et égalité de clés, sans modèle causal ; une validation externe exigerait des
 incidents authentifiés, non utilisés pour concevoir les règles.
 
-\section{Nature de la contribution}
+\section{Apport au regard de l'état de l'art}
 \label{sec:nature-contribution}
 
-L'assemblage de l'ingestion, de la détection, de l'alerte et de la visualisation existe dans
-des cadres établis : Wazuh \cite{wazuh2026architecture}, Elastic Security
-\cite{elastic2026ecs,elastic2026security}, OpenSearch Security Analytics
-\cite{opensearch2026securityanalytics}, et, dans la recherche, LogAI et Loglizer
-\cite{cheng2023logai,he2016experience,logpai2026loglizer}. Ariel Logminer ne comble donc
-pas un vide entre algorithme et plateforme, et ne se compare à aucun de ces cadres.
+La place d'Ariel Logminer parmi les cadres existants a été établie au chapitre~\ref{chap:etat-art} (tableau~\ref{tab:matrice-positionnement}) et n'est pas reprise ici. Confrontés à l'état de l'art, les résultats se répartissent en trois groupes.
 
-Ce travail ne propose ni algorithme de détection, ni schéma de normalisation, ni protocole
-d'allocation nouveau. Il s'agit d'une étude expérimentale critique de l'intégration et de
-l'orchestration, menée sur un prototype construit à cette fin. Ses constats n'ont pas le même
-statut. Celui sur la détection réplique, sur les jeux étudiés, des critiques déjà publiées.
-Ceux sur la reprise, la négociation et la mémoire proviennent de comparaisons
-architecturales exécutées dans ce travail, ce qui en fait sa part propre ; leur issue reste
-conforme à ce que laissaient attendre la documentation des transports à remise au moins une
-fois et la théorie de l'équilibrage de charge, et le résultat sur la mémoire n'a pas
-d'équivalent direct dans les travaux cités. La nouveauté tient donc à la mesure de ces effets
-dans une même chaîne intégrée. La contribution est ainsi étroite : un banc instrumenté, des
-ablations qui attribuent chaque propriété observée à son mécanisme effectif, et des résultats
-négatifs documentés. Ce travail ne démontre ni la supériorité d'une architecture
-multi-agents, ni sa capacité à analyser conjointement des journaux système et réseau.
+\paragraph{Ce qui confirme des travaux antérieurs.} La dépendance des scores au protocole et à l'unité d'analyse, et l'échec des modèles face aux règles triviales sous séparation stricte, répliquent sur les jeux étudiés des critiques déjà publiées \cite{sommer2010outside,arp2022dos,engelen2021troubleshooting,le2022logbased}. L'absence de doublon due au magasin d'idempotence et l'équivalence entre le répartiteur au moindre chargé et la négociation sont conformes à ce que laissaient attendre la documentation des transports à remise au moins une fois \cite{kafka2026semantics,redis2026streams} et la théorie de l'équilibrage de charge \cite{winston1977shortest,azar1999balanced,mitzenmacher2001power}.
+
+\paragraph{Ce qui nuance.} Face à une table statique, Contract Net garde un avantage conditionnel : la négociation n'est pas inutile face à une affectation figée, mais son gain coïncide avec l'étalement dû au terme de charge et se retrouve dans le répartiteur seul (section~\ref{sec:e-cnp-moindre}). De même, le routeur rejette les sources inconnues, mais une partie de ce rejet revient au parseur de format, non à une décision indépendante.
+
+\paragraph{Ce qui est propre à ce travail.} Ces comparaisons architecturales ont été exécutées dans une même chaîne intégrée, ce qui en fait la part propre du travail ; le résultat sur la mémoire de fiabilité, gain conditionnel dans Contract Net et général dans un répartiteur centralisé, n'a pas d'équivalent direct dans les travaux cités. La contribution est ainsi étroite : un banc instrumenté, des ablations qui attribuent chaque propriété observée à son mécanisme effectif, et des résultats négatifs documentés. Ce travail ne démontre ni la supériorité d'une architecture multi-agents, ni sa capacité à analyser conjointement des journaux système et réseau.
