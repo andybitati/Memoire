@@ -1,5 +1,9 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 (nuit) — Fusion dans `main`
+
+À la demande de l'auteur, `codex-revision-v2-implementation-20261125` (33 commits, qui incluent `revision/corrections-jury-finales`) a été fusionnée dans `main` en `--no-ff` (`523bd6e`), sans conflit puisque `main` était resté à `3948922`. **Rien n'est poussé** : `main` est en avance de 34 commits sur `origin/main` ; le push reste une décision de l'auteur. Travailler désormais sur `main` ou sur une branche issue de `main`. PDF de référence : `ARIEL_LOGMINER_MEMOIRE_FINAL/main.pdf`, compilé sur place.
+
 ## Entrée du 2026-11-25 (soir) — T-17 terminé ; révision stylistique PROPOSÉE
 
 - **T-17 :** `revision/final_validation.md` (`4fa0c4e`). Compilation propre, 146 pages, 0 référence indéfinie ; comparaison avec la référence `3948922` ; aucune valeur scientifique perdue (`check_removed_numbers.py`) ; les 22 remarques de l'encadreur ont un statut final.
