@@ -1,16 +1,16 @@
-# Graph Report - TFE  (2026-11-12)
+# Graph Report - TFE  (2026-11-25)
 
 ## Corpus Check
-- 1546 files · ~3,800,659 words
+- 1566 files · ~3,841,382 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 10451 nodes · 16552 edges · 1219 communities (716 shown, 503 thin omitted)
+- 10701 nodes · 16812 edges · 1251 communities (745 shown, 506 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 791 edges (avg confidence: 0.61)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `89508fed`
+- Built from commit: `cc183889`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,7 +35,7 @@
 - web/dashboard/server.mjs
 - 2. Critique détaillée par axe
 - BaseNormalizer
-- MessageBus
+- AgentTask
 - src/logminer/parsers/windows_event.py
 - scripts/run_final_csecicids2018_lr_forensic.py
 - scripts/run_family_routing_ablation.py
@@ -47,7 +47,7 @@
 - 09_code_et_scripts_preuves/generate_memoire_assets.py
 - scripts/generate_memoire_assets.py
 - prepare_validation_dataset.py
-- add_sequence_window_features
+- ARIEL LOGMINER — PROTOCOLE DE RÉVISION SCIENTIFIQUE ET TECHNIQUE
 - hdfs.py
 - compare_standard_tools.py
 - scripts/run_intelligent_redis_campaign.py
@@ -77,7 +77,7 @@
 - dashboard/package.json
 - extract_pdf.py
 - run_intelligent_redis_endurance_campaign.py
-- datetime
+- relative
 - 09_code_et_scripts_preuves/benchmark_realtime_workflow.py
 - 09_code_et_scripts_preuves/resource_monitor.py
 - scripts/benchmark_realtime_workflow.py
@@ -126,7 +126,7 @@
 - V2 FastAPI
 - Synthese Des Resultats Pour Memoire Et Articles
 - Synthese Des Resultats Pour Memoire Et Articles
-- docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/pipeline.py
+- run_pipeline
 - 3. Inventaire vérifié
 - Etat Des Lieux Technique Face Au Document Directeur
 - Etat Des Lieux Technique Face Au Document Directeur
@@ -153,7 +153,7 @@
 - References A Mobiliser Par Chapitre
 - Reviewer 1
 - Entrainement Cloud Et Sauvegarde Des Modeles
-- relative
+- evaluate_groups
 - Protocole préenregistré — E-R1-LINEAGE
 - .merge-main-staging/src/logminer/api.py
 - ARIEL_LOGMINER_MEMOIRE_FINAL/revision_reports/generate_final_scientific_figures.py
@@ -226,7 +226,7 @@
 - CNP multi-source avec inférence réelle des modèles routés
 - Politique Des Images Et Figures
 - Memoire Logminer LaTeX Overleaf
-- main
+- .merge-main-staging/scripts/run_final_csecicids2018_lr_forensic.py
 - Incertitudes P0 fermées
 - _audit
 - État de la consolidation scientifique finale
@@ -384,7 +384,7 @@
 - 10_latex_overleaf/tables/table_fallback_corrupt_behavior.md
 - 10_latex_overleaf/tables/table_false_positives.md
 - Plan de refonte du mémoire Ariel Logminer : de 180 à environ 150 pages
-- .merge-main-staging/scripts/run_final_csecicids2018_lr_forensic.py
+- MessageBus
 - 10_latex_overleaf/tables/table_intelligent_agents_ablation.md
 - 10_latex_overleaf/tables/table_intelligent_agents_resources.md
 - 10_latex_overleaf/tables/table_operational_tool_comparison.md
@@ -414,7 +414,7 @@
 - memoire/tables/table_fail2ban_like_baseline.md
 - memoire/tables/table_fallback_corrupt_behavior.md
 - memoire/tables/table_false_positives.md
-- agent5_correlation_extended.py
+- datetime
 - LIVRABLE A — Resserrement de l'objet scientifique
 - memoire/tables/table_intelligent_agents_ablation.md
 - memoire/tables/table_intelligent_agents_resources.md
@@ -510,7 +510,7 @@
 - memoire_logminer_latex_overleaf/tables/table_wazuh_logminer_summary.md
 - Protocole préenregistré — E-H5-MEMORY-RELIABILITY
 - RedisMessageBus
-- run_lstm
+- 2. Fiches par remarque
 - Agents à déployer (un par problème soulevé)
 - drain_like_templates
 - Diagnostic scientifique et plan de correction du mémoire Ariel Logminer
@@ -530,7 +530,7 @@
 - .merge-main-staging/scripts/run_multisource_cnp_model_inference.py
 - correlate_anomalies
 - scripts/run_multisource_cnp_model_inference.py
-- RedisMessageBus
+- AgentMessage
 - Rapport final — transformation multi-agents d’Ariel Logminer
 - RedisContractNetTransport
 - run_pipeline
@@ -548,15 +548,15 @@
 - Article 1 - Conference IEEE
 - Article 1 - Conference IEEE
 - Analyse Critique - Reference Deep Learning For Anomaly Detection In Log Data
-- DataFrame
+- .merge-main-staging/src/logminer/agents/model_router.py
 - Analyse Critique - Reference Deep Learning For Anomaly Detection In Log Data
 - .merge-main-staging/scripts/build_cloud_training_dataset.py
 - .merge-main-staging/tests/test_final_scientific_consolidation.py
 - PHASE 13A — DATA TRACEABILITY REPORT
 - PHASE 13A — DATA TRACEABILITY REPORT
-- ContractNetCoordinator
+- NegotiationResult
 - .merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/run_family_routing_ablation.py
-- .merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/pipeline.py
+- run_pipeline
 - discover_logs
 - src/logminer/agents/collector_agent.py
 - TFE - Détection d'anomalies dans les journaux systèmes et réseaux
@@ -574,10 +574,10 @@
 - Synthese Des Resultats Pour Memoire Et Articles
 - .merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/generate_memoire_assets.py
 - Synthese Des Resultats Pour Memoire Et Articles
-- load_holdout
+- _candidate_models
 - .merge-main-staging/scripts/generate_memoire_assets.py
 - .merge-main-staging/scripts/prepare_validation_dataset.py
-- build_feature_frame
+- Tâches de révision — transfert Claude → Codex
 - Protocole préenregistré : E-CNP-RECFP-LEAST-LOADED
 - main
 - scripts/run_router_evaluation.py
@@ -595,7 +595,7 @@
 - Structure Detaillee Du Memoire
 - Structure Detaillee Du Memoire
 - Roadmap Alignee Sur Le Document Directeur
-- .merge-main-staging/src/logminer/agents/model_router.py
+- run_routed_detection
 - .merge-main-staging/scripts/compare_standard_tools.py
 - compare
 - .merge-main-staging/Stitch web/src/main.jsx
@@ -764,8 +764,8 @@
 - .merge-main-staging/scripts/launch_logminer_app.ps1
 - _normalise_chunk
 - csecic_shortcut_audit.py
-- scripts/verify_model_update_e2e.py
-- IdempotencyRecord
+- build_feature_frame
+- SQLiteIdempotencyStore
 - HANDOFF — Révision finale du mémoire Ariel Logminer
 - Contrat Des Messages Agents
 - Memoire
@@ -786,7 +786,7 @@
 - Campagne Agents Intelligents Multi-Taches
 - Campagne Redis Endurance 6h Agents Intelligents
 - enrich_sequence_windows
-- detect_anomalies
+- Propositions
 - Campagne Redis Endurance 6h Agents Intelligents
 - Campagne Redis Endurance 6h Agents Intelligents
 - Campagne Redis Longue Agents Intelligents
@@ -1074,7 +1074,7 @@
 - STATUS.md
 - csecic_print_summary.py
 - DATA_LICENSES.md
-- evaluate_split
+- ResourceSampler
 - LIVRABLE 1 — Intégrité factuelle et cohérence documentaire
 - ETAT_CHANTIER — révision académique du mémoire Ariel Logminer
 - Protocole préenregistré — E-R3-GOVERNANCE-CYCLE
@@ -1099,13 +1099,13 @@
 - src/logminer/parsers/syslog.py
 - analyse_diag.py
 - bgl_anomaly_family_map.py
-- analyse_dynamic.py
+- Matrice de traçabilité — objectifs, QR, exigences, hypothèses
 - Consignes communes à tous les agents du chantier (2026-11-05)
 - Registre des protocoles préenregistrés (chantier 2026-11-05)
-- evaluate_groups
+- detect_anomalies
 - Livrable 7 — Forme, style et coquilles
-- .merge-main-staging/scripts/train_model_update_candidate.py
-- run_ensemble
+- detect_anomalies
+- detect_anomalies
 - sensibilite_bonferroni.py
 - Chantier « Refonte 150 pages » — consignes communes (2026-11-05)
 - ETAT — chantier « Refonte 150 pages » (2026-11-05)
@@ -1117,13 +1117,45 @@
 - pertes_par_bras.py
 - recalcul_cicids_ponderation.py
 - make_cicids_protocol_figure.py
+- .merge-main-staging/src/logminer/parsers/hdfs.py
 - Protocole préenregistré : E-CICIDS-WTMC2021-ATTEMPTED-BENIGN
+- main
 - scripts/train_model_update_candidate.py
-- run_local_pipeline
+- Implémentation Codex — protocole de révision V2
 - supervisor_campaign
 - run_dynamic_arm.py
+- correlate_anomalies
 - run_supervisor_cycle
-- run_supervisor_cycle
+- add_sequence_window_features
+- first_use_acronyms.py
+- Series
+- evaluate_split
+- Revue Claude des tâches implémentées par Codex
+- drain_like_templates
+- enrich_sequence_windows
+- Audit numérique des protocoles — T-11a (extraction)
+- check_abstracts.py
+- check_qr_answers.py
+- extract_protocol_params.py
+- extract_e2e_example.py
+- acronyms_first_use.md
+- ModelResult
+- score_events
+- AgentMemory
+- run_e_r2_agents_no_store.py
+- Validation finale — T-17
+- analyse_dynamic.py
+- make_figure
+- .merge-main-staging/scripts/verify_model_update_e2e.py
+- .merge-main-staging/src/logminer/parsers/bgl.py
+- find_repetitions.py
+- finalize_cnp_endurance_artifacts.py
+- scripts/verify_model_update_e2e.py
+- run_ensemble
+- run_local_pipeline
+- check_removed_numbers.py
+- check_style_quotes.py
+- count_claims.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `RedisMessageBus` - 77 edges
@@ -1146,21 +1178,21 @@
   src/logminer/agents/redis_contract_net.py → .merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/bus.py
 - `RedisContractNetTransport` --uses--> `AgentMessage`  [INFERRED]
   src/logminer/agents/redis_contract_net.py → .merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/bus.py
-- `TrueMultiAgentTests` --uses--> `AgentMessage`  [INFERRED]
-  tests/test_true_multi_agent.py → .merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/bus.py
+- `RowCollector` --uses--> `AgentMessage`  [INFERRED]
+  tests/test_dataset_strengthening.py → .merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/bus.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (1219 total, 503 thin omitted)
+## Communities (1251 total, 506 thin omitted)
 
 ### Community 0 - "src/logminer/api.py"
 Cohesion: 0.18
 Nodes (33): alert_decision(), AlertDecisionRequest, collect_windows_privileged(), correlate(), CorrelateRequest, _count_rows(), detect(), DetectRequest (+25 more)
 
 ### Community 1 - "docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/api.py"
-Cohesion: 0.12
-Nodes (55): alert_decision(), AlertDecisionRequest, _audit(), collect_discover(), collect_windows_privileged(), correlate(), CorrelateRequest, _count_rows() (+47 more)
+Cohesion: 0.13
+Nodes (53): alert_decision(), AlertDecisionRequest, _audit(), collect_discover(), collect_windows_privileged(), correlate(), CorrelateRequest, _count_rows() (+45 more)
 
 ### Community 2 - "src/logminer/agents/supervisor_agent.py"
 Cohesion: 0.10
@@ -1179,8 +1211,8 @@ Cohesion: 0.07
 Nodes (70): AGENT_LABELS, agentFlowPanel(), agentName(), alertKey(), auditDecisions(), auditPanel(), captureFocusSelector(), createRealtimeSample() (+62 more)
 
 ### Community 6 - "src/logminer/agents/model_compare.py"
-Cohesion: 0.10
-Nodes (54): _add_selection_scores(), _anomaly_strength(), _clip_contamination(), compare_models(), _detect_label_column(), _event_sequence_signal(), _labels_from_column(), main() (+46 more)
+Cohesion: 0.12
+Nodes (48): _add_selection_scores(), _clip_contamination(), compare_models(), _detect_label_column(), _event_sequence_signal(), _labels_from_column(), main(), DataFrame (+40 more)
 
 ### Community 7 - "D. Modifications de texte proposées"
 Cohesion: 0.04
@@ -1196,7 +1228,7 @@ Nodes (16): correlate_anomalies(), _first_non_empty(), _incident_row(), main(), 
 
 ### Community 10 - "AgentMessage"
 Cohesion: 0.08
-Nodes (17): AgentMessage, filter_messages(), LocalMessageBus, Any, Path, Bus Redis Streams pour les runs FastAPI/agents distribues., Retourne un etat leger du Stream Redis., Cree un consumer group Redis Streams si necessaire. (+9 more)
+Nodes (20): AgentMessage, filter_messages(), LocalMessageBus, Any, Path, Bus de communication entre agents Logminer. La V1 conserve un bus JSONL local,…, Bus Redis Streams pour les runs FastAPI/agents distribues., Retourne un etat leger du Stream Redis. (+12 more)
 
 ### Community 11 - "file_detector.py"
 Cohesion: 0.08
@@ -1207,8 +1239,8 @@ Cohesion: 0.16
 Nodes (22): _active_column(), _first_alias(), _has_column(), _linux_auth_features(), _non_empty_ratio(), _positive_class_probability(), DataFrame, ndarray (+14 more)
 
 ### Community 13 - "docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/model_router.py"
-Cohesion: 0.06
-Nodes (70): correlate_anomalies(), _first_non_empty(), main(), _priority_details(), _priority_label(), DataFrame, LocalMessageBus, Path (+62 more)
+Cohesion: 0.12
+Nodes (36): _active_column(), _default_output(), _detect_linux_auth_model(), _detect_supervised_model(), _first_alias(), _has_column(), _infer_sep(), _linux_auth_features() (+28 more)
 
 ### Community 14 - "add_sequence_window_features"
 Cohesion: 0.23
@@ -1234,9 +1266,9 @@ Nodes (27): 1. Synthèse globale, 1. Synthèse globale : verdict, 2.1 Problémat
 Cohesion: 0.06
 Nodes (50): BaseNormalizer, Any, Classes de base pour la normalisation semantique des evenements., Interface minimale commune a tous les normaliseurs., categorize(), CategorizerNormalizer, Any, BaseNormalizer (+42 more)
 
-### Community 20 - "MessageBus"
-Cohesion: 0.04
-Nodes (62): MessageBus, Protocol, Contrat minimal partage par les bus JSONL et Redis., MessageBus, Protocol, Bus de communication entre agents Logminer. La V1 conserve un bus JSONL local,…, Contrat minimal partage par les bus JSONL et Redis., NegotiationResult (+54 more)
+### Community 20 - "AgentTask"
+Cohesion: 0.09
+Nodes (17): AgentTask, GoalState, MultiTaskIntelligentAgent, Any, Tache transportable entre agents ou workers., État persistant et borné d'un objectif poursuivi par un agent., Source de taches basee sur Redis Streams. Les taches sont stockees dans un…, Agent logiciel multi-taches avec politique de decision explicite. (+9 more)
 
 ### Community 21 - "src/logminer/parsers/windows_event.py"
 Cohesion: 0.10
@@ -1282,9 +1314,9 @@ Nodes (15): as_float(), Bar, bar_chart(), generate(), latest_existing(), line_ch
 Cohesion: 0.23
 Nodes (15): _bgl_label_to_binary(), _bgl_timestamp_to_iso(), _can_add(), _label_to_binary(), main(), prepare_bgl(), prepare_hdfs(), Path (+7 more)
 
-### Community 32 - "add_sequence_window_features"
-Cohesion: 0.09
-Nodes (34): enrich_sequence_windows(), main(), Path, Agent de fenetrage glissant pour HDFS/BGL. Il enrichit un CSV Logminer avec des…, Lit un CSV normalise, ajoute les features sequentielles et l'ecrit., build_templates(), _Cluster, drain3_templates() (+26 more)
+### Community 32 - "ARIEL LOGMINER — PROTOCOLE DE RÉVISION SCIENTIFIQUE ET TECHNIQUE"
+Cohesion: 0.04
+Nodes (44): 0. Mission et principes fondamentaux, 10. Contrat de collaboration Claude–Codex, 11. Critères d'acceptation finale, 1. Responsabilités des agents, 2. Phase zéro — Inventaire et audit préalable, 3.1 Matrice de traçabilité, 3.2 Intégrité des hypothèses, 3.3 Questions de recherche (+36 more)
 
 ### Community 33 - "hdfs.py"
 Cohesion: 0.47
@@ -1339,8 +1371,8 @@ Cohesion: 0.38
 Nodes (11): asset_report(), benchmark_rows(), false_positive_rows(), main(), number(), Path, Produit les preuves manquantes rapides pour le suivi technique du TFE. Sorties:…, read_csv() (+3 more)
 
 ### Community 46 - "ContractNetCoordinator"
-Cohesion: 0.16
-Nodes (10): ContractNetCoordinator, AgentMessage, AgentTask, Any, BidEvaluation, MessageBus, MultiTaskIntelligentAgent, Négocie, attribue et exécute une tâche selon un cycle CNP observable. Chaque… (+2 more)
+Cohesion: 0.15
+Nodes (12): ContractNetCoordinator, NegotiationResult, AgentMessage, AgentTask, Any, BidEvaluation, MessageBus, MultiTaskIntelligentAgent (+4 more)
 
 ### Community 47 - "Catalogue des figures scientifiques finales"
 Cohesion: 0.10
@@ -1402,9 +1434,9 @@ Nodes (7): extract_text(), find_default_pdf(), main(), Path, Extrait le texte d'
 Cohesion: 0.39
 Nodes (7): build_summary(), main(), merge_counts(), percentile(), Path, Campagne Redis longue par iterations bornees dans le temps. Ce pilote relance…, write_table()
 
-### Community 62 - "datetime"
-Cohesion: 0.07
-Nodes (30): datetime, append_ledger(), main(), percentile(), Path, Validation du Contract Net Logminer entre processus distincts via Redis., write_manifest(), append_completed() (+22 more)
+### Community 62 - "relative"
+Cohesion: 0.12
+Nodes (58): append_ledger(), descriptive(), ensure_phase_dirs(), git_commit(), load_config(), metrics_from_prediction(), Any, Path (+50 more)
 
 ### Community 63 - "09_code_et_scripts_preuves/benchmark_realtime_workflow.py"
 Cohesion: 0.43
@@ -1547,8 +1579,8 @@ Cohesion: 0.10
 Nodes (19): 10. Linux/auth local ou autre origine vérifiée, 11. Wazuh/Elastic local, 12. Données synthétiques, 13. Comparaisons de hashes, 14. Sources bibliographiques, 15. Informations toujours inconnues, 16. Formulations autorisées pour Luna, 17. Formulations interdites pour Luna (+11 more)
 
 ### Community 113 - ".merge-main-staging/src/logminer/agents/model_compare.py"
-Cohesion: 0.07
-Nodes (73): detect_baseline(), main(), DataFrame, Path, _rarity_score(), Detecteur baseline explicable pour l'objectif 2. Ce module sert de point de…, Produit un CSV d'anomalies candidates avec la baseline explicable., Retourne une colonne texte meme si elle est absente du CSV. (+65 more)
+Cohesion: 0.15
+Nodes (32): _add_selection_scores(), _clip_contamination(), compare_models(), _detect_label_column(), _labels_from_column(), main(), DataFrame, Path (+24 more)
 
 ### Community 114 - "tests/test_dataset_strengthening.py"
 Cohesion: 0.10
@@ -1586,9 +1618,9 @@ Nodes (15): Ablation Du Routage Familial, Benchmark Quasi Temps Reel, Campagne P
 Cohesion: 0.12
 Nodes (15): Ablation Du Routage Familial, Benchmark Quasi Temps Reel, Campagne Parallele CPU/RAM, Campagne Redis Agents Intelligents, Captures Dashboard A Produire, Comparaison Qualitative Avec Outils Standards, Contribution A Mettre En Avant, Figures Generees (+7 more)
 
-### Community 124 - "docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/pipeline.py"
-Cohesion: 0.12
-Nodes (17): _default_output_name(), detect_kind(), _ensure_dir(), iter_files(), _load_parser(), _looks_like_pcap(), Pipeline de pretraitement Logminer. Role dans le memoire: Ce fichier represente…, Cree un dossier s'il n'existe pas deja. (+9 more)
+### Community 124 - "run_pipeline"
+Cohesion: 0.13
+Nodes (19): _default_output_name(), detect_kind(), _ensure_dir(), iter_files(), _load_parser(), _looks_like_pcap(), Pipeline de pretraitement Logminer. Role dans le memoire: Ce fichier represente…, Cree un dossier s'il n'existe pas deja. (+11 more)
 
 ### Community 125 - "3. Inventaire vérifié"
 Cohesion: 0.13
@@ -1603,8 +1635,8 @@ Cohesion: 0.13
 Nodes (14): Etat Des Lieux Technique Face Au Document Directeur, Exigences Techniques Actuellement Satisfaites, Exigences Techniques Encore Partiellement Couvertes, Integration Redis Streams Dans Le Memoire, Objectif 1 - Logs, Parsing Et Normalisation, Objectif 2 - Techniques De Detection D'Anomalies, Objectif 3 - Architecture Multi-Agents Distribuee, Objectif 4 - Modeles IA Legers Et Quasi Temps Reel (+6 more)
 
 ### Community 129 - ".merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/model_router.py"
-Cohesion: 0.06
-Nodes (70): correlate_anomalies(), _first_non_empty(), main(), _priority_details(), _priority_label(), DataFrame, LocalMessageBus, Path (+62 more)
+Cohesion: 0.12
+Nodes (36): _active_column(), _default_output(), _detect_linux_auth_model(), _detect_supervised_model(), _first_alias(), _has_column(), _infer_sep(), _linux_auth_features() (+28 more)
 
 ### Community 130 - "scripts/evaluate_supervised_strict_splits.py"
 Cohesion: 0.20
@@ -1686,17 +1718,17 @@ Nodes (12): Ablation Conceptuelle, Complexite Et Passage A L'echelle, Correlatio
 Cohesion: 0.15
 Nodes (12): Convention De Nommage, Entrainement Cloud Et Sauvegarde Des Modeles, Entrainement Cloud Reseau, Entrainement Par Famille De Logs, Entrainement Sur Le Cloud, Inference Locale, Pourquoi Joblib, Resultats Colab Du 29/05/2026 (+4 more)
 
-### Community 151 - "relative"
-Cohesion: 0.10
-Nodes (64): append_ledger(), descriptive(), ensure_phase_dirs(), git_commit(), load_config(), metrics_from_prediction(), Any, Path (+56 more)
+### Community 151 - "evaluate_groups"
+Cohesion: 0.33
+Nodes (7): evaluate_groups(), group_masks(), make_figures(), Any, ndarray, Path, test_bgl_groups_are_exhaustive_and_disjoint()
 
 ### Community 152 - "Protocole préenregistré — E-R1-LINEAGE"
 Cohesion: 0.17
 Nodes (11): Commande après commit, Conséquences préfixées, Décision, Partie A — émission dans le schéma commun, Partie B — chaîne de bout en bout avec reprise, Partie C, descriptive et hors décision, Portée, Programmes, données et sources (+3 more)
 
 ### Community 153 - ".merge-main-staging/src/logminer/api.py"
-Cohesion: 0.10
-Nodes (66): MqttMessageBus, Bus MQTT leger pour collecteurs et traces temps reel non persistantes., MQTT est pub/sub; l'historique n'est pas relu comme JSONL/Redis., agents_status(), alert_decision(), AlertDecisionRequest, _audit(), collect_discover() (+58 more)
+Cohesion: 0.14
+Nodes (48): agents_status(), alert_decision(), _audit(), collect_discover(), collect_windows_privileged(), correlate(), _count_rows(), detect() (+40 more)
 
 ### Community 154 - "ARIEL_LOGMINER_MEMOIRE_FINAL/revision_reports/generate_final_scientific_figures.py"
 Cohesion: 0.17
@@ -1731,8 +1763,8 @@ Cohesion: 0.17
 Nodes (11): Architecture multi-agents autonome légère de Logminer, Composants, Contrat de message préservé, Cycle Contract Net, Distribution Redis, Idempotence et reprise, Portée, Refus (+3 more)
 
 ### Community 162 - ".merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/api.py"
-Cohesion: 0.11
-Nodes (61): alert_decision(), AlertDecisionRequest, _audit(), collect_discover(), collect_windows_privileged(), correlate(), CorrelateRequest, _count_rows() (+53 more)
+Cohesion: 0.15
+Nodes (45): alert_decision(), _audit(), collect_discover(), collect_windows_privileged(), correlate(), _count_rows(), detect(), events() (+37 more)
 
 ### Community 163 - "Logminer recupere"
 Cohesion: 0.17
@@ -1978,9 +2010,9 @@ Nodes (6): Captures Dashboard, Conclusion, Figures, Images Disponibles, Politiqu
 Cohesion: 0.29
 Nodes (6): Compilation Overleaf, Fichier Principal, Images, Memoire Logminer LaTeX Overleaf, Remarques, Structure
 
-### Community 224 - "main"
-Cohesion: 0.13
-Nodes (44): binary_metrics(), ndarray, append_ledger(), ensure_phase_dirs(), git_commit(), _json_default(), Any, Path (+36 more)
+### Community 224 - ".merge-main-staging/scripts/run_final_csecicids2018_lr_forensic.py"
+Cohesion: 0.12
+Nodes (54): append_ledger(), ensure_phase_dirs(), git_commit(), _json_default(), Any, Path, Utilitaires reproductibles de la consolidation scientifique finale., relative() (+46 more)
 
 ### Community 225 - "Incertitudes P0 fermées"
 Cohesion: 0.14
@@ -2051,8 +2083,8 @@ Cohesion: 0.33
 Nodes (5): Condition de reprise, Conséquence scientifique, Résultat, Tentative de campagne CNP multi-VM — 2026-09-09, Vérifications effectuées
 
 ### Community 242 - ".merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/model_compare.py"
-Cohesion: 0.13
-Nodes (41): _add_selection_scores(), _clip_contamination(), compare_models(), _detect_label_column(), _labels_from_column(), main(), DataFrame, ModelResult (+33 more)
+Cohesion: 0.10
+Nodes (56): _add_selection_scores(), _anomaly_strength(), _clip_contamination(), compare_models(), _detect_label_column(), _event_sequence_signal(), _labels_from_column(), main() (+48 more)
 
 ### Community 243 - "Modifications de texte proposées"
 Cohesion: 0.07
@@ -2182,13 +2214,13 @@ Nodes (17): 1. Classement des reproches du périmètre, 2.1 Pages actuelles (`ma
 Cohesion: 0.12
 Nodes (16): 0. Synthèse, 1.1 Les huit faiblesses les plus graves (L1 §4), 1.2 Points de non-recevabilité (L2 §4), 1. Tableau de bord, 2.1 Règles transversales (à appliquer partout), 2.2 Section par section, 2.3 Bilan des pages, 2. Plan de 150 pages (+8 more)
 
-### Community 382 - ".merge-main-staging/scripts/run_final_csecicids2018_lr_forensic.py"
-Cohesion: 0.32
-Nodes (18): aggregate_by(), aggregate_coefficients(), choose_conclusion(), coefficient_rows(), evaluate(), fit_lr(), latest_principal_manifest(), main() (+10 more)
+### Community 382 - "MessageBus"
+Cohesion: 0.09
+Nodes (26): MessageBus, Protocol, Contrat minimal partage par les bus JSONL et Redis., MessageBus, Protocol, Contrat minimal partage par les bus JSONL et Redis., ActionOutcome, AgentCapability (+18 more)
 
-### Community 412 - "agent5_correlation_extended.py"
-Cohesion: 0.25
-Nodes (13): blank(), cp(), generate(), iso(), main(), pair_metrics(), pooled(), DataFrame (+5 more)
+### Community 412 - "datetime"
+Cohesion: 0.10
+Nodes (23): datetime, main(), percentile(), Test de saturation en boucle ouverte du Contract Net Redis sur deux VM. Le…, blank(), cp(), generate(), iso() (+15 more)
 
 ### Community 413 - "LIVRABLE A — Resserrement de l'objet scientifique"
 Cohesion: 0.12
@@ -2199,8 +2231,8 @@ Cohesion: 0.12
 Nodes (15): 0. Constats majeurs, par ordre de gravité, 1. Classement des reproches du périmètre, 2.1 Inventaire des chargeurs (campagnes citées au mémoire), 2.2 E-H3B-STRICT-HOLDOUT : quel chargeur a réellement tourné ?, 2.3 Suite de tests anti-fuite proposée, 2. Audit du pipeline de préparation, 3. CSE-CIC-IDS2018, 4. CICIDS2017 non corrigé (+7 more)
 
 ### Community 453 - "RedisContractNetTransport"
-Cohesion: 0.11
-Nodes (12): _decode_message(), _message_fields(), AgentMessage, AgentTask, Any, NegotiationResult, RedisMessageBus, Actualise l'état léger de l'agent sans effacer ses métadonnées d'inscription. (+4 more)
+Cohesion: 0.09
+Nodes (17): Resultat explicable d'une tache., Met à jour la mémoire seulement lorsque le mode mémoire est actif., TaskResult, _decode_message(), _message_fields(), AgentMessage, AgentTask, Any (+9 more)
 
 ### Community 466 - "CicidsLoaderTests"
 Cohesion: 0.19
@@ -2226,9 +2258,9 @@ Nodes (11): Analyse prévue et portée, Artefacts attendus, Commande, Comparateu
 Cohesion: 0.08
 Nodes (21): AgentMessage, filter_messages(), LocalMessageBus, MessageBus, Any, Path, Protocol, Bus de communication entre agents Logminer. La V1 conserve un bus JSONL local,… (+13 more)
 
-### Community 522 - "run_lstm"
-Cohesion: 0.28
-Nodes (9): _event_sequence_signal(), ndarray, Construit un signal numerique simple pour les modeles sequence. Le but n'est…, Backend LSTM prioritaire avec TensorFlow/Keras., Backend LSTM de secours avec PyTorch. PyTorch est conserve comme alternative…, LSTM optionnel pour sequences d'evenements. TensorFlow/Keras est privilegie…, run_lstm(), _run_lstm_pytorch() (+1 more)
+### Community 522 - "2. Fiches par remarque"
+Cohesion: 0.07
+Nodes (28): 0. Sources vérifiées et constats préalables, 1. Synthèse, 2. Fiches par remarque, 3. Risques scientifiques hors annotations, 4. Modifications susceptibles d'affecter plusieurs chapitres, Audit des remarques de l'encadreur — phase zéro, VWK-01 — Titre, VWK-02 — Résumé : structure et compacité (+20 more)
 
 ### Community 528 - "Agents à déployer (un par problème soulevé)"
 Cohesion: 0.18
@@ -2247,12 +2279,12 @@ Cohesion: 0.12
 Nodes (43): append_ledger(), assign_templates(), causal_features(), confidence_half_width(), drain_config(), empirical_percentile(), extract_events(), fit_and_reload_drain() (+35 more)
 
 ### Community 545 - ".merge-main-staging/scripts/run_final_experiments.py"
-Cohesion: 0.14
-Nodes (40): _candidate_models(), aggregate(), append_ledger(), artifact_valid(), atomic_json(), build_plans(), cicids_files(), compute_metrics() (+32 more)
+Cohesion: 0.15
+Nodes (40): aggregate(), append_ledger(), artifact_valid(), atomic_json(), build_plans(), cicids_files(), compute_metrics(), confidence_half_width() (+32 more)
 
 ### Community 546 - ".merge-main-staging/src/logminer/agents/supervisor_agent.py"
 Cohesion: 0.10
-Nodes (39): act(), decide(), load_memory(), main(), perceive(), _project_path(), Any, MessageBus (+31 more)
+Nodes (41): Charge le superviseur historique uniquement lorsqu'il est demandé. Le…, run_supervisor_cycle(), act(), decide(), load_memory(), main(), perceive(), _project_path() (+33 more)
 
 ### Community 547 - ".merge-main-staging/src/logminer/detectors/file_detector.py"
 Cohesion: 0.08
@@ -2272,7 +2304,7 @@ Nodes (10): Analyse prévue et portée, Artefacts attendus, Commande, Comparateu
 
 ### Community 551 - "AgentTask"
 Cohesion: 0.05
-Nodes (44): AgentMessage, filter_messages(), LocalMessageBus, MessageBus, Path, Protocol, Bus de communication entre agents Logminer. La V1 conserve un bus JSONL local,…, Message standard echange entre agents. (+36 more)
+Nodes (40): MessageBus, Protocol, Contrat minimal partage par les bus JSONL et Redis., ContractNetCoordinator, Protocole Contract Net léger pour l'allocation autonome des tâches Logminer. Le…, Registre et arbitre minimal; les agents restent auteurs de leurs offres., Registre persistant d'idempotence pour les effets des tâches Logminer. La clé…, Agents Logminer de haut niveau. (+32 more)
 
 ### Community 552 - ".merge-main-staging/Stitch web/server.mjs"
 Cohesion: 0.12
@@ -2284,7 +2316,7 @@ Nodes (32): callOpenAiExplanation(), dataFiles, dynamicDataPatterns, extractOpen
 
 ### Community 554 - "SQLiteIdempotencyStore"
 Cohesion: 0.13
-Nodes (15): IdempotencyRecord, Any, Connection, Path, Row, Registre persistant d'idempotence pour les effets des tâches Logminer. La clé…, Rend le résultat durable avant l'ACK du transport., Libère une réservation échouée afin qu'une reprise puisse retenter. (+7 more)
+Nodes (14): IdempotencyRecord, Any, Connection, Path, Row, Rend le résultat durable avant l'ACK du transport., Libère une réservation échouée afin qu'une reprise puisse retenter., Registre d'idempotence partagé par des processus ou machines via Redis. (+6 more)
 
 ### Community 555 - ".merge-main-staging/src/logminer/parsers/windows_event.py"
 Cohesion: 0.10
@@ -2299,40 +2331,40 @@ Cohesion: 0.15
 Nodes (29): candidate_rule(), load_raw_units(), make_agent_figure(), make_funnel_figure(), normalize_unit(), AgentTask, Any, Path (+21 more)
 
 ### Community 558 - "correlate_anomalies"
-Cohesion: 0.13
-Nodes (27): correlate_anomalies(), _first_non_empty(), _incident_row(), main(), _priority_details(), _priority_label(), DataFrame, LocalMessageBus (+19 more)
+Cohesion: 0.07
+Nodes (47): correlate_anomalies(), _first_non_empty(), main(), _priority_details(), _priority_label(), DataFrame, LocalMessageBus, Path (+39 more)
 
 ### Community 559 - "scripts/run_multisource_cnp_model_inference.py"
 Cohesion: 0.15
 Nodes (29): candidate_rule(), load_raw_units(), make_agent_figure(), make_funnel_figure(), normalize_unit(), AgentTask, Any, Path (+21 more)
 
-### Community 560 - "RedisMessageBus"
-Cohesion: 0.09
-Nodes (13): MqttMessageBus, Any, Bus Redis Streams pour les runs FastAPI/agents distribues., Retourne un etat leger du Stream Redis., Cree un consumer group Redis Streams si necessaire., Publie un job persistant pour un worker separe., Lit des jobs via consumer group pour repartir le travail entre workers., Reclame des jobs pending restes trop longtemps sans ack. (+5 more)
+### Community 560 - "AgentMessage"
+Cohesion: 0.07
+Nodes (23): AgentMessage, filter_messages(), LocalMessageBus, MqttMessageBus, Any, Path, Bus de communication entre agents Logminer. La V1 conserve un bus JSONL local,…, Bus Redis Streams pour les runs FastAPI/agents distribues. (+15 more)
 
 ### Community 561 - "Rapport final — transformation multi-agents d’Ariel Logminer"
 Cohesion: 0.07
 Nodes (27): 10. Analyse statistique, 11. Résultats négatifs, 12. Limites, 13. Impact sur H1–H5, 14. Impact sur QR1–QR6, 15. Affirmations désormais soutenables, 16. Affirmations toujours non démontrées, 17. Fichiers modifiés (+19 more)
 
 ### Community 562 - "RedisContractNetTransport"
-Cohesion: 0.12
-Nodes (15): append_ledger(), main(), percentile(), Path, Campagne Contract Net avec agents déjà lancés sur plusieurs VM., write_manifest(), _decode_message(), _message_fields() (+7 more)
+Cohesion: 0.09
+Nodes (22): append_ledger(), main(), percentile(), Path, Campagne Contract Net avec agents déjà lancés sur plusieurs VM., write_manifest(), append_ledger(), main() (+14 more)
 
 ### Community 563 - "run_pipeline"
 Cohesion: 0.11
 Nodes (25): main(), _default_output_name(), detect_kind(), _ensure_dir(), iter_files(), _load_parser(), _looks_like_pcap(), _merge_csv_files() (+17 more)
 
 ### Community 564 - ".merge-main-staging/scripts/run_hdfs_block_strengthening.py"
-Cohesion: 0.19
-Nodes (23): select_threshold(), aggregate_blocks(), assign_templates(), collect_selected_events(), drain_config(), evaluate_aggregators(), execute(), fit_frozen_drain() (+15 more)
+Cohesion: 0.18
+Nodes (25): binary_metrics(), ndarray, select_threshold(), aggregate_blocks(), assign_templates(), collect_selected_events(), drain_config(), evaluate_aggregators() (+17 more)
 
 ### Community 565 - "Rapport final de consolidation scientifique d’Ariel Logminer"
 Cohesion: 0.08
 Nodes (24): 10. Robustesse HDFS block-level, 11. Résultats négatifs, 12. Statistiques, 13. Tests de non-régression, 14. Claim–evidence final, 15. Impact H1–H5, 16. Impact QR1–QR6, 17. Affirmations désormais soutenables (+16 more)
 
 ### Community 566 - ".merge-main-staging/scripts/evaluate_supervised_strict_splits.py"
-Cohesion: 0.20
-Nodes (25): _clean_columns(), collect_network_sample(), EvalConfig, evaluate_cicddos(), evaluate_cicids(), evaluate_linux_auth(), _evaluate_network_holdout(), _label_column() (+17 more)
+Cohesion: 0.22
+Nodes (23): _clean_columns(), collect_network_sample(), EvalConfig, evaluate_cicddos(), evaluate_cicids(), evaluate_linux_auth(), _evaluate_network_holdout(), _label_column() (+15 more)
 
 ### Community 567 - ".merge-main-staging/scripts/run_multiformat_validation.py"
 Cohesion: 0.22
@@ -2355,8 +2387,8 @@ Cohesion: 0.25
 Nodes (7): 1. Question, 2. Dispositif, 3. Mesures, 4. Prédiction et règle de décision (fixées avant exécution), 5. Conséquences préfixées, 6. Portée, Protocole préenregistré : E-NORM-NETWORK-FLOWS
 
 ### Community 572 - ".merge-main-staging/tests/test_dataset_strengthening.py"
-Cohesion: 0.12
-Nodes (11): Route un tableau sans exploiter son chemin ou son nom de fichier. Cette entrée…, route_dataframe(), Path, Garde-fous méthodologiques des campagnes de renforcement des datasets., test_drain3_is_fitted_on_train_then_match_only(), test_external_features_exclude_timestamp_label_and_identifiers(), test_hdfs_and_bgl_parsers_emit_normalized_rows(), test_hdfs_block_split_is_disjoint() (+3 more)
+Cohesion: 0.09
+Nodes (15): Route un tableau sans exploiter son chemin ou son nom de fichier. Cette entrée…, route_dataframe(), Path, Garde-fous méthodologiques des campagnes de renforcement des datasets., RowCollector, test_cnp_preserves_end_to_end_run_id(), test_drain3_is_fitted_on_train_then_match_only(), test_external_deduplication_drops_ambiguous_feature_vectors() (+7 more)
 
 ### Community 573 - "run_e_h3b_strict.py"
 Cohesion: 0.14
@@ -2378,9 +2410,9 @@ Nodes (20): Abstract Recommande, Abstract Recommande, Article 1 - Conference IEE
 Cohesion: 0.10
 Nodes (20): 1. Chaine Complete Multi-Agent, 1. Revue Scientifique Vs Prototype Operationnel, 2. Comparaison Plus Large Que Le Deep Learning, 2. Deep Learning Central Vs Approche Hybride, 3. Pretraitement Par Log Keys Vs Schema Normalise Multi-Format, 3. Selection Multicritere, 4. Evaluation De La Litterature Vs Validation Locale Reproductible, 4. Preparation Pour Le Cloud (+12 more)
 
-### Community 578 - "DataFrame"
-Cohesion: 0.17
-Nodes (20): _active_column(), _first_alias(), _has_column(), _linux_auth_features(), _non_empty_ratio(), _positive_class_probability(), DataFrame, ndarray (+12 more)
+### Community 578 - ".merge-main-staging/src/logminer/agents/model_router.py"
+Cohesion: 0.20
+Nodes (21): _active_column(), _first_alias(), _has_column(), _linux_auth_features(), _non_empty_ratio(), _positive_class_probability(), DataFrame, ndarray (+13 more)
 
 ### Community 579 - "Analyse Critique - Reference Deep Learning For Anomaly Detection In Log Data"
 Cohesion: 0.10
@@ -2391,8 +2423,8 @@ Cohesion: 0.17
 Nodes (20): append_file(), build_dataset(), collect_columns(), _data_files(), _deduplicate_files(), _file_key(), _infer_csv_sep(), main() (+12 more)
 
 ### Community 581 - ".merge-main-staging/tests/test_final_scientific_consolidation.py"
-Cohesion: 0.14
-Nodes (8): apply_open_set_rejection(), Applique un rejet explicable à une route déjà calculée. La politique est…, Garde-fous de la consolidation scientifique finale P1–P4., test_hdfs_bootstrap_uses_frozen_threshold_for_every_replicate(), test_label_permutation_changes_order_and_preserves_class_counts(), test_model_registry_artifacts_and_schemas_are_explicit(), test_open_set_calibration_api_has_no_final_test_argument(), test_open_set_rejection_preserves_route_and_marks_margin_non_probability()
+Cohesion: 0.12
+Nodes (14): apply_policy_to_record(), calibrate_policy(), Any, Construit des folds pseudo-open exclusivement à partir des familles connues., route_statistics(), validation_metrics(), validation_records(), apply_open_set_rejection() (+6 more)
 
 ### Community 582 - "PHASE 13A — DATA TRACEABILITY REPORT"
 Cohesion: 0.10
@@ -2402,16 +2434,16 @@ Nodes (19): 10. Linux/auth local ou autre origine vérifiée, 11. Wazuh/Elastic 
 Cohesion: 0.10
 Nodes (19): 10. Linux/auth local ou autre origine vérifiée, 11. Wazuh/Elastic local, 12. Données synthétiques, 13. Comparaisons de hashes, 14. Sources bibliographiques, 15. Informations toujours inconnues, 16. Formulations autorisées pour Luna, 17. Formulations interdites pour Luna (+11 more)
 
-### Community 584 - "ContractNetCoordinator"
-Cohesion: 0.04
-Nodes (38): AgentMessage, filter_messages(), Bus de communication entre agents Logminer. La V1 conserve un bus JSONL local,…, Message standard echange entre agents., Filtre les messages d'un run donne., Mesure documentée : temps CPU du processus et pic RSS échantillonné., ResourceSampler, ContractNetCoordinator (+30 more)
+### Community 584 - "NegotiationResult"
+Cohesion: 0.15
+Nodes (10): NegotiationResult, AgentMessage, AgentTask, Any, BidEvaluation, MessageBus, MultiTaskIntelligentAgent, Négocie, attribue et exécute une tâche selon un cycle CNP observable. (+2 more)
 
 ### Community 585 - ".merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/run_family_routing_ablation.py"
 Cohesion: 0.25
 Nodes (19): _balanced(), load_cicids(), load_linux_auth(), load_unsw(), main(), make_model(), _metric_row(), _numeric_summary() (+11 more)
 
-### Community 586 - ".merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/pipeline.py"
-Cohesion: 0.12
+### Community 586 - "run_pipeline"
+Cohesion: 0.16
 Nodes (17): _default_output_name(), detect_kind(), _ensure_dir(), iter_files(), _load_parser(), _looks_like_pcap(), Pipeline de pretraitement Logminer. Role dans le memoire: Ce fichier represente…, Cree un dossier s'il n'existe pas deja. (+9 more)
 
 ### Community 587 - "discover_logs"
@@ -2467,8 +2499,8 @@ Cohesion: 0.18
 Nodes (10): 1. Périmètre et sources, 2. Synthèse, 3. E-H5 : mémoire sous fiabilité hétérogène, 4 bis. E-CNP-LEAST-LOADED : la négociation contre le moindre chargé, 4. E-CNP : Contract Net contre table statique, 5. Avis et décisions, 6. Sections et intégration, 7. Points en suspens (+2 more)
 
 ### Community 600 - "EffectLedger"
-Cohesion: 0.15
-Nodes (21): EffectLedger, main(), PlainWorker, AgentTask, Any, Path, SQLiteIdempotencyStore, Panne contrôlée appariée sur les architectures A, B, C et D. Point de panne… (+13 more)
+Cohesion: 0.24
+Nodes (14): EffectLedger, main(), PlainWorker, AgentTask, Any, Path, SQLiteIdempotencyStore, Panne contrôlée appariée sur les architectures A, B, C et D. Point de panne… (+6 more)
 
 ### Community 601 - "Synthese Des Resultats Pour Memoire Et Articles"
 Cohesion: 0.12
@@ -2482,9 +2514,9 @@ Nodes (15): as_float(), Bar, bar_chart(), generate(), latest_existing(), line_ch
 Cohesion: 0.12
 Nodes (15): Ablation Du Routage Familial, Benchmark Quasi Temps Reel, Campagne Parallele CPU/RAM, Campagne Redis Agents Intelligents, Captures Dashboard A Produire, Comparaison Qualitative Avec Outils Standards, Contribution A Mettre En Avant, Figures Generees (+7 more)
 
-### Community 604 - "load_holdout"
-Cohesion: 0.33
-Nodes (9): main(), DataFrame, Path, Series, Prepare isolated current models and a frozen CICIDS DDoS evaluation for phase 4., register_plans(), sha256_file(), write_artifact() (+1 more)
+### Community 604 - "_candidate_models"
+Cohesion: 0.21
+Nodes (14): _candidate_models(), main(), DataFrame, Path, Series, Prepare isolated current models and a frozen CICIDS DDoS evaluation for phase 4., register_plans(), sha256_file() (+6 more)
 
 ### Community 605 - ".merge-main-staging/scripts/generate_memoire_assets.py"
 Cohesion: 0.35
@@ -2494,9 +2526,9 @@ Nodes (15): as_float(), Bar, bar_chart(), generate(), latest_existing(), line_ch
 Cohesion: 0.23
 Nodes (15): _bgl_label_to_binary(), _bgl_timestamp_to_iso(), _can_add(), _label_to_binary(), main(), prepare_bgl(), prepare_hdfs(), Path (+7 more)
 
-### Community 607 - "build_feature_frame"
-Cohesion: 0.22
-Nodes (16): build_feature_frame(), _categorical_features(), _generic_numeric_features(), load_events(), _message_features(), DataFrame, Path, Series (+8 more)
+### Community 607 - "Tâches de révision — transfert Claude → Codex"
+Cohesion: 0.08
+Nodes (23): Ordre d'exécution (dépendances), RS-1 — Statut de H2 (arbitrage de l'auteur), Règles communes à toutes les tâches, T-01 — Ordre numérique des références, T-02 — Acronymes développés à la première occurrence, T-03 — Relevé de ponctuation, T-04 — Nombre de scénarios de tests, T-05 — Correspondance objectifs → QR → preuves (+15 more)
 
 ### Community 608 - "Protocole préenregistré : E-CNP-RECFP-LEAST-LOADED"
 Cohesion: 0.20
@@ -2566,9 +2598,9 @@ Nodes (13): Annexes, Chapitre 1 - Introduction, Chapitre 2 - Etat De L'Art, Chap
 Cohesion: 0.14
 Nodes (13): Etat General Au 02/06/2026, Industrialisation Post-Coding - Installateurs Windows Et Linux, Objectif 1 - Logs, Parsing Et Normalisation, Objectif 2 - Comparaison Des Techniques D'Anomalie, Objectif 3 - Architecture Multi-Agents Distribuee, Objectif 4 - IA Legere, Adaptative Et Quasi Temps Reel, Objectif 5 - Dashboard Visuel Interactif, Objectif 6 - Tests Sur Donnees Variees (+5 more)
 
-### Community 625 - ".merge-main-staging/src/logminer/agents/model_router.py"
-Cohesion: 0.23
-Nodes (18): _default_output(), _detect_linux_auth_model(), _detect_supervised_model(), _infer_sep(), _load_model_artifact(), main(), Path, Agent routeur de modeles. Cet agent choisit le modele d'anomalie adapte a la… (+10 more)
+### Community 625 - "run_routed_detection"
+Cohesion: 0.21
+Nodes (17): _default_output(), _detect_linux_auth_model(), _detect_supervised_model(), _infer_sep(), _load_model_artifact(), main(), Path, Detecte rapidement le separateur d'un CSV sans charger le fichier. (+9 more)
 
 ### Community 626 - ".merge-main-staging/scripts/compare_standard_tools.py"
 Cohesion: 0.31
@@ -2671,12 +2703,12 @@ Cohesion: 0.36
 Nodes (12): get_json(), main(), num(), post_json(), Any, Path, Campagne CPU/RAM multi-cycles pour Logminer. Le script mesure plusieurs cycles…, run_campaign() (+4 more)
 
 ### Community 651 - "emit"
-Cohesion: 0.21
-Nodes (10): emit(), normalize_event(), open_writer(), Any, DictWriter, Ecriture CSV normalisee pour Logminer. Ce module est volontairement simple:…, Fallback minimal quand les normalizers ne sont pas disponibles., Ouvre un fichier CSV et ecrit l'en-tete normalise. Args: base_out: Chemin du… (+2 more)
+Cohesion: 0.16
+Nodes (12): Parseur de secours integre au pipeline. Il conserve les lignes brutes quand le…, UnknownParser, emit(), normalize_event(), open_writer(), Any, DictWriter, Ecriture CSV normalisee pour Logminer. Ce module est volontairement simple:… (+4 more)
 
 ### Community 652 - "RedisMessageBus"
-Cohesion: 0.12
-Nodes (10): Any, Bus Redis Streams pour les runs FastAPI/agents distribues., Retourne un etat leger du Stream Redis., Cree un consumer group Redis Streams si necessaire., Publie un job persistant pour un worker separe., Lit des jobs via consumer group pour repartir le travail entre workers., Reclame des jobs pending restes trop longtemps sans ack., Accuse reception d'un job traite. (+2 more)
+Cohesion: 0.06
+Nodes (46): AlertDecisionRequest, CorrelateRequest, DetectRequest, DiscoverRequest, EventsRequest, MqttPublishRequest, ParseRequest, PrivilegedWindowsCollectRequest (+38 more)
 
 ### Community 653 - "evaluate_split"
 Cohesion: 0.35
@@ -3234,17 +3266,17 @@ Nodes (11): _category(), _default_month_files(), main(), _normalise_chunk(), nor
 Cohesion: 0.28
 Nodes (15): bernoulli_day(), feature_sets(), fit_eval(), main(), metrics(), models(), part1(), part2() (+7 more)
 
-### Community 795 - "scripts/verify_model_update_e2e.py"
-Cohesion: 0.53
-Nodes (5): append_completed(), main(), Path, Verify promotion/rejection integrity and emit the required phase-4 evidence…, sha256_file()
+### Community 795 - "build_feature_frame"
+Cohesion: 0.22
+Nodes (16): build_feature_frame(), _categorical_features(), _generic_numeric_features(), load_events(), _message_features(), DataFrame, Path, Series (+8 more)
 
-### Community 796 - "IdempotencyRecord"
+### Community 796 - "SQLiteIdempotencyStore"
 Cohesion: 0.12
-Nodes (13): IdempotencyRecord, Any, Connection, Path, Row, Registre persistant d'idempotence pour les effets des tâches Logminer. La clé…, Rend le résultat durable avant l'ACK du transport., Libère une réservation échouée afin qu'une reprise puisse retenter. (+5 more)
+Nodes (16): IdempotencyRecord, Any, Connection, Path, Row, Registre persistant d'idempotence pour les effets des tâches Logminer. La clé…, Rend le résultat durable avant l'ACK du transport., Libère une réservation échouée afin qu'une reprise puisse retenter. (+8 more)
 
 ### Community 798 - "HANDOFF — Révision finale du mémoire Ariel Logminer"
-Cohesion: 0.09
-Nodes (22): 1. Mission, 2. État, 3. Résultats nouveaux à intégrer (tous vérifiés), 4. Décisions finales, 5. Procédure d'intégration (une fois D1–D3 tranchées), 5bis. Suivi de l'intégration (cocher au fil de l'eau), 5decies. Quatrième retour du jury (2026-11-12, nuit) — TERMINÉ (reste la décision de l'auteur sur une correction du code R1), 5nonies. Intégration Git demandée par l'auteur (2026-11-12) (+14 more)
+Cohesion: 0.05
+Nodes (37): 1. Mission, 2. État, 3. Résultats nouveaux à intégrer (tous vérifiés), 4. Décisions finales, 5. Procédure d'intégration (une fois D1–D3 tranchées), 5bis. Suivi de l'intégration (cocher au fil de l'eau), 5decies. Quatrième retour du jury (2026-11-12, nuit) — TERMINÉ, 5nonies. Intégration Git demandée par l'auteur (2026-11-12) (+29 more)
 
 ### Community 799 - "Contrat Des Messages Agents"
 Cohesion: 0.40
@@ -3263,8 +3295,8 @@ Cohesion: 0.40
 Nodes (4): Contrat Des Messages Agents, Format Canonique, Regles De Fidélité Au Document Directeur, Types De Messages Attendues
 
 ### Community 803 - "LocalMessageBus"
-Cohesion: 0.40
-Nodes (3): LocalMessageBus, Path, Bus append-only stocke dans un fichier JSONL.
+Cohesion: 0.33
+Nodes (4): LocalMessageBus, Path, Bus de communication entre agents Logminer. La V1 conserve un bus JSONL local,…, Bus append-only stocke dans un fichier JSONL.
 
 ### Community 804 - "Comparaison avec le memoire de Daniel Mabanza"
 Cohesion: 0.40
@@ -3322,9 +3354,9 @@ Nodes (3): Campagne Redis Endurance 6h Agents Intelligents, Repartition Par Agen
 Cohesion: 0.40
 Nodes (5): enrich_sequence_windows(), main(), Path, Agent de fenetrage glissant pour HDFS/BGL. Il enrichit un CSV Logminer avec des…, Lit un CSV normalise, ajoute les features sequentielles et l'ecrit.
 
-### Community 818 - "detect_anomalies"
-Cohesion: 0.21
-Nodes (14): align_features(), detect_anomalies(), load_model_artifact(), main(), DataFrame, IsolationForest, LocalMessageBus, Path (+6 more)
+### Community 818 - "Propositions"
+Cohesion: 0.07
+Nodes (27): Application (après validation de l'auteur), Mandat et règles (à respecter par tout agent qui reprendra ce travail), Points examinés sans proposition, Propositions, Révision stylistique ciblée — propositions (non appliquées), S-01 — Pronom sans antécédent (G, haute), S-02 — Double annonce (R, moyenne), S-03 — Ouverture vague de la problématique (F, moyenne) (+19 more)
 
 ### Community 819 - "Campagne Redis Endurance 6h Agents Intelligents"
 Cohesion: 0.50
@@ -3430,9 +3462,9 @@ Nodes (4): Références demandées déjà présentes dans `references.bib`, Réf
 Cohesion: 0.27
 Nodes (13): append_ledger(), completed_is_valid(), current_git_commit(), main(), now_iso(), DataFrame, Series, Construit les statistiques transversales sans pseudo-réplication. (+5 more)
 
-### Community 1166 - "evaluate_split"
-Cohesion: 0.35
-Nodes (12): _align(), evaluate_split(), _histogram_scores(), _labels(), main(), DataFrame, Path, Series (+4 more)
+### Community 1166 - "ResourceSampler"
+Cohesion: 0.09
+Nodes (11): Mesure documentée : temps CPU du processus et pic RSS échantillonné., ResourceSampler, AgentPolicyWeights, Any, MessageBus, Path, SQLiteIdempotencyStore, TaskHandler (+3 more)
 
 ### Community 1167 - "LIVRABLE 1 — Intégrité factuelle et cohérence documentaire"
 Cohesion: 0.12
@@ -3530,29 +3562,29 @@ Nodes (6): capacity(), load(), main(), Analyse et décision préenregistrées d'
 Cohesion: 0.40
 Nodes (5): family(), main(), Agent 4 -- BGL : localisation des familles d'anomalies dans le journal…, apply_open_set_rejection(), Applique un rejet explicable à une route déjà calculée. La politique est…
 
-### Community 1191 - "analyse_dynamic.py"
-Cohesion: 0.43
-Nodes (6): aggregate(), load(), main(), Path, Analyse préenregistrée des trois politiques d'allocation Redis distribuée., sha256()
+### Community 1191 - "Matrice de traçabilité — objectifs, QR, exigences, hypothèses"
+Cohesion: 0.22
+Nodes (8): 1. Vue compacte (proposée pour le corps du mémoire, colonnes à ajouter au tableau 1), 2. Objectifs spécifiques, 3. Questions de recherche, 4. Exigences de réalisation et hypothèses, 5. Exigences fonctionnelles EF1–EF9 (proposition pour T-06), 6. Conflit RS-1 — deux lectures à faire arbitrer par l'auteur, 7. Lacunes de traçabilité relevées, Matrice de traçabilité — objectifs, QR, exigences, hypothèses
 
 ### Community 1192 - "Consignes communes à tous les agents du chantier (2026-11-05)"
 Cohesion: 0.40
 Nodes (4): Consignes communes à tous les agents du chantier (2026-11-05), Fin de tâche, Repères, Règles impératives
 
-### Community 1194 - "evaluate_groups"
-Cohesion: 0.33
-Nodes (7): evaluate_groups(), group_masks(), make_figures(), Any, ndarray, Path, test_bgl_groups_are_exhaustive_and_disjoint()
+### Community 1194 - "detect_anomalies"
+Cohesion: 0.21
+Nodes (14): align_features(), detect_anomalies(), load_model_artifact(), main(), DataFrame, IsolationForest, LocalMessageBus, Path (+6 more)
 
 ### Community 1195 - "Livrable 7 — Forme, style et coquilles"
 Cohesion: 0.33
 Nodes (5): 1. Corrections appliquées (lot A7-a), 2. Vérifications, 3. Non fait, 4. Relecture de fond (lot R-a), Livrable 7 — Forme, style et coquilles
 
-### Community 1196 - ".merge-main-staging/scripts/train_model_update_candidate.py"
-Cohesion: 0.53
-Nodes (5): main(), Path, Train a real phase-4 candidate from the frozen CICIDS train bundle., sha256_file(), train()
+### Community 1196 - "detect_anomalies"
+Cohesion: 0.14
+Nodes (19): align_features(), detect_anomalies(), load_model_artifact(), main(), DataFrame, IsolationForest, LocalMessageBus, Path (+11 more)
 
-### Community 1197 - "run_ensemble"
-Cohesion: 0.33
-Nodes (6): _anomaly_strength(), Indique si un score fort ou faible represente une anomalie., Transforme les scores heterogenes en force d'anomalie 0..1., Agrege plusieurs detecteurs en score global. Le score global moyenne les rangs…, run_ensemble(), _score_direction()
+### Community 1197 - "detect_anomalies"
+Cohesion: 0.21
+Nodes (14): align_features(), detect_anomalies(), load_model_artifact(), main(), DataFrame, IsolationForest, LocalMessageBus, Path (+6 more)
 
 ### Community 1199 - "Chantier « Refonte 150 pages » — consignes communes (2026-11-05)"
 Cohesion: 0.40
@@ -3562,35 +3594,151 @@ Nodes (4): Chantier « Refonte 150 pages » — consignes communes (2026-11-05),
 Cohesion: 0.40
 Nodes (4): Blocs de passation des agents, ETAT — chantier « Refonte 150 pages » (2026-11-05), Rédaction (application du plan aux `.tex`), Réponses de l'auteur
 
+### Community 1209 - ".merge-main-staging/src/logminer/parsers/hdfs.py"
+Cohesion: 0.47
+Nodes (4): Parser, Parseur léger pour les journaux HDFS de Loghub. Le format court utilisé par…, _severity(), _timestamp()
+
 ### Community 1210 - "Protocole préenregistré : E-CICIDS-WTMC2021-ATTEMPTED-BENIGN"
 Cohesion: 0.33
 Nodes (5): 1. Question, 2. Dispositif, 3. Règle de décision, 4. Conséquences préfixées, Protocole préenregistré : E-CICIDS-WTMC2021-ATTEMPTED-BENIGN
+
+### Community 1211 - "main"
+Cohesion: 0.70
+Nodes (4): bibliography_order(), citation_order(), main(), Path
 
 ### Community 1212 - "scripts/train_model_update_candidate.py"
 Cohesion: 0.53
 Nodes (5): main(), Path, Train a real phase-4 candidate from the frozen CICIDS train bundle., sha256_file(), train()
 
-### Community 1213 - "run_local_pipeline"
-Cohesion: 0.40
-Nodes (5): main(), Path, Orchestrateur local des agents Logminer. Il fournit la premiere forme de…, Execute parseur puis detecteur en partageant le meme bus., run_local_pipeline()
+### Community 1213 - "Implémentation Codex — protocole de révision V2"
+Cohesion: 0.08
+Nodes (23): Correctif de la chaîne de compilation (Claude, 2026-11-25), Corrections demandées par l'auteur le 2026-11-25 (Claude), Implémentation Codex — protocole de révision V2, RS-1 — Statut de H2 : lecture B appliquée (décision de l'auteur, 2026-11-25), Synthèses contre les répétitions (Claude, 2026-11-25, demande de l'auteur), T-01 — Ordre numérique des références, T-02 — Développement des acronymes à la première occurrence, T-02b — Correctifs issus de la revue Claude (+15 more)
 
 ### Community 1214 - "supervisor_campaign"
 Cohesion: 0.33
 Nodes (6): Execute un cycle autonome perception-etat-decision-action., Execute plusieurs cycles autonomes avec memoire persistante., supervisor_campaign(), supervisor_cycle(), SupervisorCampaignRequest, SupervisorCycleRequest
 
+### Community 1217 - "correlate_anomalies"
+Cohesion: 0.29
+Nodes (15): correlate_anomalies(), _first_non_empty(), main(), _priority_details(), _priority_label(), DataFrame, LocalMessageBus, Path (+7 more)
+
+### Community 1221 - "add_sequence_window_features"
+Cohesion: 0.23
+Nodes (15): add_sequence_window_features(), _context_key(), _first_existing(), message_template(), _prune_state(), DataFrame, Series, Timedelta (+7 more)
+
+### Community 1222 - "first_use_acronyms.py"
+Cohesion: 0.35
+Nodes (13): Pattern, acronym_pattern(), body_parts(), build_report(), definitions(), first_in_scope(), flatten_tex(), is_developed() (+5 more)
+
+### Community 1223 - "Series"
+Cohesion: 0.19
+Nodes (15): _event_sequence_signal(), ndarray, Series, Entropie de Shannon d'une chaine, utile pour reperer messages atypiques., Detection par entropie et surprise categorielle. Les approches par entropie…, Construit un signal numerique simple pour les modeles sequence. Le but n'est…, Backend LSTM prioritaire avec TensorFlow/Keras., Backend LSTM de secours avec PyTorch. PyTorch est conserve comme alternative… (+7 more)
+
+### Community 1224 - "evaluate_split"
+Cohesion: 0.35
+Nodes (12): _align(), evaluate_split(), _histogram_scores(), _labels(), main(), DataFrame, Path, Series (+4 more)
+
+### Community 1225 - "Revue Claude des tâches implémentées par Codex"
+Cohesion: 0.29
+Nodes (6): Points ouverts sans changement, Revue Claude des tâches implémentées par Codex, T-01 — Ordre des références, T-02 — Acronymes, T-03 — Ponctuation, T-04 — Nombre de tests
+
+### Community 1226 - "drain_like_templates"
+Cohesion: 0.23
+Nodes (14): build_templates(), _Cluster, drain3_templates(), drain_like_templates(), _merge_template(), DataFrame, Series, Templateur Drain-like leger pour journaux systeme. Ce module n'implemente pas… (+6 more)
+
+### Community 1227 - "enrich_sequence_windows"
+Cohesion: 0.40
+Nodes (5): enrich_sequence_windows(), main(), Path, Agent de fenetrage glissant pour HDFS/BGL. Il enrichit un CSV Logminer avec des…, Lit un CSV normalise, ajoute les features sequentielles et l'ecrit.
+
+### Community 1228 - "Audit numérique des protocoles — T-11a (extraction)"
+Cohesion: 0.25
+Nodes (7): 1. Protocoles de détection, 2. Campagnes de mécanismes (registre des protocoles, section « Écarts »), 3. Écarts et lacunes à arbitrer (pour T-11b), 4. Mise à jour du 2026-11-25 — paramètres CICIDS2017 retrouvés et intégrés, 5. Mise à jour du 2026-11-25 — HDFS, BGL et CSE-CIC-IDS2018 intégrés, Audit numérique des protocoles — T-11a (extraction), Valeurs du manuscrit recontrôlées
+
+### Community 1229 - "check_abstracts.py"
+Cohesion: 0.60
+Nodes (4): main(), Contrôle de T-12 : longueur des résumés et réserves obligatoires. Usage (depuis…, section(), words()
+
+### Community 1230 - "check_qr_answers.py"
+Cohesion: 0.67
+Nodes (3): main(), plain_words(), Contrôle de T-14 : longueur des réponses aux QR et réserves obligatoires. Usage…
+
+### Community 1231 - "extract_protocol_params.py"
+Cohesion: 0.67
+Nodes (3): main(), Extraction en lecture seule des paramètres de protocole (tâche T-11a). Affiche,…, walk()
+
+### Community 1234 - "ModelResult"
+Cohesion: 0.19
+Nodes (14): _anomaly_strength(), DetectorTask, ModelResult, Execute un detecteur et mesure le pic memoire Python. La duree reste mesuree…, Execute un detecteur dans un lot parallele. `tracemalloc` est global au…, Execute les detecteurs independants en conservant leur ordre logique., Indique si un score fort ou faible represente une anomalie., Transforme les scores heterogenes en force d'anomalie 0..1. (+6 more)
+
+### Community 1235 - "score_events"
+Cohesion: 0.23
+Nodes (12): detect_baseline(), main(), DataFrame, Path, _rarity_score(), Detecteur baseline explicable pour l'objectif 2. Ce module sert de point de…, Produit un CSV d'anomalies candidates avec la baseline explicable., Retourne une colonne texte meme si elle est absente du CSV. (+4 more)
+
+### Community 1236 - "AgentMemory"
+Cohesion: 0.20
+Nodes (6): AgentMemory, MessageBus, Path, SQLiteIdempotencyStore, TaskHandler, Memoire locale simple pour apprendre des executions precedentes.
+
+### Community 1237 - "run_e_r2_agents_no_store.py"
+Cohesion: 0.43
+Nodes (7): decide(), main(), Path, E-R2-AGENTS-NO-STORE : ablation du magasin d'idempotence sur les architectures…, Règle de décision préenregistrée (PROTOCOLE.md, section 4)., run_one(), sha256()
+
+### Community 1238 - "Validation finale — T-17"
+Cohesion: 0.29
+Nodes (6): 1. Contrôles techniques, 2. Contrôles scientifiques, 3. Comparaison des PDF (pagination), 4. Statut final des 22 remarques de l'encadreur, 5. Points résiduels, Validation finale — T-17
+
+### Community 1239 - "analyse_dynamic.py"
+Cohesion: 0.43
+Nodes (6): aggregate(), load(), main(), Path, Analyse préenregistrée des trois politiques d'allocation Redis distribuée., sha256()
+
+### Community 1240 - "make_figure"
+Cohesion: 0.40
+Nodes (6): make_figure(), normalized_path(), Any, DataFrame, Path, read_normalized()
+
+### Community 1241 - ".merge-main-staging/scripts/verify_model_update_e2e.py"
+Cohesion: 0.53
+Nodes (5): append_completed(), main(), Path, Verify promotion/rejection integrity and emit the required phase-4 evidence…, sha256_file()
+
+### Community 1242 - ".merge-main-staging/src/logminer/parsers/bgl.py"
+Cohesion: 0.47
+Nodes (4): Parser, Parseur léger pour le journal Blue Gene/L publié dans Loghub., _severity(), _timestamp()
+
+### Community 1243 - "find_repetitions.py"
+Cohesion: 0.47
+Nodes (5): clean(), main(), Path, Repère les phrases très proches répétées entre fichiers du mémoire. Mesure :…, sentences()
+
+### Community 1244 - "finalize_cnp_endurance_artifacts.py"
+Cohesion: 0.60
+Nodes (5): main(), Path, sha256_file(), utc_now(), write_json_atomic()
+
+### Community 1245 - "scripts/verify_model_update_e2e.py"
+Cohesion: 0.53
+Nodes (5): append_completed(), main(), Path, Verify promotion/rejection integrity and emit the required phase-4 evidence…, sha256_file()
+
+### Community 1246 - "run_ensemble"
+Cohesion: 0.33
+Nodes (6): _anomaly_strength(), Indique si un score fort ou faible represente une anomalie., Transforme les scores heterogenes en force d'anomalie 0..1., Agrege plusieurs detecteurs en score global. Le score global moyenne les rangs…, run_ensemble(), _score_direction()
+
+### Community 1247 - "run_local_pipeline"
+Cohesion: 0.40
+Nodes (5): main(), Path, Orchestrateur local des agents Logminer. Il fournit la premiere forme de…, Execute parseur puis detecteur en partageant le meme bus., run_local_pipeline()
+
+### Community 1248 - "check_removed_numbers.py"
+Cohesion: 0.60
+Nodes (4): main(), normalise(), numbers(), Liste les nombres présents dans la version de référence et absents de la…
+
 ## Knowledge Gaps
-- **3647 isolated node(s):** `name`, `version`, `private`, `type`, `dev` (+3642 more)
+- **3814 isolated node(s):** `name`, `version`, `private`, `type`, `dev` (+3809 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **503 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **506 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `detect_anomalies()` connect `detect_anomalies` to `build_feature_frame`, `src/logminer/agents/model_router.py`, `run_local_pipeline`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `compare_models()` connect `src/logminer/agents/model_compare.py` to `build_feature_frame`, `_run_detector_tasks`, `run_ensemble`, `add_sequence_window_features`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
-- **Why does `run_pipeline()` connect `run_pipeline` to `src/logminer/api.py`, `src/logminer/agents/supervisor_agent.py`, `parse_logs`, `emit`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
-- **Why does `detect_anomalies()` connect `.merge-main-staging/docs/memoire/pack_redaction_final/09_code_et_scripts_preuves/model_router.py` to `build_feature_frame`?**
+- **Why does `load_events()` connect `build_feature_frame` to `detect_anomalies`, `enrich_sequence_windows`, `src/logminer/agents/model_compare.py`, `score_events`?**
   _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `datetime` (e.g. with `_timestamp_3164()` and `_timestamp_3164()`) actually correct?**
   _`datetime` has 2 INFERRED edges - model-reasoned connections that need verification._
