@@ -1,5 +1,9 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 — T-01 V2 TERMINÉE par Codex
+
+Branche dédiée `codex-revision-v2-implementation-20261125`, créée depuis `revision/corrections-jury-finales` à `6758cdb` ; aucune fusion vers `main`. T-01 est `VERIFIED` : nouveau style `unsrt-fr-doi.bst` (copie du style historique sans tri), `main.tex` l'utilise, et `revision/scripts/verify_bibliography_order.py` confirme 67 citations = 67 entrées dans le même ordre (`nist80092`, `rfc5424`, `denning1987intrusion` en tête). Cycle complet réussi ; `build/main.pdf` compte 143 pages ; aucune référence/citation indéfinie, aucun nouvel Overfull, seul le 2,71071 pt préexistant subsiste. Première page de bibliographie contrôlée visuellement, DOI et format conservés. Détails dans `revision/codex_implementation.md`. Prochaine tâche : T-02. RS-1, T-11b, le Bokuse et T-13 restent intouchés.
+
 ## Entrée du 2026-11-25 — Phase zéro (protocole V2) TERMINÉE par Claude ; tâches READY transmises à Codex
 
 Branche `revision/corrections-jury-finales` (issue de `main` à `3948922`). Aucun fichier du mémoire modifié.
