@@ -47,7 +47,7 @@ T-01 vient en premier : il renumérote toutes les citations, et les tâches suiv
 | T-14 | VWK-20 | Haute | VERIFIED (`f6ea739`, Claude) | T-05 |
 | T-12 | VWK-02, 03 | Haute | VERIFIED (`9543842`, Claude ; Bokuse aligné sans relecture par un locuteur) | T-14, T-16 |
 | T-13 | VWK-19 | Optionnelle | VERIFIED (`acc4336`, demandée par l'auteur ; avec condensation de la conclusion `e4052a0` et tri des citations `15f61c0`) | — |
-| T-17 | Contrôle final | Obligatoire | TODO | toutes |
+| T-17 | Contrôle final | Obligatoire | VERIFIED (`revision/final_validation.md`) | toutes |
 | RS-1 | Statut de H2 | Critique | VERIFIED (`142cb2b`, lecture B choisie par l'auteur) | — |
 
 ---
