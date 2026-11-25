@@ -20,8 +20,8 @@ Niveau 0 (indépendantes, mécaniques) : T-01  T-02  T-03  T-04
 Niveau 1 (introduction)              : T-07  T-08
 Niveau 2 (tableaux, après niveau 0)  : T-05  T-06  T-09  T-10  T-11a
 Niveau 3 (conclusion)                : T-15  T-16  T-14
-Niveau 4 (en dernier)                : T-12 (FR/EN)   puis T-17 (contrôle final)
-Bloquées                             : T-11b (revue Claude de T-11a), RS-1 (arbitrage auteur), T-12 lingala (locuteur), T-13 (optionnelle)
+Niveau 4 (en dernier)                : T-12 (FR/EN/Bokuse)   puis T-17 (contrôle final)
+Bloquées                             : T-11b (revue Claude de T-11a), RS-1 (arbitrage auteur), T-13 (optionnelle)
 ```
 
 T-01 vient en premier : il renumérote toutes les citations, et les tâches suivantes doivent être relues sur la nouvelle numérotation. T-12 vient en dernier : le résumé doit refléter l'état final de la conclusion.
@@ -45,7 +45,7 @@ T-01 vient en premier : il renumérote toutes les citations, et les tâches suiv
 | T-15 | VWK-21 | Moyenne | READY | — |
 | T-16 | VWK-22 | Basse | READY | T-15 |
 | T-14 | VWK-20 | Haute | READY | T-05 |
-| T-12 | VWK-02, 03 | Haute | READY pour FR/EN ; BLOCKED pour le lingala | T-14, T-16 |
+| T-12 | VWK-02, 03 | Haute | READY pour FR/EN/Bokuse (autorisation auteur du 2026-11-25) | T-14, T-16 |
 | T-13 | VWK-19 | Optionnelle | TODO | — |
 | T-17 | Contrôle final | Obligatoire | TODO | toutes |
 | RS-1 | Statut de H2 | Critique | BLOCKED (auteur) | — |
@@ -175,13 +175,13 @@ T-01 vient en premier : il renumérote toutes les citations, et les tâches suiv
 - **À préserver :** le libellé actuel de H2 (ne pas anticiper RS-1) ; statuts identiques au tableau 26.
 - **Acceptation :** ≤ 120 mots par QR ; toutes les réserves de la liste sont présentes ; aucun statut modifié ; tous les `\ref` résolus.
 
-## T-12 — Résumés compacts (FR, EN)
-- **Priorité :** haute. **Dépend de :** T-14, T-16. **Lingala : BLOCKED** (relecture par un locuteur, décision D3).
+## T-12 — Résumés compacts (FR, EN, Bokuse)
+- **Priorité :** haute. **Dépend de :** T-14, T-16. **Bokuse : READY** sur autorisation explicite de l'auteur le 2026-11-25 ; l'alignement par Codex ne vaut pas relecture linguistique indépendante par un locuteur.
 - **Problème :** VWK-02 et VWK-03 ; 571 mots (FR) et 527 (EN), cinq paragraphes, neuf valeurs.
 - **Correction attendue :** réécrire le résumé FR, puis l'abstract EN en traduction fidèle. Un ou deux paragraphes, 250–300 mots, dans l'ordre : contexte → problème (E1/E2) → objectif → méthodologie (alternatives simples, protocoles versionnés, un ou deux hôtes) → principaux résultats → contribution et portée. Valeurs conservées : au plus trois, prises parmi celles déjà présentes (proposition : 0,9951 → 0,4374 pour CICIDS2017 ; « environ 2 % » de surcoût intra-tâche). Aucune nouvelle valeur.
 - **Réserves obligatoires :** H4 réfutée *sous son critère préenregistré* ; rattachement unité par unité *partiel* ; aucun avantage mesuré propre à l'organisation en agents ; reprise due au magasin d'idempotence ; validité limitée au laboratoire et aux sources analysées séparément ; corrélation évaluée sur scénarios synthétiques.
 - **À préserver :** mots-clés ; libellé actuel de H2 tant que RS-1 n'est pas arbitré.
-- **Acceptation :** FR et EN ≤ 300 mots (`wc -w` sur le source sans commandes) ; les six éléments sont identifiables (liste dans le retour avec la phrase qui porte chacun) ; toutes les réserves obligatoires sont présentes ; le FR et l'EN contiennent les mêmes affirmations ; le Bokuse est inchangé et signalé « à aligner après relecture ».
+- **Acceptation :** FR et EN ≤ 300 mots (`wc -w` sur le source sans commandes) ; les six éléments sont identifiables (liste dans le retour avec la phrase qui porte chacun) ; toutes les réserves obligatoires sont présentes ; le FR et l'EN contiennent les mêmes affirmations ; le Bokuse est aligné sur ces mêmes affirmations, avec mention explicite de l'absence de relecture linguistique indépendante.
 
 ## T-13 — Synthèse « confirme / nuance / apporte » (optionnelle)
 - **Statut :** TODO (non transmise). Seulement si l'auteur la demande : un paragraphe de ≤ 120 mots en fin de `sec:nature-contribution`, sans nouvelle citation.

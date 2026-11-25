@@ -1,5 +1,13 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 — T-05 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-05 est `VERIFIED`. Le tableau 1 relie désormais OS1–OS5 aux QR, énoncés, mesures et preuves existantes ; R3 apparaît comme `OS5 (proposé)` avec `% A VALIDER`. Les objectifs sont numérotés OS1 à OS5 et leurs statuts, recopiés de la matrice de traçabilité sans changement scientifique, figurent après le tableau 26. Cycle complet réussi : PDF 144 pages (4 986 488 octets), aucune référence/citation indéfinie ni relance ; seul l'Overfull préexistant de 2,71071 pt subsiste, avec les messages de coupure de tables longues déjà connus. Pages PDF 27 et 122 contrôlées visuellement. Point restant : faire valider scientifiquement le rattachement R3 → OS5. Prochaine tâche : T-06.
+
+## Décision auteur du 2026-11-25 — Bokuse/lingala autorisé
+
+L'auteur a indiqué « Je valide pour le lingala ». T-12 est donc `READY` pour le Bokuse en plus du français et de l'anglais. Codex peut aligner ce résumé sur la version finale ; cette autorisation ne doit pas être présentée comme une relecture linguistique indépendante par un locuteur.
+
 ## Entrée du 2026-11-25 — T-08 V2 TERMINÉE par Codex
 
 Sur `codex-revision-v2-implementation-20261125`, T-08 est `VERIFIED` : quatre phrases ajoutées ou modifiées, avec transitions vers le positionnement et les objectifs, citation de Le et Zhang pour la sensibilité au protocole et de Hmimou et al. pour les rôles fixés sans comparaison de l'allocation. Les caractérisations existaient déjà dans l'état de l'art (`chapitre2_etat_art.tex:100`, `:141`, `:225-227`). Cycle complet réussi : PDF 143 pages (4 982 296 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant. Pages PDF 23, 24 et 28 contrôlées visuellement. Prochaine tâche : T-05.

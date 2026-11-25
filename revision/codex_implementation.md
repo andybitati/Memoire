@@ -99,5 +99,21 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Compilation :** cycle complet réussi ; PDF 143 pages, 4 982 296 octets. Aucune référence/citation indéfinie ni demande de relance ; seul l'Overfull préexistant de 2,71071 pt subsiste.
 - **Contrôle PDF :** pages PDF 23, 24 et 28 inspectées visuellement ; citations, transitions et objectifs sont lisibles sans débordement.
 - **Problèmes non résolus :** aucun pour T-08.
-- **Commit prévu :** `T-08 : relier la problématique au positionnement et aux objectifs`.
+- **Commit :** `5b72730` — `T-08 : relier la problématique au positionnement et aux objectifs`.
+
+## T-05 — Matrice OS–QR–preuves et statut des objectifs
+
+- **Statut Codex :** `VERIFIED`.
+- **Fichiers modifiés :** `ARIEL_LOGMINER_MEMOIRE_FINAL/chapters/chapitre1_introduction.tex` et `ARIEL_LOGMINER_MEMOIRE_FINAL/chapters/chapitre6_conclusion.tex`.
+- **Diff :** le tableau `tab:qr-hypotheses` conserve ses mesures et reçoit une colonne `OS` en tête et une colonne `Preuve` en fin. Les cinq objectifs sont numérotés OS1 à OS5. La ligne R3 est rattachée à `OS5 (proposé)` avec le commentaire source `% A VALIDER`, sans l'assimiler à une question de recherche.
+- **Preuves :** les renvois ajoutés ciblent les éléments existants de la matrice de traçabilité : `sec:r1-lineage`, `fig:couverture-multiformat`, `tab:benchmark-debit`, `sec:cnp-multivm`, `sec:panne-appariee`, `sec:e-cnp-moindre`, `sec:e-h5`, `fig:routeur-open-set`, `sec:e-h3b`, `tab:baselines-par-jeu`, `sec:r3-cycle` et `tab:statut-model-update`. Tous sont résolus dans le PDF final.
+- **Conclusion :** après le tableau 26, les statuts recopiés de `revision/traceability_matrix.md` sont : OS1 `Atteint partiellement`, OS2 `Atteint`, OS3 `Atteint`, OS4 `Partiellement atteint (comparaison sans routage non exécutée)`, OS5 `Atteint`.
+- **Intégrité scientifique :** aucune mesure, aucun score, protocole, critère, statut d'hypothèse ou conclusion n'a été changé. Le rattachement de R3 à OS5 reste explicitement proposé et à valider.
+- **Compilation :** cycle `pdflatex` → `bibtex build/main` → `pdflatex` ×2 réussi. PDF : 144 pages, 4 986 488 octets. Aucune référence/citation indéfinie et aucune demande de relance.
+- **Avertissements :** l'Overfull préexistant de 2,71071 pt à `chapters/annexes.tex:218` subsiste. Les messages `Infinite glue shrinkage` concernent la coupure de longues tables existantes dans les acronymes et les annexes ; aucun ne touche les deux fichiers modifiés.
+- **Contrôle PDF :** page PDF 27 (page imprimée 6) inspectée : tableau complet, lisible, contenu dans la largeur et sur une page. Page PDF 122 (page imprimée 101) inspectée : les cinq statuts sont lisibles et sans collision. Les rendus temporaires ont été supprimés.
+- **Décision auteur connexe :** le 2026-11-25, l'auteur a explicitement autorisé la révision du Bokuse/lingala pour T-12. Cette autorisation lève le blocage d'implémentation mais ne vaut pas relecture linguistique indépendante.
+- **Problème non résolu :** validation scientifique du rattachement proposé de R3 à OS5.
+- **Reprise Claude (2026-11-25, Codex arrêté par sa limite de débit avant le commit) :** relecture du diff ; libellés harmonisés (« Partiellement atteint » pour OS1 et OS4) ; OS1 précisé « (rattachement R1 partiel) » ; OS5 précisé « avec un résultat défavorable (H4 réfutée sous son critère préenregistré) », suivi d'une phrase qui distingue objectif atteint et hypothèse soutenue ; colonnes étroites du tableau 1 alignées à gauche (espaces de justification supprimés). Recompilation : 144 pages, 0 référence/citation indéfinie, seul l'Overfull préexistant de 2,71 pt ; page PDF 27 contrôlée en image.
+- **Commit :** `T-05 : relier objectifs, questions et preuves`.
 

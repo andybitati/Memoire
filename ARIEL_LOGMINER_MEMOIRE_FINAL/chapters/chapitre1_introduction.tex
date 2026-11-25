@@ -91,17 +91,18 @@ Ces questions n'appellent pas le même type de preuve. Une \textbf{exigence de r
 \centering
 \caption{Questions de recherche, hypothèses et exigences, mesures.}
 \label{tab:qr-hypotheses}
-\small
-\begin{tabularx}{\textwidth}{p{0.07\textwidth} p{0.2\textwidth} X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.065\textwidth} p{0.045\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.24\textwidth}}
 \toprule
-\textbf{QR} & \textbf{Hypothèse ou exigence} & \textbf{Mesure} \\
+\textbf{OS} & \textbf{QR} & \textbf{Hypothèse ou exigence} & \textbf{Mesure} & \textbf{Preuve} \\
 \midrule
-QR1 & R1 ; propriété mesurée & Unités lues et émises dans le schéma commun ; champs standard remplis par source. \\
-QR2 & Propriétés opérationnelles & Débit des architectures A à D ; part des tâches traitées par la seconde machine virtuelle. \\
-QR3 & R2 ; H1 ; H2 & Doublons après une panne contrôlée, avec et sans magasin d'idempotence ; Contract Net contre une table statique et contre un répartiteur au moindre chargé ; mémoire activée ou non dans Contract Net et dans un répartiteur centralisé. \\
-QR4 & H3 & Rejet des sources inconnues et faux rejets ; non-infériorité d'un modèle spécialisé face à un modèle commun ; comparaison avec la même chaîne sans routage. \\
-QR5 & H4 & F1 (moyenne harmonique entre précision et rappel) sur un test tenu à l'écart, comparé à la meilleure règle simple évaluée sur le même test. \\
---- & R3 & Cycle de promotion et de rejet des modèles. \\
+OS1 & QR1 & R1 ; propriété mesurée & Unités lues et émises dans le schéma commun ; champs standard remplis par source. & Section~\ref{sec:r1-lineage} ; figure~\ref{fig:couverture-multiformat}. \\
+OS2 & QR2 & Propriétés opérationnelles & Débit des architectures A à D ; part des tâches traitées par la seconde machine virtuelle. & Tableau~\ref{tab:benchmark-debit} ; section~\ref{sec:cnp-multivm}. \\
+OS3 & QR3 & R2 ; H1 ; H2 & Doublons après une panne contrôlée, avec et sans magasin d'idempotence ; Contract Net contre une table statique et contre un répartiteur au moindre chargé ; mémoire activée ou non dans Contract Net et dans un répartiteur centralisé. & Sections~\ref{sec:panne-appariee}, \ref{sec:e-cnp-moindre} et~\ref{sec:e-h5}. \\
+OS4 & QR4 & H3 & Rejet des sources inconnues et faux rejets ; non-infériorité d'un modèle spécialisé face à un modèle commun ; comparaison avec la même chaîne sans routage. & Figure~\ref{fig:routeur-open-set} ; section~\ref{sec:e-h3b}. \\
+OS5 & QR5 & H4 & F1 (moyenne harmonique entre précision et rappel) sur un test tenu à l'écart, comparé à la meilleure règle simple évaluée sur le même test. & Tableau~\ref{tab:baselines-par-jeu}. \\
+% A VALIDER : rattachement proposé de R3 à OS5 ; R3 ne relève d'aucune QR.
+OS5 (proposé) & --- & R3 & Cycle de promotion et de rejet des modèles. & Section~\ref{sec:r3-cycle} ; tableau~\ref{tab:statut-model-update}. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -138,7 +139,7 @@ Ces énoncés n'ont pas tous la même origine. \textbf{H3 et H4 appartiennent au
 Les objectifs traduisent les questions et hypothèses précédentes en résultats de conception et d'évaluation attendus.
 
 L'\textbf{objectif général} est de concevoir, implémenter et évaluer un prototype modulaire, Ariel Logminer, destiné à la détection d'anomalies candidates dans des journaux système et réseau de formats hétérogènes, et d'attribuer chacune de ses propriétés au mécanisme qui la produit. Il se décline en cinq objectifs spécifiques, alignés sur les questions de recherche :
-\begin{enumerate}
+\begin{enumerate}[label=\textbf{OS\arabic*.}, leftmargin=*]
     \item définir un schéma commun et des adaptateurs pour plusieurs familles de journaux, et mesurer ce que chaque source en remplit ;
     \item concevoir une architecture d'agents à objectifs bornés, dotée d'un protocole d'attribution, de délégation, de reprise et d'audit explicites, et en mesurer le coût ;
     \item confronter la reprise, l'attribution et la mémoire à des architectures de référence qui conservent les mécanismes simples sans organisation en agents ;
