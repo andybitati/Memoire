@@ -1,0 +1,268 @@
+
+### experiments/phase_revision_20261105/E-CICIDS-HOLDOUT-FIX/run_metadata.json
+  protocol = 'E-CICIDS-HOLDOUT-FIX'
+  scenarios = ["DDoS", "PortScan", "Bot", "Infiltration", "WebAttacks"]
+  seeds = [42, 43, 44, 45, 46]
+  train_per_class = 8000
+  test_per_class = 4000
+  input_files = {"data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee", "data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b", "data/raw/Datasets/MachineLearningCSV/Machi
+  input_files.data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv = '6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee'
+  input_files.data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv = 'ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b'
+  input_files.data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv = '53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000'
+  input_files.data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv = '852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34'
+  input_files.data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv = '6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5'
+  input_files.data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv = 'd67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d'
+  input_files.data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv = '52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851'
+  input_files.data/raw/Datasets/MachineLearningCSV/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv = '893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a'
+
+### experiments/phase_revision_20261105/E-CICIDS-HOLDOUT-FIX/decision.json
+  all_positive_f1_mean = 0.4736519455994106
+  min_scenarios_won = 4
+  models = {"RandomForest": {"f1_mean": 0.15937346754267578, "delta_vs_all_positive": -0.3142784780567348, "scenarios_won": 1, "beats_rule": false}, "ExtraTrees": {"f1_mean": 0.1566541990491692, "delta_vs_all_positive": -0.3169977465502414, "scenarios_won": 1, "beats_rule": false}, "HistGradientBoosting": {"f1_mean": 0.21278932871756293, "delta_vs_all_positive": -0.26086261688184764, "scenarios_won": 1, "bea
+  models.RandomForest.delta_vs_all_positive = -0.3142784780567348
+  models.ExtraTrees.delta_vs_all_positive = -0.3169977465502414
+  models.HistGradientBoosting.delta_vs_all_positive = -0.26086261688184764
+  models.LogisticRegression.delta_vs_all_positive = -0.22208521204855797
+  models.SGDLogistic.delta_vs_all_positive = -0.1867746250228673
+  any_model_beats_rule = False
+
+### experiments/phase_revision_20261112/E-CICIDS-WTMC2021-HOLDOUT/run_metadata.json
+  protocol = 'E-CICIDS-WTMC2021-HOLDOUT'
+  features = ["Dst Port", "Flow Duration", "Total Fwd Packet", "Total Bwd packets", "Total Length of Fwd Packet", "Total Length of Bwd Packet", "Fwd Packet Length Max", "Fwd Packet Length Min", "Fwd Packet Length Mean", "Fwd Packet Length Std", "Bwd Packet Length Max", "Bwd Packet Length Min", "Bwd Packet Length Mean", "Bwd Packet Length Std", "Flow Bytes/s", "Flow Packets/s", "Flow IAT Mean", "Flow IAT Std", 
+  input_files = {"data/raw/external/CICIDS2017-WTMC2021/csv/Friday-WorkingHours.csv": "8bf5a79222d2a553b75fe1ee81cc3ddff89b87befaef52e62368fdb2e3a79def", "data/raw/external/CICIDS2017-WTMC2021/csv/Monday-WorkingHours.csv": "580bc5b3a48ccaa9b61d6936bb88adb00a6a069a02c974e946bd324bc09971bc", "data/raw/external/CICIDS2017-WTMC2021/csv/Thursday-WorkingHours.csv": "3db32a8e9a4da80aa15fd0bbf69733c8de8c6e6147fe279770eec
+
+### experiments/phase_revision_20261112/E-CICIDS-WTMC2021-HOLDOUT/decision.json
+  all_positive_f1_mean = 0.34107583315546536
+  min_scenarios_won = 4
+  models = {"RandomForest": {"f1_mean": 0.20059141332204874, "delta_vs_all_positive": -0.1404844198334166, "scenarios_won": 1, "beats_rule": false}, "ExtraTrees": {"f1_mean": 0.20172828686671643, "delta_vs_all_positive": -0.13934754628874893, "scenarios_won": 1, "beats_rule": false}, "HistGradientBoosting": {"f1_mean": 0.20124845928065638, "delta_vs_all_positive": -0.13982737387480898, "scenarios_won": 1, "b
+  models.RandomForest.delta_vs_all_positive = -0.1404844198334166
+  models.ExtraTrees.delta_vs_all_positive = -0.13934754628874893
+  models.HistGradientBoosting.delta_vs_all_positive = -0.13982737387480898
+  models.LogisticRegression.delta_vs_all_positive = -0.11411951125248829
+  models.SGDLogistic.delta_vs_all_positive = -0.129522517343937
+  any_model_beats_rule = False
+
+### experiments/phase_revision_20261104/agent_2_hdfs/agent2_hdfs_full_20261104T131314Z__result.json
+  run_id = 'agent2_hdfs_full_20261104T131314Z'
+  protocol = {"source_partition_run_id": "ds_hdfs_block_20260910T081756Z", "partition_unit": "block_id ordered by first raw-log occurrence", "split_ratios": [0.6, 0.2, 0.2], "train_sample_blocks_per_seed": 6000, "train_sample_seeds": [42, 43, 44, 45, 46], "validation_blocks": "full 20% partition", "test_blocks": "full 20% partition", "drain3_fit": "sampled train only, one miner per seed", "drain3_inference": "
+  protocol.source_partition_run_id = 'ds_hdfs_block_20260910T081756Z'
+  protocol.partition_unit = 'block_id ordered by first raw-log occurrence'
+  protocol.split_ratios = [0.6, 0.2, 0.2]
+  protocol.train_sample_blocks_per_seed = 6000
+  protocol.train_sample_seeds = [42, 43, 44, 45, 46]
+  protocol.validation_blocks = 'full 20% partition'
+  protocol.test_blocks = 'full 20% partition'
+  protocol.drain3_fit = 'sampled train only, one miner per seed'
+  protocol.drain3_inference = 'persisted/reloaded state; match_only on validation/test'
+  protocol.threshold_selection = 'validation only; maximize F1, then lower FPR, higher MCC, higher threshold'
+  protocol.block_aggregator_selection = 'validation only among maximum, mean, abnormal_ratio'
+  protocol.test_use = 'single final evaluation per seed after all choices'
+  inputs = {"raw_path": "data/raw/Datasets/HDFS_1/HDFS.log", "raw_sha256": "0783096174d7832c618337f9609e06e04abd86ddd7089b3c12b407e63bfebc52", "raw_sha256_source": "experiments/phase_dataset_strengthening/raw/ds_hdfs_block_20260910T081756Z__hdfs_block_result.json", "labels_path": "data/raw/Datasets/HDFS_1/anomaly_label.csv", "labels_sha256": "1c711ed6c8848fc3243fb4d092f172f31d128c8a6ec7f26ebba72ab931885ed8",
+  inputs.labels_path = 'data/raw/Datasets/HDFS_1/anomaly_label.csv'
+  inputs.labels_sha256 = '1c711ed6c8848fc3243fb4d092f172f31d128c8a6ec7f26ebba72ab931885ed8'
+  inputs.partition_path = 'experiments/phase_dataset_strengthening/processed/ds_hdfs_block_20260910T081756Z__hdfs_full_block_partitions.txt.gz'
+  inputs.partition_sha256 = 'f624809b51c258f2817631b393b75e1205814f00104896a1b7cd324bc12df0d4'
+  partition_counts = {"train": 345036, "validation": 115012, "test": 115013}
+  partition_counts.train = 345036
+  partition_counts.validation = 115012
+  partition_counts.test = 115013
+  prevalence = [{"partition": "full_train", "seed": "", "n_blocks": 345036, "positive_blocks": 11158, "prevalence": 0.0323386545172098}, {"partition": "full_validation", "seed": "", "n_blocks": 115012, "positive_blocks": 4001, "prevalence": 0.03478767432963517}, {"partition": "full_test", "seed": "", "n_blocks": 115013, "positive_blocks": 1679, "prevalence": 0.014598349751767192}, {"partition": "sampled_train", 
+  prevalence[0].partition = 'full_train'
+  prevalence[0].seed = ''
+  prevalence[0].n_blocks = 345036
+  prevalence[0].positive_blocks = 11158
+  prevalence[0].prevalence = 0.0323386545172098
+  drain3 = {"42": {"state_path": "revision_reports/agent_2/hdfs_seed42_drain3_state.bin", "state_sha256_before_inference": "deb37a7c9feb396df2d9dde336e707b225ef508e439df9516f9457ef73d06ab7", "fit_events": 126368, "cluster_count": 28, "fit_partition": "sampled_train_only", "inference_method": "match_only", "inference_updates": 0, "state_sha256_after_inference": "deb37a7c9feb396df2d9dde336e707b225ef508e439df95
+  drain3.42.fit_events = 126368
+  drain3.42.cluster_count = 28
+  drain3.42.fit_partition = 'sampled_train_only'
+  drain3.42.cluster_count_after_inference = 28
+  drain3.43.fit_events = 126296
+  drain3.43.cluster_count = 26
+  drain3.43.fit_partition = 'sampled_train_only'
+  drain3.43.cluster_count_after_inference = 26
+  drain3.44.fit_events = 126035
+  drain3.44.cluster_count = 24
+  drain3.44.fit_partition = 'sampled_train_only'
+  drain3.44.cluster_count_after_inference = 24
+  drain3.45.fit_events = 127261
+  drain3.45.cluster_count = 36
+  drain3.45.fit_partition = 'sampled_train_only'
+  drain3.45.cluster_count_after_inference = 36
+  drain3.46.fit_events = 126306
+  drain3.46.cluster_count = 32
+  drain3.46.fit_partition = 'sampled_train_only'
+  drain3.46.cluster_count_after_inference = 32
+  normal_train_event_counts = {"42": 123311, "43": 123060, "44": 122775, "45": 123605, "46": 122951}
+  diagnostics = {"unparsed_selected_lines": 0, "multi_selected_block_lines": 0, "missing_blocks": {"validation": 0, "test": 0}}
+  diagnostics.unparsed_selected_lines = 0
+  diagnostics.multi_selected_block_lines = 0
+  diagnostics.missing_blocks.validation = 0
+  diagnostics.missing_blocks.test = 0
+  per_seed = [{"seed": 42, "event_threshold": 3.181118253462834, "event_validation": {"n": 2122752, "prevalence": 0.035776671038350215, "precision": 0.8073508522727273, "recall": 0.11974455197840543, "f1": 0.2085564563290486, "pr_auc": 0.1397903137062779, "mcc": 0.30341770387400196, "fpr": 0.0010601878926542658, "tp": 9094, "fp": 2170, "tn": 2044637, "fn": 66851, "predicted_positive": 11264, "threshold": 3.181
+  per_seed[0].seed = 42
+  per_seed[0].event_threshold = 3.181118253462834
+  per_seed[0].event_validation = {"n": 2122752, "prevalence": 0.035776671038350215, "precision": 0.8073508522727273, "recall": 0.11974455197840543, "f1": 0.2085564563290486, "pr_auc": 0.1397903137062779, "mcc": 0.30341770387400196, "fpr": 0.0010601878926542658, "tp": 9094, "fp": 2170, "tn": 2044637, "fn": 66851, "predicted_positive": 11264, "threshold": 3.181118253462834}
+  per_seed[0].event_validation.prevalence = 0.035776671038350215
+  per_seed[0].event_validation.predicted_positive = 11264
+  per_seed[0].event_validation.threshold = 3.181118253462834
+  per_seed[0].event_test = {"n": 1766455, "prevalence": 0.009471512152871146, "precision": 0.5169305724725944, "recall": 0.1268304345227422, "f1": 0.20368592820119025, "pr_auc": 0.10097767012793556, "mcc": 0.25285314779107254, "fpr": 0.0011333215981491939, "tp": 2122, "fp": 1983, "tn": 1747741, "fn": 14609, "predicted_positive": 4105, "threshold": 3.181118253462834}
+  per_seed[0].event_test.prevalence = 0.009471512152871146
+  per_seed[0].event_test.predicted_positive = 4105
+  per_seed[0].event_test.threshold = 3.181118253462834
+  per_seed[0].aggregators[0].threshold = 4.303550196791659
+  per_seed[0].aggregators[0].validation = {"n": 115012, "prevalence": 0.03478767432963517, "precision": 0.9052096569250317, "recall": 0.8902774306423394, "f1": 0.8976814516129032, "pr_auc": 0.7697641350016181, "mcc": 0.8940586734327889, "fpr": 0.003360027384673591, "tp": 3562, "fp": 373, "tn": 110638, "fn": 439, "predicted_positive": 3935, "threshold": 4.303550196791659}
+  per_seed[0].aggregators[0].test = {"n": 115013, "prevalence": 0.014598349751767192, "precision": 0.7136150234741784, "recall": 0.7242406194163192, "f1": 0.7188885604493054, "pr_auc": 0.4840500861626317, "mcc": 0.714712869268156, "fpr": 0.004305857024370445, "tp": 1216, "fp": 488, "tn": 112846, "fn": 463, "predicted_positive": 1704, "threshold": 4.303550196791659}
+  per_seed[0].selected_aggregator = 'mean'
+  per_seed[0].selected_block_threshold = 1.2729429339548877
+  per_seed[0].validation = {"n": 115012, "prevalence": 0.03478767432963517, "precision": 0.8964821868698185, "recall": 1.0, "f1": 0.9454158790170132, "pr_auc": 0.8502954792377856, "mcc": 0.9448551488798824, "fpr": 0.004161749736512598, "tp": 4001, "fp": 462, "tn": 110549, "fn": 0, "predicted_positive": 4463, "threshold": 1.2729429339548877}
+  per_seed[0].validation.prevalence = 0.03478767432963517
+  per_seed[0].validation.predicted_positive = 4463
+  per_seed[0].validation.threshold = 1.2729429339548877
+  per_seed[0].test = {"n": 115013, "prevalence": 0.014598349751767192, "precision": 0.7673674588665448, "recall": 1.0, "f1": 0.8683734160848203, "pr_auc": 0.8493541464569154, "mcc": 0.8740257985115247, "fpr": 0.004491150052058517, "tp": 1679, "fp": 509, "tn": 112825, "fn": 0, "predicted_positive": 2188, "threshold": 1.2729429339548877}
+  per_seed[0].test.prevalence = 0.014598349751767192
+  per_seed[0].test.predicted_positive = 2188
+  per_seed[0].test.threshold = 1.2729429339548877
+  across_seed_intervals = {"precision": {"n_seeds": 5, "mean": 0.7673674588665448, "standard_deviation": 0.0, "ci95_student_lower": 0.7673674588665448, "ci95_student_upper": 0.7673674588665448, "minimum": 0.7673674588665448, "maximum": 0.7673674588665448, "interval_definition": "IC bilatéral de Student à 95 % sur les cinq graines d'échantillonnage train"}, "recall": {"n_seeds": 5, "mean": 1.0, "standard_deviation": 0.0, "c
+  across_seed_intervals.precision.n_seeds = 5
+  across_seed_intervals.recall.n_seeds = 5
+  across_seed_intervals.f1.n_seeds = 5
+  across_seed_intervals.pr_auc.n_seeds = 5
+  across_seed_intervals.mcc.n_seeds = 5
+  across_seed_intervals.fpr.n_seeds = 5
+  artifacts = ["revision_reports/agent_2/agent2_hdfs_full_20261104T131314Z__seed_metrics.csv", "revision_reports/agent_2/agent2_hdfs_full_20261104T131314Z__partition_prevalence.csv", "revision_reports/agent_2/agent2_hdfs_full_20261104T131314Z__result.json"]
+
+### experiments/phase_dataset_strengthening/raw/ds_bgl_known_unknown_20260910T082706Z__bgl_known_unknown_result.json
+  run_id = 'ds_bgl_known_unknown_20260910T082706Z'
+  protocol = {"prepared_events": "data/processed/final_experiments_2026/phase_3/prepared", "feature_bundle": "data/processed/final_experiments_2026/phase_3/prepared/bgl_feature_bundle.npz", "known_rule": "drain_cluster_id_nonzero", "groups": ["ALL", "KNOWN_TEMPLATE", "UNKNOWN_TEMPLATE"], "models": ["Histogram", "UnknownTemplateBaseline"], "threshold_partition": "validation_only"}
+  protocol.known_rule = 'drain_cluster_id_nonzero'
+  protocol.models = ["Histogram", "UnknownTemplateBaseline"]
+  protocol.threshold_partition = 'validation_only'
+  inputs = {"feature_bundle": "data/processed/final_experiments_2026/phase_3/prepared/bgl_feature_bundle.npz", "feature_bundle_sha256": "5a0758c56b00456a4a99b04e0e06578e8b1eea8f37d6856bae13813587b4acdc", "validation_events_sha256": "1d49c3c606fcf20337c88ed58e70082d6b43a90ad1ccc1a35f4c3e82902c68b6", "test_events_sha256": "e3c399b0cd863f0d78ca4754daefd6f0996e02a121a316ddef1036975201157a"}
+  inputs.validation_events_sha256 = '1d49c3c606fcf20337c88ed58e70082d6b43a90ad1ccc1a35f4c3e82902c68b6'
+  inputs.test_events_sha256 = 'e3c399b0cd863f0d78ca4754daefd6f0996e02a121a316ddef1036975201157a'
+  threshold = 10.81975828421028
+  threshold_selected_on = 'validation_only'
+  validation_metrics = {"n": 17764, "prevalence": 0.4574420175636118, "precision": 0.5791049030786773, "recall": 1.0, "f1": 0.733459698528748, "pr_auc": 0.5791049030786773, "mcc": 0.47353924516771523, "fpr": 0.6127827350072629, "tp": 8126, "fp": 5906, "tn": 3732, "fn": 0, "predicted_positive": 14032, "threshold": 10.81975828421028}
+  validation_metrics.prevalence = 0.4574420175636118
+  validation_metrics.predicted_positive = 14032
+  validation_metrics.threshold = 10.81975828421028
+  test_rows = 19908
+  group_metrics = [{"model": "Histogram", "group": "ALL", "n": 19908, "prevalence": 0.14491661643560377, "precision": 0.8411078717201166, "recall": 1.0, "f1": 0.9136975455265242, "pr_auc": 0.8411078717201166, "mcc": 0.9023188879563112, "fpr": 0.03201550842977149, "tp": 2885, "fp": 545, "tn": 16478, "fn": 0, "predicted_positive": 3430, "threshold": 10.81975828421028}, {"model": "UnknownTemplateBaseline", "group": "A
+  group_metrics[0].model = 'Histogram'
+  group_metrics[0].prevalence = 0.14491661643560377
+  group_metrics[0].predicted_positive = 3430
+  group_metrics[0].threshold = 10.81975828421028
+  quantification = {"unknown_template_rate": 0.898081173397629, "anomaly_rate_unknown_group": 0.16136249230941327, "anomaly_rate_known_group": 0.0, "histogram_true_positives_on_unknown": 2885, "histogram_true_positives_total": 2885, "fraction_histogram_true_positives_on_unknown": 1.0, "novelty_baseline_f1_over_histogram_f1": 0.30413215180119435, "novelty_baseline_recall": 1.0, "histogram_recall": 1.0}
+  quantification.unknown_template_rate = 0.898081173397629
+  quantification.anomaly_rate_unknown_group = 0.16136249230941327
+  quantification.anomaly_rate_known_group = 0.0
+  quantification.histogram_true_positives_on_unknown = 2885
+  quantification.histogram_true_positives_total = 2885
+  quantification.fraction_histogram_true_positives_on_unknown = 1.0
+  assertions = {"groups_exhaustive": true, "groups_disjoint": true, "template_ids_match_prepared_csv": true, "test_not_used_for_threshold": true}
+  assertions.test_not_used_for_threshold = True
+  artifacts = ["experiments/phase_dataset_strengthening/raw/ds_bgl_known_unknown_20260910T082706Z__bgl_group_metrics.csv", "experiments/phase_dataset_strengthening/figures/dataset_03_bgl_known_unknown_f1.png", "experiments/phase_dataset_strengthening/figures/dataset_04_bgl_novelty_baseline.png"]
+
+### experiments/phase_revision_20261104/agent_4_csecic/agent4_csecic_shortcut_20261104T144738Z__result.json
+  run_id = 'agent4_csecic_shortcut_20261104T144738Z'
+  inputs = {"raw_files": {"2018-02-15": {"path": "data/raw/external/CSE-CIC-IDS2018/Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv", "bytes": 375945899, "sha256": "fa2947a8256d81ee9103ae16139d62d0e17aa23e696ee80d9e76fb51c01c9c4b"}, "2018-02-16": {"path": "data/raw/external/CSE-CIC-IDS2018/Friday-16-02-2018_TrafficForML_CICFlowMeter.csv", "bytes": 333723605, "sha256": "1a4919faa0c49c7af97230b0c2d076eba23ee
+  inputs.published_pools.train = {"path": "experiments/phase_dataset_strengthening/processed/external_csecicids2018_20260910T230136Z_train_pool.csv.gz", "sha256": "8cada8131373deff826bd106732a0fed28d553714d0a0cc61fce02108d0db48c"}
+  inputs.published_pools.test = {"path": "experiments/phase_dataset_strengthening/processed/external_csecicids2018_20260910T230136Z_test_pool.csv.gz", "sha256": "452e6688fd114b3f6206a796aeb38e85d3cbdece75d84688c9f0d8f3e17636b4"}
+  protocol = {"part1": "pools publies, 10 000/classe/graine, seed_sample identique, seuil 0,5", "part2": "Bernoulli uniforme taux 0.15 par journee (graines 7000/7001), train 50000 lignes a prevalence naturelle, test = echantillon complet de la journee de test a prevalence naturelle ; intra-jour : split aleatoire 50/50 par graine", "models": "RF(120 arbres, max_depth 28, min_samples_leaf 2, class_weight balance
+  protocol.models = 'RF(120 arbres, max_depth 28, min_samples_leaf 2, class_weight balanced) ; LR(StandardScaler + lbfgs, class_weight balanced, max_iter 1000)'
+  protocol.seeds = [42, 43, 44, 45, 46]
+  protocol.threshold = 0.5
+  protocol.selection_on_test = False
+  part1_summary = [{"model": "RandomForest", "feature_set": "ALL", "f1_mean": 0.4008821965129756, "f1_min": 0.12960538619786796, "f1_max": 0.6213765182186234, "precision_mean": 0.6572936920636752, "precision_min": 0.31086614173228344, "precision_max": 0.9985590778097982, "recall_mean": 0.4192600000000001, "recall_min": 0.0693, "recall_max": 0.7674, "fpr_mean": 0.44986000000000004, "fpr_min": 0.0001, "fpr_max": 0.87
+  part1_summary[0].model = 'RandomForest'
+  part1_summary[0].precision_mean = 0.6572936920636752
+  part1_summary[0].precision_min = 0.31086614173228344
+  part1_summary[0].precision_max = 0.9985590778097982
+  part1_summary[0].prevalence_mean = 0.5
+  part1_summary[0].prevalence_min = 0.5
+  part1_summary[0].prevalence_max = 0.5
+  part1_summary[0].n_seeds = 5
+  part1_top_importances = {"LogisticRegression|permutation_f1_test_balanced_4000": [{"feature": "Dst Port", "importance": 0.5004331810288466}, {"feature": "Fwd Seg Size Min", "importance": 0.1391182039641089}, {"feature": "Pkt Len Var", "importance": 0.12019050202456165}, {"feature": "PSH Flag Cnt", "importance": 0.04800942080218007}, {"feature": "Init Fwd Win Byts", "importance": 0.022728476807975777}, {"feature": "Subflo
+  part1_top_importances.LogisticRegression|permutation_f1_test_balanced_4000 = [{"feature": "Dst Port", "importance": 0.5004331810288466}, {"feature": "Fwd Seg Size Min", "importance": 0.1391182039641089}, {"feature": "Pkt Len Var", "importance": 0.12019050202456165}, {"feature": "PSH Flag Cnt", "importance": 0.04800942080218007}, {"feature": "Init Fwd Win Byts", "importance": 0.022728476807975777}, {"feature": "Subflow Fwd Byts", "importance": 0.01945425786466104}, {"featur
+  part1_top_importances.RandomForest|permutation_f1_test_balanced_4000 = [{"feature": "Dst Port", "importance": 0.21259783418371866}, {"feature": "Init Bwd Win Byts", "importance": 0.12319094189851075}, {"feature": "Pkt Len Max", "importance": 0.10735860132625151}, {"feature": "Init Fwd Win Byts", "importance": 0.0902592534429651}, {"feature": "Bwd IAT Max", "importance": 0.08373943003608252}, {"feature": "Bwd Pkts/s", "importance": 0.08232209443779988}, {"feature": "F
+  part1_family_predicted_attack_rate = [{"model": "LogisticRegression", "feature_set": "ALL", "family": "Benign", "mean": 0.0015800000000000002, "min": 0.0003, "max": 0.0063}, {"model": "LogisticRegression", "feature_set": "ALL", "family": "Hulk_port80", "mean": 1.0, "min": 1.0, "max": 1.0}, {"model": "LogisticRegression", "feature_set": "ALL", "family": "SlowHTTPTest_port21", "mean": 1.0, "min": 1.0, "max": 1.0}, {"model": "LogisticRe
+  part1_family_predicted_attack_rate[0].model = 'LogisticRegression'
+  part1_dst_port_pools = {"train_2018-02-15|target=0": {"n": 50000, "share_lt_1024": 0.75838, "top_ports": {"53": 16685, "80": 9286, "443": 7756, "3389": 3766, "445": 2907, "0": 947}}, "train_2018-02-15|target=1": {"n": 50000, "share_lt_1024": 1.0, "top_ports": {"80": 50000}}, "test_2018-02-16|target=0": {"n": 50000, "share_lt_1024": 0.00068, "top_ports": {"0": 18, "50744": 14, "50290": 13, "43162": 13, "43096": 13, "5915
+  part1_dst_port_pools.train_2018-02-15|target=0 = {"n": 50000, "share_lt_1024": 0.75838, "top_ports": {"53": 16685, "80": 9286, "443": 7756, "3389": 3766, "445": 2907, "0": 947}}
+  part1_dst_port_pools.train_2018-02-15|target=1 = {"n": 50000, "share_lt_1024": 1.0, "top_ports": {"80": 50000}}
+  part1_dst_port_pools.test_2018-02-16|target=0 = {"n": 50000, "share_lt_1024": 0.00068, "top_ports": {"0": 18, "50744": 14, "50290": 13, "43162": 13, "43096": 13, "59152": 12}}
+  part1_dst_port_pools.test_2018-02-16|target=1 = {"n": 50000, "share_lt_1024": 1.0, "top_ports": {"80": 38472, "21": 11528}}
+  part2_audit = {"2018-02-15": {"rows_scanned": 1048575, "repeated_header_rows": 0, "label_counts_full_file": {"DoS attacks-GoldenEye": 41508, "Benign": 996077, "DoS attacks-Slowloris": 10990}, "sample_rows": 157319, "sample_prevalence": 0.04994310922393354, "full_file_prevalence": 0.050066042009393685}, "2018-02-16": {"rows_scanned": 1048574, "repeated_header_rows": 1, "label_counts_full_file": {"DoS attacks-Slo
+  part2_audit.2018-02-15.rows_scanned = 1048575
+  part2_audit.2018-02-15.repeated_header_rows = 0
+  part2_audit.2018-02-15.label_counts_full_file = {"DoS attacks-GoldenEye": 41508, "Benign": 996077, "DoS attacks-Slowloris": 10990}
+  part2_audit.2018-02-15.sample_rows = 157319
+  part2_audit.2018-02-15.sample_prevalence = 0.04994310922393354
+  part2_audit.2018-02-15.full_file_prevalence = 0.050066042009393685
+  part2_audit.2018-02-16.rows_scanned = 1048574
+  part2_audit.2018-02-16.repeated_header_rows = 1
+  part2_audit.2018-02-16.label_counts_full_file = {"DoS attacks-SlowHTTPTest": 139890, "Benign": 446772, "DoS attacks-Hulk": 461912}
+  part2_audit.2018-02-16.label_counts_full_file.DoS attacks-SlowHTTPTest = 139890
+  part2_audit.2018-02-16.sample_rows = 157366
+  part2_audit.2018-02-16.sample_prevalence = 0.5713559472821321
+  part2_audit.2018-02-16.full_file_prevalence = 0.573924205635463
+  part2_summary = [{"direction": "15_to_16", "model": "RandomForest", "feature_set": "ALL", "f1_mean": 0.09591473824406016, "f1_min": 0.03796929724067952, "f1_max": 0.23483680981595093, "precision_mean": 0.999645499525526, "precision_min": 0.9994256174612292, "precision_max": 0.9999164089275265, "recall_mean": 0.05205979179642317, "recall_min": 0.019352255538749, "recall_max": 0.13304119583592847, "fpr_mean": 1.482
+  part2_summary[0].model = 'RandomForest'
+  part2_summary[0].precision_mean = 0.999645499525526
+  part2_summary[0].precision_min = 0.9994256174612292
+  part2_summary[0].precision_max = 0.9999164089275265
+  part2_summary[0].prevalence_mean = 0.5713559472821321
+  part2_summary[0].prevalence_min = 0.5713559472821321
+  part2_summary[0].prevalence_max = 0.5713559472821321
+  part2_summary[0].n_seeds = 5
+  part2_family_predicted_attack_rate = [{"direction": "15_to_16", "model": "LogisticRegression", "feature_set": "ALL", "family": "Benign", "mean": 0.015293385121712574, "min": 0.0008746701455806921, "max": 0.05001927239303822}, {"direction": "15_to_16", "model": "LogisticRegression", "feature_set": "ALL", "family": "DoS attacks-Hulk", "mean": 1.0, "min": 1.0, "max": 1.0}, {"direction": "15_to_16", "model": "LogisticRegression", "featur
+  part2_family_predicted_attack_rate[0].model = 'LogisticRegression'
+  part2_dst_port_by_family_sample = {"2018-02-15|Benign": {"n_sample": 149462, "share_dst_port_lt_1024": 0.760066103758815, "top_ports": {"53": 50038, "80": 27814, "443": 23406, "3389": 11229, "445": 8568, "0": 2833}}, "2018-02-15|DoS attacks-GoldenEye": {"n_sample": 6173, "share_dst_port_lt_1024": 1.0, "top_ports": {"80": 6173}}, "2018-02-15|DoS attacks-Slowloris": {"n_sample": 1684, "share_dst_port_lt_1024": 1.0, "top_ports": {"80
+  part2_dst_port_by_family_sample.2018-02-15|Benign.n_sample = 149462
+  part2_dst_port_by_family_sample.2018-02-15|DoS attacks-GoldenEye.n_sample = 6173
+  part2_dst_port_by_family_sample.2018-02-15|DoS attacks-Slowloris.n_sample = 1684
+  part2_dst_port_by_family_sample.2018-02-16|Benign.n_sample = 67454
+  part2_dst_port_by_family_sample.2018-02-16|DoS attacks-Hulk.n_sample = 69107
+  part2_dst_port_by_family_sample.2018-02-16|DoS attacks-SlowHTTPTest = {"n_sample": 20805, "share_dst_port_lt_1024": 1.0, "top_ports": {"21": 20805}}
+  part2_dst_port_by_family_sample.2018-02-16|DoS attacks-SlowHTTPTest.n_sample = 20805
+  artifacts = {"part1_published_setting_rows": "revision_reports/agent_4/artifacts/csecic/agent4_csecic_shortcut_20261104T144738Z__part1_published_setting_rows.csv", "part1_importances": "revision_reports/agent_4/artifacts/csecic/agent4_csecic_shortcut_20261104T144738Z__part1_importances.csv", "part1_family_rates": "revision_reports/agent_4/artifacts/csecic/agent4_csecic_shortcut_20261104T144738Z__part1_family_
+  artifacts.part1_published_setting_rows = 'revision_reports/agent_4/artifacts/csecic/agent4_csecic_shortcut_20261104T144738Z__part1_published_setting_rows.csv'
+  artifacts.part2_observed_prevalence_rows = 'revision_reports/agent_4/artifacts/csecic/agent4_csecic_shortcut_20261104T144738Z__part2_observed_prevalence_rows.csv'
+
+### experiments/phase_dataset_strengthening/aggregated/cicids_protocol_comparison.csv
+  colonnes : ['protocol', 'model', 'n', 'f1', 'pr_auc', 'mcc', 'recall', 'fpr', 'comparability'] ; lignes : 4
+  {"protocol": "Random stratifié (historique)", "model": "RandomForest", "n": "5", "f1": "0.9951423171211558", "pr_auc": "0.9997230309089996", "mcc": "0.9903051686722764", "recall": "0.99365", "fpr": "0.0033499999999999", "comparability": "question_statistique_différente"}
+  {"protocol": "Holdout scénario (historique)", "model": "RandomForest", "n": "25", "f1": "0.1577441435122294", "pr_auc": "0.5568963686635914", "mcc": "0.1443661522793429", "recall": "0.12854", "fpr": "0.0001099999999999", "comparability": "question_statistique_différente"}
+  {"protocol": "Holdout temporel lundi-jeudi→vendredi", "model": "LogisticRegression", "n": "5", "f1": "0.5566145428322669", "pr_auc": "0.8714483141433746", "mcc": "0.43629777498206074", "recall": "0.40096", "fpr": "0.03936", "comparability": "nouveau_protocole_temporel"}
+  {"protocol": "Holdout temporel lundi-jeudi→vendredi", "model": "RandomForest", "n": "5", "f1": "0.4374291751209962", "pr_auc": "0.8307587751071814", "mcc": "0.39911241433182487", "recall": "0.28062", "fpr": "0.0024000000000000002", "comparability": "nouveau_protocole_temporel"}
+
+### experiments/phase_revision_20261105/E-CICIDS-HOLDOUT-FIX/sample_composition.csv
+  colonnes : ['scenario', 'seed', 'part', 'file', 'class', 'rows'] ; lignes : 364
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv", "class": "0", "rows": "453"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv", "class": "1", "rows": "2962"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv", "class": "0", "rows": "730"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv", "class": "1", "rows": "35"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Monday-WorkingHours.pcap_ISCX.csv", "class": "0", "rows": "1967"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv", "class": "0", "rows": "1096"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv", "class": "0", "rows": "630"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv", "class": "1", "rows": "42"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Tuesday-WorkingHours.pcap_ISCX.csv", "class": "0", "rows": "1543"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Tuesday-WorkingHours.pcap_ISCX.csv", "class": "1", "rows": "255"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Wednesday-workingHours.pcap_ISCX.csv", "class": "0", "rows": "1581"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Wednesday-workingHours.pcap_ISCX.csv", "class": "1", "rows": "4706"}
+
+### experiments/phase_revision_20261112/E-CICIDS-WTMC2021-HOLDOUT/sample_composition.csv
+  colonnes : ['scenario', 'seed', 'part', 'file', 'class', 'rows'] ; lignes : 247
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Monday-WorkingHours.csv", "class": "0", "rows": "2204"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Thursday-WorkingHours.csv", "class": "0", "rows": "2162"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Thursday-WorkingHours.csv", "class": "1", "rows": "5"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Tuesday-WorkingHours.csv", "class": "0", "rows": "1807"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Tuesday-WorkingHours.csv", "class": "1", "rows": "153"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Wednesday-WorkingHours.csv", "class": "0", "rows": "1827"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Wednesday-WorkingHours.csv", "class": "1", "rows": "4105"}
+  {"scenario": "DDoS", "seed": "42", "part": "train", "file": "Friday-WorkingHours.csv", "class": "1", "rows": "3737"}
+  {"scenario": "DDoS", "seed": "42", "part": "test", "file": "Friday-WorkingHours.csv", "class": "0", "rows": "4000"}
+  {"scenario": "DDoS", "seed": "42", "part": "test", "file": "Friday-WorkingHours.csv", "class": "1", "rows": "4000"}
+  {"scenario": "DDoS", "seed": "43", "part": "train", "file": "Monday-WorkingHours.csv", "class": "0", "rows": "2168"}
+  {"scenario": "DDoS", "seed": "43", "part": "train", "file": "Thursday-WorkingHours.csv", "class": "0", "rows": "2081"}

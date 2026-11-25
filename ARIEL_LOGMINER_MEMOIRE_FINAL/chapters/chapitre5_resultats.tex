@@ -31,12 +31,59 @@ Corrélation & paire d'anomalies & Regroupement en incidents sur corpus synthét
 \end{tabularx}
 \end{table}
 
+Les paramètres de CICIDS2017 sont donnés avec ses résultats (tableau~\ref{tab:cicids-parametres}) ; ceux des trois autres jeux de détection figurent au tableau~\ref{tab:parametres-hdfs-bgl-csecic}, et le détail de HDFS en annexe (tableau~\ref{tab:hdfs-parametres-annexe}). Les hyperparamètres y sont fixés avant l'évaluation, sans recherche ; seuls le seuil et, pour HDFS, l'agrégateur sont choisis, et toujours sur la validation.
+
+\begin{table}[htbp]
+\centering
+\caption{Paramètres des protocoles HDFS, BGL et CSE-CIC-IDS2018.}
+\label{tab:parametres-hdfs-bgl-csecic}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth} *{3}{>{\raggedright\arraybackslash\hspace{0pt}}X}}
+\toprule
+ & \textbf{HDFS} & \textbf{BGL} & \textbf{CSE-CIC-IDS2018} \\
+\midrule
+Unité & Bloc (\texttt{block\_id}) & Événement & Flux \\
+Séparation & Blocs ordonnés par première apparition, 60/20/20 & Trois fenêtres chronologiques disjointes (juillet, septembre, novembre 2005), choisies sans les étiquettes & Entraînement le 15 février 2018, test le 16 \\
+Effectifs (train / validation / test) & $345\,036$ / $115\,012$ / $115\,013$ blocs ; parseur ajusté sur $6\,000$ blocs par graine & $49\,999$ / $17\,764$ / $19\,908$ événements & Échantillons équilibrés : $10\,000$ lignes par classe et par graine ; à la prévalence observée : $50\,000$ lignes d'entraînement, test sur un tirage de 15~\% de la journée \\
+Part des positifs & 3,2~\% / 3,5~\% / 1,5~\% & 0~\% / 45,7~\% / 14,5~\% & 50~\% (équilibré) ; 5,0~\% le 15, 57,1~\% le 16 (observée) \\
+Ajusté sur l'entraînement seul & Drain3 (similarité 0,4, profondeur 4), puis gelé & Drain3, mêmes paramètres, 7 templates, puis gelé ; statistiques de templates & Normalisation des modèles linéaires \\
+Modèles & Histogram (HBOS), score agrégé par bloc & Histogram (HBOS) sur template, source et sévérité & Random Forest (120 arbres, profondeur 28), régression logistique \\
+Seuil & \multicolumn{2}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.5\textwidth}}{Sur la validation : F1 maximal, puis taux de faux positifs minimal, MCC maximal et seuil le plus élevé} & 0,5, par défaut \\
+Graines & 42 à 46 & Une exécution & 42 à 46 \\
+Référence simple & Surprise moyenne des templates et autres règles de bloc & Template inconnu ; sévérité absente de l'entraînement & Port de destination seul \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{CICIDS2017 : influence du protocole}
 \label{sec:cicids-resultats}
 
 \subsection{Question et données}
 
-Les fichiers utilisés sont les CSV d'origine diffusés par le CIC (\texttt{MachineLearningCVE}), sans les corrections proposées par Engelen et al.~\cite{engelen2021troubleshooting} ; les défauts d'étiquetage qu'ils recensent y restent présents. Le holdout par scénario a été répété sur leur version régénérée et réétiquetée (section~\ref{sec:cicids-wtmc}). Trois partitions sont comparées. La séparation aléatoire stratifiée mélange les scénarios : ses lignes sont tirées parmi les premières lignes de chaque fichier, puis rééchantillonnées. Le holdout par scénario réserve au test un fichier d'attaque entier. Le protocole temporel entraîne sur les données du lundi au jeudi et teste le vendredi. Les attaques du vendredi (DDoS, PortScan, Bot) n'apparaissent pas du lundi au jeudi : ce protocole est donc aussi un holdout par catégorie d'attaque, et non une simple séparation chronologique à catégories constantes. La séparation aléatoire et le protocole temporel rassemblent cinq graines ; le holdout par scénario, vingt-cinq évaluations par modèle.
+Les fichiers utilisés sont les CSV d'origine diffusés par le CIC (\textit{Canadian Institute for Cybersecurity}) dans le répertoire \texttt{MachineLearningCVE}, sans les corrections proposées par Engelen et al.~\cite{engelen2021troubleshooting} ; les défauts d'étiquetage qu'ils recensent y restent présents. Le holdout par scénario a été répété sur leur version régénérée et réétiquetée (section~\ref{sec:cicids-wtmc}). Trois partitions sont comparées. La séparation aléatoire stratifiée mélange les scénarios ; ses lignes sont tirées parmi les premières lignes de chaque fichier, puis rééchantillonnées (tableau~\ref{tab:cicids-parametres}). Le holdout par scénario réserve au test un fichier d'attaque entier. Le protocole temporel entraîne sur les données du lundi au jeudi et teste le vendredi. Les attaques du vendredi (DDoS, pour \textit{Distributed Denial of Service} ; PortScan ; Bot) n'apparaissent pas du lundi au jeudi : ce protocole est donc aussi un holdout par catégorie d'attaque, et non une simple séparation chronologique à catégories constantes. La séparation aléatoire et le protocole temporel rassemblent cinq graines ; le holdout par scénario, vingt-cinq évaluations par modèle. Le tableau~\ref{tab:cicids-parametres} résume les paramètres des quatre protocoles. Les tests de la séparation aléatoire et du protocole temporel sont équilibrés : un F1 y est mesuré à une prévalence de 0,5, non à celle des fichiers d'origine.
+
+\begin{table}[H]
+\centering
+\caption{Paramètres des protocoles CICIDS2017.}
+\label{tab:cicids-parametres}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth} *{4}{>{\raggedright\arraybackslash\hspace{0pt}}X}}
+\toprule
+ & \textbf{Aléatoire stratifié} & \textbf{Temporel} & \textbf{Holdout par scénario} & \textbf{Holdout, version corrigée} \\
+\midrule
+Données & 8 fichiers CSV d'origine & Lundi--jeudi, puis vendredi & 8 fichiers CSV d'origine & 5 fichiers journaliers régénérés \\
+Échantillonnage & Réserve équilibrée de $12\,000$ lignes par classe, tirée dans les $200\,000$ premières lignes de chaque fichier, puis 2/3--1/3 stratifié & Réserves de $50\,000$ lignes par classe, puis $10\,000$ par classe et par graine & Au plus $8\,000$ lignes par classe à l'entraînement et $4\,000$ au test, tirées dans toutes les lignes & Comme le holdout par scénario \\
+Effectifs (train / test) & $16\,000$ / $8\,000$ & $20\,000$ / $20\,000$ & Au plus $16\,000$ / $8\,000$, selon le scénario & Comme le holdout par scénario \\
+Prévalence du test & 0,5 & 0,5 & Variable selon le scénario & Variable selon le scénario \\
+Variables & 78 numériques & 78 numériques & 78 numériques & 77, identifiants retirés \\
+Prétraitement & \multicolumn{4}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.75\textwidth}}{Valeurs non finies remplacées par 0, écrêtage à $\pm 10^{12}$ ; normalisation ajustée sur l'entraînement seul pour les modèles linéaires.} \\
+Modèles & Random Forest & Random Forest, régression logistique & \multicolumn{2}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.38\textwidth}}{Random Forest, ExtraTrees, HistGradientBoosting, régression logistique, SGD logistique} \\
+Hyperparamètres & \multicolumn{4}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.75\textwidth}}{Fixés avant l'évaluation, sans recherche : Random Forest à 100 arbres (120 pour le temporel), profondeur 28, feuilles d'au moins 2 lignes, classes pondérées ; régression logistique pondérée, 1\,000 itérations au plus.} \\
+Seuil & \multicolumn{4}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.75\textwidth}}{Seuil par défaut du classifieur (0,5), sans calibration.} \\
+Graines & 42 à 46 & 42 à 46 & 42 à 46, 5 scénarios & 42 à 46, 5 scénarios \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{figure}[H]
   \centering
@@ -73,7 +120,7 @@ ExtraTrees & 0,7378 & 0,0028 & 0,0000 & 0,0000 & 0,0427 & 0,1567 & 0,3085 \\
 \end{tabular}
 \end{table}
 
-Aucun des cinq modèles ne satisfait la règle de décision : tous restent sous la prédiction systématiquement positive en F1 moyen comme en F1 micro. Les modèles ne la dépassent nettement que sur DDoS, et la régression logistique l'égale sur Infiltration, dont le score est dominé par 36 attaques. Sur PortScan, Bot et WebAttacks, une attaque absente de l'entraînement est le plus souvent classée bénigne. Le classement entre candidats est secondaire : SGDLogistic n'est le meilleur qu'au sens d'une désignation faite après coup parmi cinq modèles, et il dépend du seuil par défaut, comme le montre HistGradientBoosting, dont la PR-AUC moyenne est la plus élevée ($0{,}6577$) alors que son F1 reste faible.
+Aucun des cinq modèles ne satisfait la règle de décision : tous restent sous la prédiction systématiquement positive en F1 moyen comme en F1 micro. Les modèles ne la dépassent nettement que sur DDoS, et la régression logistique l'égale sur Infiltration, dont le score est dominé par 36 attaques. Sur PortScan, Bot et WebAttacks, une attaque absente de l'entraînement est le plus souvent classée bénigne. Le classement entre candidats est secondaire : SGDLogistic n'est le meilleur qu'au sens d'une désignation faite après coup parmi cinq modèles, et il dépend du seuil par défaut, comme le montre HistGradientBoosting, dont la PR-AUC (\textit{Area Under the Precision--Recall Curve} -- aire sous la courbe précision--rappel) moyenne est la plus élevée ($0{,}6577$) alors que son F1 reste faible.
 
 \paragraph{Version corrigée de CICIDS2017.}\label{sec:cicids-wtmc} Le même holdout par scénario a été répété, sous un protocole versionné avant son exécution, sur la version régénérée et réétiquetée de CICIDS2017 publiée par Engelen, Rimmer et Joosen (5 fichiers journaliers, $2\,100\,814$ flux). Les cinq modèles, leurs hyperparamètres, les graines, les plafonds et la règle de décision sont inchangés ; les identifiants (adresses, port source, protocole, horodatage) sont retirés des variables. Une première variante exclut les flux étiquetés « tentés » (\textit{Attempted}), attaques sans effet. Une seconde, décidée après lecture de ce résultat, suit la recommandation des auteurs et les compte comme bénins. La décision est identique dans les deux variantes : aucun modèle ne dépasse la prédiction systématiquement positive. Avec exclusion, leur F1 moyen vaut $0{,}20$ à $0{,}23$ contre $0{,}34$ ; avec reclassement bénin, il vaut $0{,}20$ à $0{,}22$ contre $0{,}34$, et au plus deux scénarios sur cinq sont gagnés. Sur ces données, DDoS se transfère presque parfaitement (F1 de $0{,}99$ dans la première variante), tandis que PortScan, Bot et les attaques web restent au niveau du hasard ou en dessous (MCC d'au plus $0{,}03$ dans cette variante). La réfutation sous le critère préenregistré ne tient donc ni aux défauts du jeu d'origine ni au traitement des flux tentés dans ce dispositif.
 
@@ -212,9 +259,11 @@ Le F1 HDFS de $0{,}8684$ se situe dans l'ordre de grandeur de plusieurs résulta
 \section{CSE-CIC-IDS2018 : audit de deux journées}
 \label{sec:csecic-resultats}
 
-Les fichiers du 15 et du 16 février 2018 ont été retéléchargés depuis la source que nous avons vérifiée ; leurs empreintes SHA-256 sont identiques à celles des copies employées par les campagnes. Cet audit porte néanmoins sur deux journées seulement et ne constitue pas une évaluation générale de CSE-CIC-IDS2018. L'entraînement utilise le 15 février et le test le 16. Sur cinq graines, avec des échantillons équilibrés de $20\,000$ lignes par journée et 78 caractéristiques, la régression logistique atteint un F1 moyen de $0{,}9992$, contre $0{,}4014$ pour le Random Forest.
+Cet audit porte sur deux journées seulement et ne constitue pas une évaluation générale de CSE-CIC-IDS2018. L'entraînement utilise le 15 février et le test le 16. Sur cinq graines, avec des échantillons équilibrés de $20\,000$ lignes par journée et 78 caractéristiques, la régression logistique atteint un F1 moyen de $0{,}9992$, contre $0{,}4014$ pour le Random Forest.
 
 À la prévalence observée, une expérience complémentaire tire les lignes indépendamment de leur étiquette et compare les deux directions de transfert. Le tableau~\ref{tab:csecic-prevalence} montre que le résultat favorable du 15 vers le 16 repose principalement sur le port de destination.
+
+Dans ce tableau, LR désigne la \textit{Logistic Regression} (régression logistique) et RF la \textit{Random Forest}.
 
 \begin{table}[H]
 \centering
@@ -235,7 +284,7 @@ intra 16 & 78 & 0,9999 & 1,0000 \\
 \end{tabular}
 \end{table}
 
-Une règle fixe qui déclare attaque tout flux dont le port de destination est inférieur à 1024 atteint elle aussi $0{,}9997$ sur le 16 février, mais seulement $0{,}1215$ sur le 15. Le transfert inverse ne dépasse pas $0{,}2342$. La régression logistique exploite donc un raccourci propre à la journée de test plutôt qu'une signature générale des attaques. Le Random Forest n'est pas intrinsèquement faible : il atteint $0{,}9986$ et $1{,}0000$ en intra-journée, mais n'extrapole pas du port 80, vu le 15 février, au port 21 de SlowHTTPTest le 16. Les fichiers vérifiés s'arrêtent par ailleurs à une limite de lignes compatible avec une exportation par tableur ; cette propriété de la distribution est conservée comme limite du corpus, sans remettre en cause sa provenance.
+Une règle fixe qui déclare attaque tout flux dont le port de destination est inférieur à 1024 atteint elle aussi $0{,}9997$ sur le 16 février, mais seulement $0{,}1215$ sur le 15. Le transfert inverse ne dépasse pas $0{,}2342$. La régression logistique exploite donc un raccourci propre à la journée de test plutôt qu'une signature générale des attaques. Le Random Forest n'est pas intrinsèquement faible : il atteint $0{,}9986$ et $1{,}0000$ en intra-journée, mais n'extrapole pas du port 80, vu le 15 février, au port 21 de SlowHTTPTest le 16. Les fichiers s'arrêtent par ailleurs à une limite de lignes compatible avec une exportation par tableur ; cette propriété de la distribution est conservée comme limite du corpus.
 
 \section{Routeur open-set}
 
@@ -255,7 +304,7 @@ Pour les journaux texte, les scores du routeur reprennent les colonnes \texttt{d
 \section{Spécialisation des modèles}
 \label{sec:e-h3b}
 
-Un protocole versionné avant son exécution compare un modèle commun aux trois familles à un modèle propre à chacune, avec le même espace de 17 variables et les mêmes hyperparamètres. Les familles sont CICIDS2017, UNSW-NB15 et Linux/auth ; ce dernier est un jeu public synthétique, généré avec la bibliothèque Faker et diffusé sur Kaggle, de sorte que ses résultats ne valent pas pour des journaux réels. Pour chaque famille, chaque catégorie d'attaque est tour à tour absente de l'entraînement, puis testée avec autant de lignes normales, à raison d'au plus $1\,500$ positifs par test, soit 18 catégories et cinq graines. Le test étant équilibré, la prédiction systématiquement positive atteint un F1 de $0{,}6667$. Le modèle spécialisé reçoit la famille correcte ; cette condition oracle ne teste donc pas le classifieur de routage. Le critère de non-infériorité exige, pour chaque famille, une borne inférieure de l'IC apparié à 95~\% d'au moins $-0{,}01$. L'intervalle est calculé sur les moyennes par graine et par famille, soit cinq valeurs appariées par famille ; les cinq graines partagent les mêmes fichiers sources.
+Un protocole versionné avant son exécution compare un modèle commun aux trois familles à un modèle propre à chacune, avec le même espace de 17 variables et les mêmes hyperparamètres. Les familles sont CICIDS2017, UNSW-NB15 et Linux/auth ; ce dernier est un jeu public synthétique, généré avec la bibliothèque Faker et diffusé sur Kaggle, de sorte que ses résultats ne valent pas pour des journaux réels. Pour chaque famille, chaque catégorie d'attaque est tour à tour absente de l'entraînement, puis testée avec autant de lignes normales, à raison d'au plus $1\,500$ positifs par test, soit 18 catégories et cinq graines. Le test étant équilibré, la prédiction systématiquement positive atteint un F1 de $0{,}6667$. Le modèle spécialisé reçoit la famille correcte ; cette condition oracle ne teste donc pas le classifieur de routage. Le critère de non-infériorité exige, pour chaque famille, une borne inférieure de l'IC (intervalle de confiance) apparié à 95~\% d'au moins $-0{,}01$. L'intervalle est calculé sur les moyennes par graine et par famille, soit cinq valeurs appariées par famille ; les cinq graines partagent les mêmes fichiers sources.
 
 \paragraph{Contenu de l'espace commun.} Les 17 variables sont treize grandeurs numériques et quatre catégorielles (protocole, service, état, statut). Elles ne désignent pas la même chose d'une famille à l'autre. Le port source vaut zéro pour les trois familles. Chaque famille ne renseigne qu'une partie des autres variables et met les autres à zéro ou à vide : la durée, les paquets, les octets et le débit pour les flux réseau ; les tentatives, l'heure et le jour pour Linux/auth ; le port de destination pour CICIDS2017 et Linux/auth seulement. Les quatre résumés numériques (moyenne, écart-type, maximum, part de valeurs non nulles), seules variables renseignées partout, sont calculés sur l'ensemble des colonnes d'origine pour les flux et sur quatre colonnes pour Linux/auth. L'espace commun juxtapose donc des sous-espaces propres à chaque famille ; le motif des zéros suffit à reconnaître la famille. La comparaison mesure ainsi l'effet d'un modèle séparé par famille face à un modèle unique sur cette juxtaposition, non la valeur d'une représentation partagée, qui n'existe pas ici. Elle reste pertinente pour H3, dont la seconde clause porte précisément sur ce choix d'architecture : faut-il un modèle par famille, ou un modèle unique suffit-il ? Comme la famille est reconnaissable par le modèle commun, un modèle unique dispose en principe de la même information qu'un modèle spécialisé ; séparer les modèles ne peut alors apporter qu'une capacité propre à chaque famille. Le résultat se lit dans ce sens : sur CICIDS2017, le modèle spécialisé n'est pas établi non inférieur au modèle commun, et la séparation n'y apporte rien de démontré.
 
@@ -300,7 +349,7 @@ Le test fait ensuite passer chaque unité, comme tâche Contract Net, par la cha
 
 Le benchmark compare quatre architectures : A, monolithe ; B, workers centralisés ; C, agents autonomes avec mémoire désactivée ; D, agents autonomes avec mémoire activée. Les charges sont 100, 500, $1\,000$ et $5\,000$ tâches. Chaque combinaison est répétée dix fois, soit 160 exécutions et $264\,000$ traitements. Aucun échec n’est enregistré. Les tâches sont des microtâches synthétiques, presque sans travail utile : le benchmark mesure le coût fixe de l'orchestration.
 
-\paragraph{Machine de test.} Le benchmark et les campagnes locales s'exécutent sur un ordinateur portable non dédié : processeur Intel Core i5-8350U à 1,7~GHz (4 cœurs, 8 processeurs logiques), $8\,425\,529\,344$ octets de mémoire (7,8~Gio), Windows. Le benchmark A--D a été exécuté avec Python 3.11.9 ; les campagnes de contrôle de novembre 2026 avec Python 3.12.3, et celles qui appellent un modèle avec scikit-learn 1.8.0 et NumPy 2.4.5. Ces valeurs sont inscrites dans les manifestes d'environnement des campagnes. Redis 7.4.9 s'exécute dans un conteneur Docker sur le même hôte. Aucun cœur n'est réservé et la gestion d'énergie n'est pas désactivée : les débits absolus dépendent de cette machine, et seuls les rapports entre architectures mesurés dans une même exécution sont comparés.
+\paragraph{Machine de test.} Le benchmark et les campagnes locales s'exécutent sur un ordinateur portable non dédié : processeur Intel Core i5-8350U à 1,7~GHz (4 cœurs, 8 processeurs logiques), 7,8~Gio de mémoire, Windows. Le benchmark A--D a été exécuté avec Python 3.11.9 ; les campagnes de contrôle de novembre 2026 avec Python 3.12.3, et celles qui appellent un modèle avec scikit-learn 1.8.0 et NumPy 2.4.5. Ces valeurs sont inscrites dans les manifestes d'environnement des campagnes. Redis 7.4.9 s'exécute dans un conteneur Docker sur le même hôte. Aucun cœur n'est réservé et la gestion d'énergie n'est pas désactivée : les débits absolus dépendent de cette machine, et seuls les rapports entre architectures mesurés dans une même exécution sont comparés.
 
 \begin{figure}[H]
   \centering
@@ -309,7 +358,7 @@ Le benchmark compare quatre architectures : A, monolithe ; B, workers centralis�
   \label{fig:benchmark-abcd}
 \end{figure}
 
-Le débit est exprimé en tâches par seconde et la latence en millisecondes. Le temps CPU est enregistré en secondes de processus et la mémoire comme pic de \emph{resident set size} ; ces mesures de processus local ne sont pas des consommations énergétiques.
+Le débit est exprimé en tâches par seconde et la latence en millisecondes. Le temps CPU (\textit{Central Processing Unit} -- unité centrale de traitement) est enregistré en secondes de processus et la mémoire comme pic de \emph{resident set size} ; ces mesures de processus local ne sont pas des consommations énergétiques.
 
 \begin{table}[H]
 \centering
@@ -553,7 +602,7 @@ Un test de saturation en boucle ouverte soumet des tâches de décision HDFS à 
 \subsection{Détection HDFS répartie}
 \label{sec:hdfs-distribue}
 
-Un échantillon de $2\,000$ blocs du test HDFS, dont 29 positifs, passe par le Contract Net. Chaque tâche transporte l'identifiant du bloc, son étiquette et son score moyen calculé avec l'état Drain3 gelé ; l'agent attributaire applique le seuil figé $1{,}2729$ et renvoie sa prédiction. Les scores ne sont pas recalculés dans les machines virtuelles : l'expérience évalue la chaîne de décision distribuée, non un parsing distribué. Les $2\,000$ tâches aboutissent. La matrice de confusion vaut TP~$=29$, FP~$=7$, TN~$=1\,964$, FN~$=0$, soit un F1 de $0{,}8923$, identique au calcul centralisé sur les mêmes scores. La latence de négociation est de $57{,}69$~ms en médiane, $104{,}23$~ms au p95 et $236{,}23$~ms au p99, pour un débit de $14{,}92$ blocs/s en négociation séquentielle. Toutes les tâches sont attribuées à \texttt{debian-alpha}. Cette campagne n'emploie pas les profils de l'endurance : chaque agent déclare une seule capacité, de confiance $0{,}9$, pour l'unique type de tâche, et la mémoire est désactivée. Les deux agents proposent donc la même utilité ($0{,}845$, section~\ref{sec:spec-utilite}) et le coordinateur départage par ordre d'identifiant.
+Un échantillon de $2\,000$ blocs du test HDFS, dont 29 positifs, passe par le Contract Net. Chaque tâche transporte l'identifiant du bloc, son étiquette et son score moyen calculé avec l'état Drain3 gelé ; l'agent attributaire applique le seuil figé $1{,}2729$ et renvoie sa prédiction. Les scores ne sont pas recalculés dans les machines virtuelles : l'expérience évalue la chaîne de décision distribuée, non un parsing distribué. Les $2\,000$ tâches aboutissent. La matrice de confusion vaut TP (vrais positifs)~$=29$, FP (faux positifs)~$=7$, TN (vrais négatifs)~$=1\,964$, FN (faux négatifs)~$=0$, soit un F1 de $0{,}8923$, identique au calcul centralisé sur les mêmes scores. La latence de négociation est de $57{,}69$~ms en médiane, $104{,}23$~ms au p95 et $236{,}23$~ms au p99, pour un débit de $14{,}92$ blocs/s en négociation séquentielle. Toutes les tâches sont attribuées à \texttt{debian-alpha}. Cette campagne n'emploie pas les profils de l'endurance : chaque agent déclare une seule capacité, de confiance $0{,}9$, pour l'unique type de tâche, et la mémoire est désactivée. Les deux agents proposent donc la même utilité ($0{,}845$, section~\ref{sec:spec-utilite}) et le coordinateur départage par ordre d'identifiant.
 
 \subsection{Portée de la distribution}
 

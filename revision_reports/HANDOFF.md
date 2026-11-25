@@ -1,5 +1,83 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 (soir) — T-17 terminé ; révision stylistique PROPOSÉE
+
+- **T-17 :** `revision/final_validation.md` (`4fa0c4e`). Compilation propre, 146 pages, 0 référence indéfinie ; comparaison avec la référence `3948922` ; aucune valeur scientifique perdue (`check_removed_numbers.py`) ; les 22 remarques de l'encadreur ont un statut final.
+- **Révision stylistique (demande de l'auteur) :** 21 propositions dans `revision/style_review.md`, **appliquées toutes les 21** à la demande de l'auteur (voir l'en-tête du fichier pour les contrôles). Chaque texte initial est vérifié présent dans les sources (`revision/scripts/check_style_quotes.py`). Ce fichier sert aussi de mandat à tout autre agent chargé d'améliorer le style : il en reprend les règles (aucun chiffre ni critère modifié, réserves conservées, déclaration IA intouchée, **aucune tentative de contourner les détecteurs d'IA**).
+
+## Entrée du 2026-11-25 (fin de journée) — Claude
+
+Branche `codex-revision-v2-implementation-20261125`, rien de poussé. Demandes de l'auteur traitées : (1) numérotation des références (le PDF lisait un `main.bbl` périmé ; compilation désormais sur place, PDF de référence `ARIEL_LOGMINER_MEMOIRE_FINAL/main.pdf`, [1] = NIST vérifié dans le PDF) ; (2) mentions de re-téléchargement, d'empreintes de fichiers et de tailles en octets retirées du § 4.5 et de l'annexe ; (3) paramètres des protocoles : tableau CICIDS2017 (`26a3b7a`, avec l'équilibrage 50/50 du test temporel désormais déclaré) et tableau HDFS/BGL/CSE-CIC-IDS2018 (`52c36ae`) ; (4) RS-1 : l'auteur a choisi la lecture B (`142cb2b`, phrase de transparence sous le tableau des statuts et note dans le tableau de correspondance). PDF : 146 pages, 0 indéfini. **Complément :** synthèses contre les répétitions faites (`e4052a0` conclusion condensée, `acc4336` discussion 6.5 « confirme / nuance / apport » = T-13, `15f61c0` paquet `cite` pour trier les citations multiples) ; outils de mesure `revision/scripts/count_claims.py` et `find_repetitions.py`. Restent : T-17 (contrôle final), lacune 5 de `numerical_audit.md` (nombres d'exécutions d'E-H5 et d'E-MULTIVM-SATURATION-DIAG), relecture du Bokuse par un locuteur.
+
+## Entrée du 2026-11-25 (matin) — Reprise par Claude après l'arrêt de Codex (limite de débit)
+
+Branche `codex-revision-v2-implementation-20261125`. Codex s'est arrêté après avoir implémenté T-05 sans le commiter. Claude a relu et commité T-05 (`1ef28a4`, avec harmonisation des statuts des objectifs) et T-08b (`2892860`, citation de Hmimou et al. au singulier), puis implémenté T-06 (`7d6825d`, tableau de vérification EF1–EF9), T-09 (`a833db7`, matrice de positionnement, tableaux 3 et 5 en `\footnotesize`) et T-10 (`6a675f7`, exemple tracé de l'unité Windows 151, H contre M). PDF : 147 pages, aucune référence indéfinie.
+**Compilation (corrigée le 2026-11-25, à respecter) :** compiler **sur place**, sans `-output-directory` : dans `ARIEL_LOGMINER_MEMOIRE_FINAL/`, `pdflatex -interaction=nonstopmode main.tex`, `bibtex main`, puis pdflatex ×2. Le PDF de référence est `ARIEL_LOGMINER_MEMOIRE_FINAL/main.pdf` ; `build/` est abandonné. Avec `-output-directory=build`, pdflatex lisait les `main.bbl`, `main.toc`, `main.lof`, `main.lot` et `chapters/*.aux` périmés du dossier source : le PDF gardait l'ancienne numérotation alphabétique des références, alors que `build/main.bbl` était juste. Toujours contrôler dans le PDF lui-même (premier renvoi de l'introduction = [1]).
+**Piège d'outil :** dans le shell Bash de cet environnement, `\\` est réduit à `\`, même dans un heredoc entre apostrophes ; écrire le LaTeX avec l'outil d'édition, pas par script shell.
+**Mise à jour (fin de reprise) :** T-15 (`e0f6457`), T-16 (`ce58489`), T-14 (`f6ea739`), T-12 (`9543842`, Bokuse aligné sur autorisation de l'auteur, sans relecture par un locuteur), T-02c (`26969b3`) et T-11a (`58a1769`, `revision/numerical_audit.md`) sont faits. PDF : 144 pages, aucune référence indéfinie, ordre bibliographique vérifié, 0 acronyme non développé. **Toutes les tâches READY sont terminées.** Restent bloquées : RS-1 (statut de H2, décision de l'auteur), T-11b (arbitrages du §3 de `numerical_audit.md`, dont l'équilibrage 50/50 non déclaré du test temporel CICIDS2017), T-13 (optionnelle) ; puis T-17 (contrôle final). Revue de l'auteur souhaitée sur T-09 (matrice) et sur les condensations de T-14 et T-12.
+
+## Entrée du 2026-11-25 — T-05 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-05 est `VERIFIED`. Le tableau 1 relie désormais OS1–OS5 aux QR, énoncés, mesures et preuves existantes ; R3 apparaît comme `OS5 (proposé)` avec `% A VALIDER`. Les objectifs sont numérotés OS1 à OS5 et leurs statuts, recopiés de la matrice de traçabilité sans changement scientifique, figurent après le tableau 26. Cycle complet réussi : PDF 144 pages (4 986 488 octets), aucune référence/citation indéfinie ni relance ; seul l'Overfull préexistant de 2,71071 pt subsiste, avec les messages de coupure de tables longues déjà connus. Pages PDF 27 et 122 contrôlées visuellement. Point restant : faire valider scientifiquement le rattachement R3 → OS5. Prochaine tâche : T-06.
+
+## Décision auteur du 2026-11-25 — Bokuse/lingala autorisé
+
+L'auteur a indiqué « Je valide pour le lingala ». T-12 est donc `READY` pour le Bokuse en plus du français et de l'anglais. Codex peut aligner ce résumé sur la version finale ; cette autorisation ne doit pas être présentée comme une relecture linguistique indépendante par un locuteur.
+
+## Entrée du 2026-11-25 — T-08 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-08 est `VERIFIED` : quatre phrases ajoutées ou modifiées, avec transitions vers le positionnement et les objectifs, citation de Le et Zhang pour la sensibilité au protocole et de Hmimou et al. pour les rôles fixés sans comparaison de l'allocation. Les caractérisations existaient déjà dans l'état de l'art (`chapitre2_etat_art.tex:100`, `:141`, `:225-227`). Cycle complet réussi : PDF 143 pages (4 982 296 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant. Pages PDF 23, 24 et 28 contrôlées visuellement. Prochaine tâche : T-05.
+
+## Entrée du 2026-11-25 — T-07 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-07 est `VERIFIED`. Une phrase de 43 mots définit « légère » par l'exécution locale sans grappe, l'emploi de modèles d'apprentissage classiques plutôt que profonds et un transport distribué reposant sur un Redis unique, avec renvois résolus à `sec:erreurs-topologies` et `chap:etat-art`. Elle précise que le terme ne signifie pas « rapide » et n'ajoute aucune valeur ni revendication de performance. Cycle complet réussi : PDF 143 pages (4 981 531 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 24 contrôlée visuellement. Prochaine tâche : T-08.
+
+## Entrée du 2026-11-25 — T-02b REVUE CLAUDE TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, les réserves de `revision/claude_review.md` sont appliquées et vérifiées : le CIC est distingué du répertoire `MachineLearningCVE`, la liste DDoS/PortScan/Bot n'est plus ambiguë, le développement de VM est déplacé après le syntagme gras, et le vérificateur bibliographique fonctionne désormais depuis la racine du dépôt. Contrôles : 67 citations = 67 entrées dans le même ordre ; 0 acronyme non développé. Cycle complet réussi : PDF 143 pages (4 980 574 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 71 contrôlée visuellement. Aucun contenu scientifique modifié. Prochaine tâche : T-07.
+
+## Entrée du 2026-11-25 — T-04 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-04 est `VERIFIED`. `tests/test_true_multi_agent.py` contient 17 tests : 7 initiaux, puis 1 Redis multi-VM, 3 objectifs bornés (ancien total 11), 3 re-CFP et 3 allocations dynamiques. La commande via l'environnement virtuel donne `17 passed, 1 warning in 4.45s` ; l'unique avertissement est une dépréciation `CallSpec2` du plugin tiers `anyio.pytest_plugin`. `chapitre4_implementation.tex:147` dit désormais « dix-sept tests » au lieu de « onze scénarios ». Cycle complet réussi : PDF 143 pages (4 996 239 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 69 contrôlée visuellement. Liste explicite et historique dans `revision/codex_implementation.md`. Prochaine tâche : T-07.
+
+## Entrée du 2026-11-25 — T-03 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-03 est `VERIFIED` sans correction du manuscrit : le relevé automatique demandé n'a trouvé aucune faute avérée. Les seuls doubles espaces sont un alignement de pseudocode ; les guillemets droits et points répétés sont dans un exemple JSON ou un commentaire ; la ponctuation des listes est cohérente. Le cycle complet repris depuis la racine du mémoire produit 143 pages (4 996 242 octets), sans référence/citation indéfinie, sans demande de relance et sans nouvel Overfull ; seul le 2,71071 pt préexistant subsiste. Un premier essai depuis `build/`, invalide car les chemins relatifs des chapitres n'y étaient pas trouvés, a été immédiatement remplacé et n'est pas un artefact d'acceptation. Détails dans `revision/codex_implementation.md`. Prochaine tâche : T-04.
+
+## Entrée du 2026-11-25 — T-02 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-02 est `VERIFIED`. Le script `revision/scripts/first_use_acronyms.py` parcourt les résumés FR/EN/Bokuse puis le corps du mémoire et régénère `revision/acronyms_first_use.md` ; le rapport final compte 0 première occurrence non développée. Les modifications de `main.tex` et des chapitres 1 à 5 se limitent aux expansions d'acronymes ; aucun score, protocole, critère, résultat ou statut scientifique n'a changé. Le Bokuse n'a reçu que les parenthèses anglaises/françaises explicitement demandées, sans réécriture linguistique. Le cycle complet produit un PDF de 143 pages (4 996 022 octets), sans référence/citation indéfinie, sans demande de relance et sans nouvel Overfull ; seul le 2,71071 pt préexistant subsiste. Résumés, introduction et schémas contrôlés visuellement. Détails dans `revision/codex_implementation.md`. Prochaine tâche : T-03. RS-1, T-11b et T-13 restent intouchés ; la relecture linguistique générale du Bokuse reste bloquée.
+
+## Entrée du 2026-11-25 — T-01 V2 TERMINÉE par Codex
+
+Branche dédiée `codex-revision-v2-implementation-20261125`, créée depuis `revision/corrections-jury-finales` à `6758cdb` ; aucune fusion vers `main`. T-01 est `VERIFIED` : nouveau style `unsrt-fr-doi.bst` (copie du style historique sans tri), `main.tex` l'utilise, et `revision/scripts/verify_bibliography_order.py` confirme 67 citations = 67 entrées dans le même ordre (`nist80092`, `rfc5424`, `denning1987intrusion` en tête). Cycle complet réussi ; `build/main.pdf` compte 143 pages ; aucune référence/citation indéfinie, aucun nouvel Overfull, seul le 2,71071 pt préexistant subsiste. Première page de bibliographie contrôlée visuellement, DOI et format conservés. Détails dans `revision/codex_implementation.md`. Prochaine tâche : T-02. RS-1, T-11b, le Bokuse et T-13 restent intouchés.
+
+## Entrée du 2026-11-25 — Phase zéro (protocole V2) TERMINÉE par Claude ; tâches READY transmises à Codex
+
+Branche `revision/corrections-jury-finales` (issue de `main` à `3948922`). Aucun fichier du mémoire modifié.
+Livrables : `revision/audit_remarques.md` (22 annotations de l'encadreur : 2 résolues, 2 résolues sur le fond ou en grande partie, 2 obsolètes à l'emplacement visé, 11 partielles, 5 ouvertes ; 6 risques hors annotations), `revision/traceability_matrix.md` (OS1–OS5, QR1–QR5, R1–R3, H1–H4, EF1–EF9), `revision/tasks.md` (tâches T-01…T-17 classées par dépendance, au format Claude → Codex).
+Constats clés : les annotations visent la version du 23 septembre (148 p.), pas `main.pdf` (143 p., texte identique à `build/main.pdf`, mais fichier altéré le 16 novembre) ; bibliographie triée alphabétiquement (`nist80092` = [32]) ; « légère » du titre jamais défini ; EF1–EF9 sans preuve ; l'ancien tableau de positionnement a été supprimé (régression sur VWK-15) ; les artefacts d'un exemple de bout en bout existent (`multisource_cnp_model_inference_20260911T003432Z`, unité `windows_event` 151 : anomalie sous H, pas sous M).
+**Arbitrage auteur en attente (RS-1, bloquant)** : la règle préfixée d'E-H5-MEMORY-RELIABILITY dit « non tranchée, pas soutenue » pour `gain_conditionnel`, alors que le manuscrit écrit « H2 (Contract Net) soutenue conditionnellement ». Deux lectures sont décrites en `traceability_matrix.md` §6 ; la recommandation est la lecture B avec une phrase de transparence.
+Prochain agent (Codex) : exécuter `revision/tasks.md` dans l'ordre (T-01 d'abord), un commit par tâche, retour dans `revision/codex_implementation.md`, statut maximal `VERIFIED`. Ne pas toucher à RS-1, T-11b, au Bokuse ni à T-13.
+
+## Entrée du 2026-11-23
+
+Comparaison terminée entre le PDF annoté
+`ARIEL_LOGMINER_MEMOIRE_FINAL/Memoire_Ariel_Logminer_Final - MOD VWK.pdf`
+et la nouvelle version `ARIEL_LOGMINER_MEMOIRE_FINAL/main.pdf`.
+
+Le guide de travail destiné aux corrections restantes du jury est enregistré
+dans :
+`revision_reports/CORRECTIONS_RESTANTES_JURY.md`.
+
+Les actions prioritaires sont :
+1. correspondance explicite objectifs/QR/hypothèses/preuves ;
+2. synthèse directe des réponses QR ;
+3. tableau complet des protocoles expérimentaux ;
+4. perspectives hiérarchisées ;
+5. ordre numérique des références ;
+6. définition des acronymes HIDS/SIEM à leur première occurrence.
+
 Dernière mise à jour : 2026-11-12, soirée (heure locale, UTC+1). À lire en premier par tout agent qui reprend ce travail.
 
 **Reprise Codex (2026-11-12, fin de soirée) — trois corrections avant dépôt TERMINÉES ET POUSSÉES.** Sur `main`, corrections commitées sous `37135ac` puis poussées vers `origin/main` : (1) la section 4.11.5 « Portée de la distribution » renvoie désormais au paragraphe « Trois constats distincts » au lieu de nier tout partage de charge ou gain de capacité ; (2) l'ouverture du Bokuse pose explicitement l'opposition E1/E2 et son passage sur la détection limite la réfutation préenregistrée de H4 au holdout par scénario de CICIDS2017, sans inclure BGL ni le transfert CSE-CIC du 15 au 16 février ; (3) l'unique échec de l'allocation selon la charge est expliqué par l'expiration du délai de collecte des offres de 5 s, sans offre reçue ni attributaire enregistré (ligne `e_dynamic_utility-load_20261112T171938Z-0002174` de `experiments/phase_revision_20261112/E-MULTIVM-DYNAMIC-ALLOCATION/e_dynamic_utility-load_20261112T171938Z__saturation_tasks.csv`, cohérente avec `response_timeout_sec=5.0` dans le runner). Fichiers de rédaction modifiés : `ARIEL_LOGMINER_MEMOIRE_FINAL/main.tex` et `chapters/chapitre5_resultats.tex`. Cycle `pdflatex`--`bibtex`--`pdflatex` ×2 réussi, puis deux passes après simplification du renvoi ; PDF de contrôle : `ARIEL_LOGMINER_MEMOIRE_FINAL/build/main.pdf`, 143 pages. Aucune référence/citation indéfinie ni demande de relance ; seul subsiste le débordement préexistant de 2,71 pt. Le Bokuse requiert toujours la relecture d'un locuteur du lingala.

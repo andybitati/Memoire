@@ -157,13 +157,13 @@ Campagne HDFS, échantillon de $2\,000$ blocs & F1 0,892308 & \texttt{hdfs\_bloc
 Campagne BGL, protocole principal & Histogram 0,913698 ; règle « template inconnu » 0,277885 & \texttt{ds\_bgl\_known\_unknown\_20260910T082706Z\_\_bgl\_group\_metrics.csv} \\
 Campagne BGL, second protocole & Variantes exploratoires & \texttt{agent4\_bgl\_second\_protocol\_20261104T142629Z} \\
 Campagne BGL, protocole contigu (G) & F1 0,941927 ; conçu après lecture du test, exploratoire & \texttt{revision\_reports/agent\_4/artifacts/bgl/agent4\_bgl\_contiguous\_horizon\_20261104T145740Z\_\_result.json} \\
-Audit CSE-CIC-IDS2018 & LR 0,999212 ; \texttt{Dst Port} seul 0,999720 ; provenance vérifiée par retéléchargement et identité des SHA-256 & \texttt{external\_csecicids2018\_20260910T230136Z\_metrics.csv} ; \texttt{agent4\_csecic\_shortcut\_20261104T144738Z\_\_result.json} \\
+Audit CSE-CIC-IDS2018 & LR 0,999212 ; \texttt{Dst Port} seul 0,999720 & \texttt{external\_csecicids2018\_20260910T230136Z\_metrics.csv} ; \texttt{agent4\_csecic\_shortcut\_20261104T144738Z\_\_result.json} \\
 \multicolumn{3}{l}{\textit{Routage, spécialisation, normalisation}} \\
 Évaluation open-set du routeur & Calibration : rejet 3/3, faux rejet 0/28 ; extension : rejet 20/20, faux rejet 3/46 & \texttt{router\_open\_set\_final\_tradeoff\_diagnostic.csv} ; \texttt{agent5\_router\_open\_set\_20261104T145601Z} \\
 Chaîne sans routage & Non exécutée : 45 sources locales indépendantes au plus, pour 90 requises & \texttt{sources\_config.json} de \texttt{agent5\_router\_open\_set\_20261104T145601Z} (68 sources déjà employées) \\
 Modèle spécialisé / modèle commun & Non-infériorité non établie ; borne inférieure CICIDS $-0{,}0190$ & E-H3B-STRICT-HOLDOUT ; \path{experiments/phase_revision_20261105/E-H3B-STRICT-HOLDOUT/summary.json} \\
 Première comparaison spécialisé / commun & \textit{Fuite de l'étiquette sur UNSW ; CICIDS réduit aux DDoS ; non retenue} & E-H3B-FAMILY-MODELS ; \path{experiments/phase_revision_20261105/E-H3B-FAMILY-MODELS/summary.json} \\
-Corpus Linux/auth (provenance) & Jeu Kaggle « linux\_auth\_log-anomalies » (L\.{I}N \c{C}ORBACI, licence MIT, première version du 27 octobre 2025), entièrement synthétique (Faker) ; somme des tailles des quatre fichiers : $204\,854\,155$ octets, égale à la taille déclarée par Kaggle & \path{data/raw/Datasets/linux_auth_logs_*.csv} \\
+Corpus Linux/auth (provenance) & Jeu Kaggle « linux\_auth\_log-anomalies » (L\.{I}N \c{C}ORBACI, licence MIT, première version du 27 octobre 2025), entièrement synthétique (Faker) & \path{data/raw/Datasets/linux_auth_logs_*.csv} \\
 Couverture multiformat & $7\,001/7\,001$ ; une fixture Apache & \texttt{multiformat\_balanced\_20260910T094422Z} ; \texttt{agent5\_multiformat\_20261104T150111Z} \\
 Rattachement source -- ligne émise -- résultat, avec panne & Localisateur : $5\,001$ unités sur $7\,001$ (aucun pour Linux/auth et flux CICIDS) ; résultats rattachés $6\,994/6\,994$ ; panne reprise 1 source sur 8 ; rattachement partiel & E-R1-LINEAGE ; \path{experiments/phase_revision_20261112/E-R1-LINEAGE/summary.json} \\
 Adaptateur de flux réseau, remplissage du schéma & CICIDS2017 : 2/7 champs réseau ; CSE-CIC-IDS2018 : 4/7 ; aucune fuite d'étiquette & E-NORM-NETWORK-FLOWS ; \path{experiments/phase_revision_20261112/E-NORM-NETWORK-FLOWS/summary.json} \\
@@ -208,7 +208,7 @@ tableau~\ref{tab:correspondance-hypotheses} donne la correspondance.
 \textbf{Énoncé} & \textbf{Étiquette de travail} & \textbf{Origine} & \textbf{Campagnes} \\
 \midrule
 H1 & H-CNP & Contrôle, après les campagnes principales & E-CNP-LEAST-LOADED ; E-CNP-RECFP-LEAST-LOADED (repli corrigé) ; contexte : E-CNP-STATIC-ASSIGNMENT \\
-H2 & H5a & Contrôle ; précise l'hypothèse initiale sur la mémoire & E-H5-MEMORY-RELIABILITY ; E-H2-MEMORY-CENTRAL (comparateur centralisé) \\
+H2 & H5a & Contrôle ; précise l'hypothèse initiale sur la mémoire & E-H5-MEMORY-RELIABILITY (règle préfixée pour l'hypothèse initiale : non tranchée ; libellé de H2 fixé après la scission) ; E-H2-MEMORY-CENTRAL (comparateur centralisé) \\
 H3 & H3 & Programme initial & Routeur open-set ; E-H3B-STRICT-HOLDOUT (E-H3B-FAMILY-MODELS non retenue) \\
 H4 & H4 & Programme initial & Campagnes CICIDS2017 dont E-CICIDS-HOLDOUT-FIX ; HDFS dont E-H4-HDFS-BLOCK-BASELINES ; BGL ; CSE-CIC-IDS2018 \\
 R1, R2 & H1, H2 initiales & Programme initial, reclassées en exigences & Couverture multiformat ; E-R1-LINEAGE ; panne appariée A--D ; E-R2-AGENTS-NO-STORE \\

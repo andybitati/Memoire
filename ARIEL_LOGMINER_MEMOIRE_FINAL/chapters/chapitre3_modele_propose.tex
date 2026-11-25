@@ -34,7 +34,7 @@ EF9 & Mise à jour contrôlée & Comparer un modèle candidat au modèle courant
 \end{tabularx}
 \end{table}
 
-Ces fonctions ne relèvent pas du même type de preuve. Le parsing se vérifie par le nombre d'entrées effectivement transformées ; un classifieur exige des métriques de prédiction ; le bus de messages, des mesures d'acquittement et de reprise ; le tableau de bord, une vérification fonctionnelle qui ne constitue pas une étude d'utilisabilité.
+Leur vérification, critère d'acceptation et preuve compris, est donnée au tableau~\ref{tab:verification-ef}. Ces fonctions ne relèvent pas du même type de preuve. Le parsing se vérifie par le nombre d'entrées effectivement transformées ; un classifieur exige des métriques de prédiction ; le bus de messages, des mesures d'acquittement et de reprise ; le tableau de bord, une vérification fonctionnelle qui ne constitue pas une étude d'utilisabilité.
 
 Cinq exigences non fonctionnelles complètent ce tableau. La \textbf{modularité} donne à chaque composant une responsabilité principale identifiable. L'\textbf{auditabilité} impose que les traitements importants laissent des traces suffisantes pour reconstruire une décision ou diagnostiquer une erreur du pipeline. La \textbf{reproductibilité} relie chaque résultat aux données, paramètres, versions de modèles et artefacts qui l'ont produit. La \textbf{dégradation contrôlée} interdit qu'une source inconnue ou mal formée soit déclarée correctement traitée : le système signale l'erreur, emprunte une route de repli ou conserve les éléments disponibles. Enfin, la \textbf{sobriété opérationnelle} exige que les fonctions essentielles s'exécutent sur une machine locale, sans cluster.
 
@@ -216,7 +216,7 @@ Deux erreurs opposées bornent sa conception. La \textbf{fragmentation} réparti
 
 \subsection{Mémoire persistante}
 
-Le prototype implémente deux mémoires distinctes. La \textbf{mémoire d'exécution} de chaque agent conserve, par type de tâche, le nombre d'exécutions réussies et échouées, les durées récentes, les derniers types de tâches traités et les derniers messages d'erreur ; elle est sérialisée en JSON et relue au redémarrage. Lorsque la mémoire est activée, elle alimente deux composantes de l'utilité : la fiabilité historique $H$, estimée par un lissage de Laplace, et la latence observée $T$. La \textbf{mémoire de l'analyste} conserve les décisions d'acceptation, de rejet et de reclassement prises dans le tableau de bord, regroupées par motif (catégorie, sévérité, événement, source et message). Elle ajuste la priorité d'affichage des anomalies présentant un motif déjà jugé : un motif souvent rejeté est rétrogradé, un motif accepté est remonté. Cette mémoire n'entraîne pas le modèle actif.
+Le prototype implémente deux mémoires distinctes. La \textbf{mémoire d'exécution} de chaque agent conserve, par type de tâche, le nombre d'exécutions réussies et échouées, les durées récentes, les derniers types de tâches traités et les derniers messages d'erreur ; elle est sérialisée en JSON (\textit{JavaScript Object Notation}) et relue au redémarrage. Lorsque la mémoire est activée, elle alimente deux composantes de l'utilité : la fiabilité historique $H$, estimée par un lissage de Laplace, et la latence observée $T$. La \textbf{mémoire de l'analyste} conserve les décisions d'acceptation, de rejet et de reclassement prises dans le tableau de bord, regroupées par motif (catégorie, sévérité, événement, source et message). Elle ajuste la priorité d'affichage des anomalies présentant un motif déjà jugé : un motif souvent rejeté est rétrogradé, un motif accepté est remonté. Cette mémoire n'entraîne pas le modèle actif.
 
 L'adaptation comporte ainsi trois niveaux : conserver une information, l'utiliser pour modifier une priorité ou une décision, et modifier les paramètres d'un modèle. Le prototype implémente les deux premiers niveaux et une procédure contrôlée pour le troisième ; un retour de l'analyste ne déclenche ni réentraînement immédiat ni déploiement automatique. L'effet de l'ajustement de priorité sur le travail de l'analyste n'est pas évalué.
 
@@ -231,7 +231,7 @@ Lorsqu'une évolution est envisagée, le système distingue le modèle courant, 
 \Delta M = M_{\text{candidat}} - M_{\text{courant}}, \qquad
 \text{promouvoir} \iff \Delta M \geq \delta_{\min},
 \]
-où $\delta_{\min}$ est le gain minimal exigé. Le code de comparaison dispose d'un mode d'essai à blanc (\textit{dry-run}) qui calcule la décision sans remplacer le modèle. En cas de promotion, le modèle courant est sauvegardé avant d'être remplacé ; dans l'essai de bout en bout, des empreintes SHA-256 vérifient que la sauvegarde correspond au modèle remplacé et que le nouveau modèle courant est bien le candidat. Deux cycles de promotion et de rejet sur CICIDS2017 vérifient la règle et ces contrôles d'intégrité (section~\ref{sec:r3-cycle}) ; ils ne mesurent pas le bénéfice d'une succession de mises à jour en exploitation.
+où $\delta_{\min}$ est le gain minimal exigé. Le code de comparaison dispose d'un mode d'essai à blanc (\textit{dry-run}) qui calcule la décision sans remplacer le modèle. En cas de promotion, le modèle courant est sauvegardé avant d'être remplacé ; dans l'essai de bout en bout, des empreintes SHA-256 (\textit{Secure Hash Algorithm 256 bits}) vérifient que la sauvegarde correspond au modèle remplacé et que le nouveau modèle courant est bien le candidat. Deux cycles de promotion et de rejet sur CICIDS2017 vérifient la règle et ces contrôles d'intégrité (section~\ref{sec:r3-cycle}) ; ils ne mesurent pas le bénéfice d'une succession de mises à jour en exploitation.
 
 \section{Contrat de message, bus et attribution des tâches}
 
@@ -297,7 +297,7 @@ traitement
 \coordinate (acklevel) at ([yshift=-0.85cm]worker.south);
 \coordinate (ackturn) at (acklevel -| envelope.south);
 \draw[arrow] (worker.south) -- (acklevel)
--- node[label, midway, below=2pt]{ACK / état transport} (ackturn)
+-- node[label, midway, below=2pt]{ACK (\textit{Acknowledgement}) / état transport} (ackturn)
 -- (envelope.south);
 \end{tikzpicture}
 }
@@ -319,7 +319,7 @@ Une architecture qui manipule des données réelles traite les échecs comme un 
 
 Redis Streams permet d'étudier la reprise de tâches non acquittées. Les scénarios de panne ne sont pas équivalents : arrêt d'un worker avant, pendant ou après le traitement mais avant l'acquittement, indisponibilité de Redis, partition réseau, duplication de messages, panne simultanée de plusieurs composants. Les expériences n'en couvrent qu'une partie, et la tolérance aux pannes du système complet n'est pas établie. En particulier, le mécanisme \textit{pending}/ACK ne suffit pas à éviter qu'une tâche traitée mais non acquittée soit exécutée deux fois : c'est le rôle du magasin d'idempotence, dont l'effet est mesuré au chapitre~\ref{chap:resultats}.
 
-Trois topologies d'exécution sont prévues. La \textbf{topologie locale} exécute tous les composants sur une machine ; c'est le mode de développement, de test et de la plupart des campagnes. La \textbf{topologie multiprocessus} sépare plusieurs workers sur un même hôte, Redis Streams séparant le producteur des consommateurs ; elle sert à mesurer le coût de l'orchestration. La \textbf{topologie multi-VM de laboratoire} place des workers sur deux machines virtuelles autour d'un serveur Redis central (figure~\ref{fig:topologie-multivm}). Elle vérifie qu'un stream commun est consommé depuis plusieurs machines dans l'environnement étudié ; la réplication et le basculement du serveur Redis ne sont pas évalués.
+Trois topologies d'exécution sont prévues. La \textbf{topologie locale} exécute tous les composants sur une machine ; c'est le mode de développement, de test et de la plupart des campagnes. La \textbf{topologie multiprocessus} sépare plusieurs workers sur un même hôte, Redis Streams séparant le producteur des consommateurs ; elle sert à mesurer le coût de l'orchestration. La \textbf{topologie multi-VM de laboratoire} (\textit{Virtual Machine} -- machine virtuelle) place des workers sur deux machines virtuelles autour d'un serveur Redis central (figure~\ref{fig:topologie-multivm}). Elle vérifie qu'un stream commun est consommé depuis plusieurs machines dans l'environnement étudié ; la réplication et le basculement du serveur Redis ne sont pas évalués.
 
 \begin{figure}[H]
 \centering
@@ -359,7 +359,7 @@ arrow/.style={<->, thick, >=Latex}
 
 \label{sec:interface-scenarios}
 
-Le tableau de bord est l'extrémité visible de la chaîne. Il reçoit, par l'API, des informations déjà produites (états, anomalies, incidents candidats, entrées d'audit) et offre une vue synthétique, la consultation et le filtrage des anomalies candidates, l'accès au détail et au contexte, et l'enregistrement d'une décision d'acceptation, de rejet ou de reclassement. L'analyste intervient après la sélection et la corrélation, qui réduisent le nombre d'éléments à examiner ; l'interprétation reste humaine. La validation porte sur le fonctionnement de l'interface ; son effet sur le travail de l'analyste et son utilisabilité n'ont pas été mesurés.
+Le tableau de bord est l'extrémité visible de la chaîne. Il reçoit, par l'API (\textit{Application Programming Interface}), des informations déjà produites (états, anomalies, incidents candidats, entrées d'audit) et offre une vue synthétique, la consultation et le filtrage des anomalies candidates, l'accès au détail et au contexte, et l'enregistrement d'une décision d'acceptation, de rejet ou de reclassement. L'analyste intervient après la sélection et la corrélation, qui réduisent le nombre d'éléments à examiner ; l'interprétation reste humaine. La validation porte sur le fonctionnement de l'interface ; son effet sur le travail de l'analyste et son utilisabilité n'ont pas été mesurés.
 
 Le traitement de journaux expose des informations sensibles : identifiants, noms d'hôtes, adresses réseau, chemins de fichiers. Trois principes encadrent le prototype. Le traitement est \textbf{local} : les expériences ne transmettent aucun journal à un service externe. Les champs transportés entre composants sont ceux du schéma commun et de la charge utile nécessaire, non l'intégralité du contenu disponible. La \textbf{provenance} est explicite : une donnée publique, une collecte locale, un export d'outil et un scénario synthétique se distinguent dans les artefacts. L'anonymisation ou la pseudonymisation des champs sensibles n'est pas implémentée dans le prototype. Ces principes ne valent pas certification : une mise en production exigerait une étude de l'authentification, du chiffrement des communications, de la gestion des secrets, des permissions et de la protection du stockage.
 

@@ -1,0 +1,110 @@
+Paires au-dessus de 0.3 : 19
+    3  chapters/chapitre1_introduction.tex  <->  chapters/chapitre6_conclusion.tex
+    3  chapters/chapitre5_resultats.tex  <->  chapters/limites_consolidees.tex
+    2  chapters/chapitre1_introduction.tex  <->  chapters/chapitre6_approfondissements_scientifiques.tex
+    1  chapters/chapitre1_introduction.tex  <->  chapters/chapitre6_discussion.tex
+    1  chapters/chapitre4_implementation.tex  <->  chapters/chapitre6_conclusion.tex
+    1  chapters/chapitre5_resultats.tex  <->  chapters/chapitre6_conclusion.tex
+    1  chapters/chapitre4_implementation.tex  <->  chapters/limites_consolidees.tex
+    1  chapters/chapitre1_introduction.tex  <->  chapters/limites_consolidees.tex
+    1  chapters/limites_consolidees.tex  <->  chapters/chapitre6_discussion.tex
+    1  chapters/limites_consolidees.tex  <->  chapters/chapitre6_conclusion.tex
+    1  chapters/chapitre6_discussion.tex  <->  chapters/chapitre6_conclusion.tex
+    1  chapters/chapitre3_modele_propose.tex  <->  chapters/chapitre5_resultats.tex
+    1  chapters/chapitre3_modele_propose.tex  <->  chapters/chapitre4_implementation.tex
+    1  chapters/chapitre5_resultats.tex  <->  chapters/annexes.tex
+
+[1.00] chapters/chapitre1_introduction.tex
+   un modèle spécialisé par famille n'est pas inférieur à un modèle commun.
+   chapters/chapitre6_discussion.tex
+   un modèle spécialisé par famille n'est pas inférieur à un modèle commun.
+
+[0.85] chapters/chapitre4_implementation.tex
+   tabularx ^ a Pour les journaux texte, le rejet dépend en partie du parseur de format.
+   chapters/chapitre6_conclusion.tex
+   pour les journaux texte, le rejet dépend en partie du parseur de format.
+
+[0.69] chapters/chapitre1_introduction.tex
+   H1 et H2 sont des hypothèses de contrôle, formulées après les campagnes principales, au vu de leurs résultats.
+   chapters/chapitre6_conclusion.tex
+   H1 et H2 sont des hypothèses de contrôle, formulées après les campagnes principales.
+
+[0.67] chapters/chapitre1_introduction.tex
+   mémoire activée ou non dans Contract Net et dans un répartiteur centralisé.
+   chapters/chapitre6_approfondissements_scientifiques.tex
+   Confusion mémoire/gain Mémoire activée ou non, dans Contract Net et dans un répartiteur centralisé Contract Net :
+
+[0.48] chapters/chapitre1_introduction.tex
+   Aucun incident n'est analysé conjointement à partir de journaux système et de flux réseau ;
+   chapters/chapitre6_conclusion.tex
+   aucun incident n'est analysé conjointement à partir de journaux système et de flux réseau, et deux sources sur huit n'ont pas de localisateur dans la ligne émise.
+
+[0.42] chapters/chapitre5_resultats.tex
+   Dans le répartiteur centralisé, sous un protocole conçu après lecture du premier, le gain est général.
+   chapters/chapitre6_conclusion.tex
+   le résultat obtenu dans le répartiteur centralisé, sous un protocole conçu après lecture du premier, ne généralise pas celui de Contract Net ;
+
+[0.38] chapters/chapitre5_resultats.tex
+   Les fichiers s'arrêtent par ailleurs à une limite de lignes compatible avec une exportation par tableur ;
+   chapters/limites_consolidees.tex
+   Seules les journées des 15 et 16 février sont cependant évaluées, et les fichiers s'arrêtent à une limite de lignes compatible avec une exportation par tableur.
+
+[0.36] chapters/chapitre4_implementation.tex
+   le rejet des entrées inconnues mesure donc aussi la capacité du parseur à ne pas reconnaître un format.
+   chapters/limites_consolidees.tex
+   le rejet mesure donc en partie la capacité du parseur à ne pas reconnaître un format.
+
+[0.33] chapters/chapitre1_introduction.tex
+   Ces propriétés sont souvent attribuées à l'organisation en agents elle-même.
+   chapters/chapitre6_conclusion.tex
+   Aucune propriété n'est attribuable à l'organisation en agents elle-même.
+
+[0.33] chapters/chapitre1_introduction.tex
+   Aucun incident n'est analysé conjointement à partir de journaux système et de flux réseau ;
+   chapters/limites_consolidees.tex
+   Aucune expérience n'analyse conjointement un même incident à partir de journaux système et de flux réseau ;
+
+[0.32] chapters/chapitre5_resultats.tex
+   le rejet des inconnus mesure donc en partie la capacité de ce parseur à ne pas reconnaître un format, et non une décision indépendante (section ).
+   chapters/limites_consolidees.tex
+   le rejet mesure donc en partie la capacité du parseur à ne pas reconnaître un format.
+
+[0.32] chapters/limites_consolidees.tex
+   ce répartiteur lit l'état des agents dans un seul processus, sans coût de communication ni information périmée ;
+   chapters/chapitre6_discussion.tex
+   Le répartiteur lit toutefois l'état des agents sans coût de communication ni information périmée :
+
+[0.32] chapters/limites_consolidees.tex
+   La comparaison à une chaîne sans routage n'a pas été exécutée, faute de sources indépendantes :
+   chapters/chapitre6_conclusion.tex
+   La comparaison avec la même chaîne sans routage n'a pas été exécutée ;
+
+[0.31] chapters/chapitre6_discussion.tex
+   L'absence de doublon due au magasin d'idempotence et l'équivalence entre le répartiteur au moindre chargé et la négociation sont conformes à ce que laissaient attendre la documentation des transports à remise au moins une fois et la théorie de l'équilibrage de charge .
+   chapters/chapitre6_conclusion.tex
+   Ce résultat rejoint ce que la documentation des transports à remise au moins une fois et la théorie de l'équilibrage de charge laissaient attendre ;
+
+[0.31] chapters/chapitre3_modele_propose.tex
+   Le code de comparaison dispose d'un mode d'essai à blanc ( dry-run ) qui calcule la décision sans remplacer le modèle.
+   chapters/chapitre5_resultats.tex
+   Le code de comparaison existe et un mode d'essai à blanc calcule une décision sans remplacer le modèle actif.
+
+[0.31] chapters/chapitre3_modele_propose.tex
+   Architecture multi-agents L'architecture multi-agents repose sur la classe MultiTaskIntelligentAgent (le nom est hérité du code et ne qualifie pas le comportement) et sur ContractNetCoordinator .
+   chapters/chapitre4_implementation.tex
+   Implémentation des agents La classe MultiTaskIntelligentAgent , dont le nom est hérité du code et ne qualifie pas le comportement, enregistre plusieurs capacités et plusieurs handlers.
+
+[0.30] chapters/chapitre5_resultats.tex
+   ce dernier est un jeu public synthétique, généré avec la bibliothèque Faker et diffusé sur Kaggle, de sorte que ses résultats ne valent pas pour des journaux réels.
+   chapters/limites_consolidees.tex
+   Le corpus Linux/auth est un jeu public entièrement synthétique, généré avec la bibliothèque Faker et diffusé sur Kaggle ;
+
+[0.30] chapters/chapitre5_resultats.tex
+   figure Le débit est exprimé en tâches par seconde et la latence en millisecondes.
+   chapters/annexes.tex
+   compteurs non conclusifs tabularx table Unités de performance Le débit est exprimé en tâches par seconde.
+
+[0.30] chapters/chapitre1_introduction.tex
+   H1 et H2 sont des hypothèses de contrôle, formulées après les campagnes principales, au vu de leurs résultats.
+   chapters/chapitre6_approfondissements_scientifiques.tex
+   H3 et H4 viennent du programme initial sans seuil chiffré, H1 et H2 ont été formulées après les campagnes principales, au vu de leurs résultats.
