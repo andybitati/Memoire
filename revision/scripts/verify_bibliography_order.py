@@ -52,8 +52,8 @@ def bibliography_order(bbl_path: Path) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--aux", type=Path, default=PROJECT_DIR / "build/main.aux")
-    parser.add_argument("--bbl", type=Path, default=PROJECT_DIR / "build/main.bbl")
+    parser.add_argument("--aux", type=Path, default=PROJECT_DIR / "main.aux")
+    parser.add_argument("--bbl", type=Path, default=PROJECT_DIR / "main.bbl")
     args = parser.parse_args()
 
     citations = citation_order(args.aux)
