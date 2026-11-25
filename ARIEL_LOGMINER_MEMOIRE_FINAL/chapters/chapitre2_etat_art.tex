@@ -107,7 +107,7 @@ L'intégration de l'ingestion, de la détection, de la corrélation et de la res
 \centering
 \caption{Cadres intégrés et bibliothèques proches du périmètre étudié}
 \label{tab:cadres-integres}
-\scriptsize
+\footnotesize
 \begin{tabularx}{\textwidth}{p{2.25cm}p{2.1cm}p{3.5cm}X}
 \toprule
 \textbf{Cadre} & \textbf{Nature} & \textbf{Fonctions documentées pertinentes} &
@@ -211,7 +211,7 @@ Le tableau~\ref{tab:travaux-representatifs} replace les travaux les plus directe
 \centering
 \caption{Travaux représentatifs et différence avec le présent travail}
 \label{tab:travaux-representatifs}
-\scriptsize
+\footnotesize
 \begin{tabularx}{\textwidth}{p{3cm}p{4.6cm}X}
 \toprule
 \textbf{Travail} & \textbf{Apport} & \textbf{Différence avec le présent travail} \\
@@ -240,6 +240,34 @@ Pas d'allocation négociée ni de mesure du coût d'orchestration. \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+Le tableau~\ref{tab:matrice-positionnement} confronte Ariel Logminer à cinq de ces systèmes selon des critères communs. Il compare les fonctions documentées dans les sources citées, non des performances mesurées.
+
+\begin{table}[H]
+\centering
+\caption{Matrice de positionnement selon des critères communs.}
+\label{tab:matrice-positionnement}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.12\textwidth} *{7}{>{\raggedright\arraybackslash\hspace{0pt}}X}}
+\toprule
+\textbf{Système} & \textbf{Agents} & \textbf{Allo\-cation} & \textbf{Distri\-bution} & \textbf{Formats} & \textbf{Corré\-lation} & \textbf{Reprise} & \textbf{Valida\-tion contrôlée} \\
+\midrule
+Wazuh & De collecte & n.d. & Grappe & n.d. & n.d. & n.d. & n.d. \\
+OpenSearch SA & n.d. & n.d. & n.d. & Types de journaux & Entre types & n.d. & n.d. \\
+LogAI & n.d. & Non négociée & n.d. & Modèle OpenTelemetry & n.d. & n.d. & Comparaison de méthodes \\
+AAFID & Détection répartie & n.d. & Oui & Non multiformat & n.d. & n.d. & n.d. \\
+Hmimou et al. & Spécialisés, rôles fixes & Non comparée & n.d. & n.d. & Composant central & n.d. & Allocation non comparée \\
+Ariel Logminer & Objectifs bornés & Contract Net, sans avantage sur le moindre chargé & Deux VM, Redis central & Huit sources, lues séparément & Corpus synthétiques & Par le magasin d'idempotence & Ablations versionnées \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\raggedright\footnotesize
+n.d. : non documenté dans les sources citées, ce qui ne signifie pas que la fonction est absente. Fonctions documentées seulement ; aucune comparaison expérimentale n'est réalisée avec ces systèmes. Sources : tableaux~\ref{tab:cadres-integres} et~\ref{tab:travaux-representatifs} et paragraphes correspondants ; ligne Ariel Logminer : tableau~\ref{tab:statut-hypotheses} et section~\ref{sec:limites}.
+\end{table}
+
+La matrice ne désigne aucun système supérieur aux autres ; elle fait apparaître une différence de nature. Les plateformes documentent leurs fonctions, et les travaux sur les agents leurs rôles, sans confronter chaque mécanisme à une alternative plus simple. Ariel Logminer couvre moins de fonctions que les plateformes, et sa corrélation n'est évaluée que sur des corpus synthétiques ; ce qui le distingue est la dernière colonne, la soumission de chaque mécanisme à une ablation versionnée avant exécution.
 
 L'état de l'art n'établit pas l'absence d'une chaîne intégrée : les plateformes et les bibliothèques présentées couvrent déjà l'essentiel des fonctions. La tension pertinente est méthodologique. Les travaux algorithmiques isolent le détecteur pour en mesurer la performance ; les plateformes offrent de nombreuses fonctions, mais ne constituent pas un protocole de recherche contrôlant unité d'analyse, partition, comparateur, routage et coût d'orchestration. Quatre exigences structurent alors une comparaison défendable :
 \begin{itemize}
