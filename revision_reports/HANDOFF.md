@@ -1,5 +1,31 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 — Phase zéro (protocole V2) TERMINÉE par Claude ; tâches READY transmises à Codex
+
+Branche `revision/corrections-jury-finales` (issue de `main` à `3948922`). Aucun fichier du mémoire modifié.
+Livrables : `revision/audit_remarques.md` (22 annotations de l'encadreur : 2 résolues, 2 résolues sur le fond ou en grande partie, 2 obsolètes à l'emplacement visé, 11 partielles, 5 ouvertes ; 6 risques hors annotations), `revision/traceability_matrix.md` (OS1–OS5, QR1–QR5, R1–R3, H1–H4, EF1–EF9), `revision/tasks.md` (tâches T-01…T-17 classées par dépendance, au format Claude → Codex).
+Constats clés : les annotations visent la version du 23 septembre (148 p.), pas `main.pdf` (143 p., texte identique à `build/main.pdf`, mais fichier altéré le 16 novembre) ; bibliographie triée alphabétiquement (`nist80092` = [32]) ; « légère » du titre jamais défini ; EF1–EF9 sans preuve ; l'ancien tableau de positionnement a été supprimé (régression sur VWK-15) ; les artefacts d'un exemple de bout en bout existent (`multisource_cnp_model_inference_20260911T003432Z`, unité `windows_event` 151 : anomalie sous H, pas sous M).
+**Arbitrage auteur en attente (RS-1, bloquant)** : la règle préfixée d'E-H5-MEMORY-RELIABILITY dit « non tranchée, pas soutenue » pour `gain_conditionnel`, alors que le manuscrit écrit « H2 (Contract Net) soutenue conditionnellement ». Deux lectures sont décrites en `traceability_matrix.md` §6 ; la recommandation est la lecture B avec une phrase de transparence.
+Prochain agent (Codex) : exécuter `revision/tasks.md` dans l'ordre (T-01 d'abord), un commit par tâche, retour dans `revision/codex_implementation.md`, statut maximal `VERIFIED`. Ne pas toucher à RS-1, T-11b, au Bokuse ni à T-13.
+
+## Entrée du 2026-11-23
+
+Comparaison terminée entre le PDF annoté
+`ARIEL_LOGMINER_MEMOIRE_FINAL/Memoire_Ariel_Logminer_Final - MOD VWK.pdf`
+et la nouvelle version `ARIEL_LOGMINER_MEMOIRE_FINAL/main.pdf`.
+
+Le guide de travail destiné aux corrections restantes du jury est enregistré
+dans :
+`revision_reports/CORRECTIONS_RESTANTES_JURY.md`.
+
+Les actions prioritaires sont :
+1. correspondance explicite objectifs/QR/hypothèses/preuves ;
+2. synthèse directe des réponses QR ;
+3. tableau complet des protocoles expérimentaux ;
+4. perspectives hiérarchisées ;
+5. ordre numérique des références ;
+6. définition des acronymes HIDS/SIEM à leur première occurrence.
+
 Dernière mise à jour : 2026-11-12, soirée (heure locale, UTC+1). À lire en premier par tout agent qui reprend ce travail.
 
 **Reprise Codex (2026-11-12, fin de soirée) — trois corrections avant dépôt TERMINÉES ET POUSSÉES.** Sur `main`, corrections commitées sous `37135ac` puis poussées vers `origin/main` : (1) la section 4.11.5 « Portée de la distribution » renvoie désormais au paragraphe « Trois constats distincts » au lieu de nier tout partage de charge ou gain de capacité ; (2) l'ouverture du Bokuse pose explicitement l'opposition E1/E2 et son passage sur la détection limite la réfutation préenregistrée de H4 au holdout par scénario de CICIDS2017, sans inclure BGL ni le transfert CSE-CIC du 15 au 16 février ; (3) l'unique échec de l'allocation selon la charge est expliqué par l'expiration du délai de collecte des offres de 5 s, sans offre reçue ni attributaire enregistré (ligne `e_dynamic_utility-load_20261112T171938Z-0002174` de `experiments/phase_revision_20261112/E-MULTIVM-DYNAMIC-ALLOCATION/e_dynamic_utility-load_20261112T171938Z__saturation_tasks.csv`, cohérente avec `response_timeout_sec=5.0` dans le runner). Fichiers de rédaction modifiés : `ARIEL_LOGMINER_MEMOIRE_FINAL/main.tex` et `chapters/chapitre5_resultats.tex`. Cycle `pdflatex`--`bibtex`--`pdflatex` ×2 réussi, puis deux passes après simplification du renvoi ; PDF de contrôle : `ARIEL_LOGMINER_MEMOIRE_FINAL/build/main.pdf`, 143 pages. Aucune référence/citation indéfinie ni demande de relance ; seul subsiste le débordement préexistant de 2,71 pt. Le Bokuse requiert toujours la relecture d'un locuteur du lingala.
