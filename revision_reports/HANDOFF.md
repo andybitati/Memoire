@@ -1,5 +1,9 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 — T-04 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-04 est `VERIFIED`. `tests/test_true_multi_agent.py` contient 17 tests : 7 initiaux, puis 1 Redis multi-VM, 3 objectifs bornés (ancien total 11), 3 re-CFP et 3 allocations dynamiques. La commande via l'environnement virtuel donne `17 passed, 1 warning in 4.45s` ; l'unique avertissement est une dépréciation `CallSpec2` du plugin tiers `anyio.pytest_plugin`. `chapitre4_implementation.tex:147` dit désormais « dix-sept tests » au lieu de « onze scénarios ». Cycle complet réussi : PDF 143 pages (4 996 239 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 69 contrôlée visuellement. Liste explicite et historique dans `revision/codex_implementation.md`. Prochaine tâche : T-07.
+
 ## Entrée du 2026-11-25 — T-03 V2 TERMINÉE par Codex
 
 Sur `codex-revision-v2-implementation-20261125`, T-03 est `VERIFIED` sans correction du manuscrit : le relevé automatique demandé n'a trouvé aucune faute avérée. Les seuls doubles espaces sont un alignement de pseudocode ; les guillemets droits et points répétés sont dans un exemple JSON ou un commentaire ; la ponctuation des listes est cohérente. Le cycle complet repris depuis la racine du mémoire produit 143 pages (4 996 242 octets), sans référence/citation indéfinie, sans demande de relance et sans nouvel Overfull ; seul le 2,71071 pt préexistant subsiste. Un premier essai depuis `build/`, invalide car les chemins relatifs des chapitres n'y étaient pas trouvés, a été immédiatement remplacé et n'est pas un artefact d'acceptation. Détails dans `revision/codex_implementation.md`. Prochaine tâche : T-04.

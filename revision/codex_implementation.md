@@ -41,5 +41,21 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Contrôle PDF :** `pdfinfo` confirme un PDF A4 de 143 pages, non chiffré, avec les métadonnées attendues. Comme le manuscrit n'a pas changé pendant T-03, aucun contrôle visuel différentiel supplémentaire n'était requis.
 - **Artefacts :** `ARIEL_LOGMINER_MEMOIRE_FINAL/build/main.pdf` et `build/main.log` (locaux, non versionnés).
 - **Problèmes non résolus :** aucun pour T-03.
-- **Commit prévu :** `T-03 : consigner le relevé de ponctuation`.
+- **Commit :** `2875c1d` — `T-03 : consigner le relevé de ponctuation`.
+
+## T-04 — Nombre de tests du noyau multi-agent
+
+- **Statut Codex :** `VERIFIED`.
+- **Fichier modifié :** `ARIEL_LOGMINER_MEMOIRE_FINAL/chapters/chapitre4_implementation.tex:147`.
+- **Correction :** « onze scénarios » → « dix-sept tests ». Aucun résultat scientifique, protocole ou critère n'a été modifié.
+- **Preuve historique :** `git log --follow -- tests/test_true_multi_agent.py` et les diffs des commits montrent 7 tests initiaux (`3f2005b`), 1 test Redis multi-VM (`1b641b5`), 3 tests d'objectifs bornés (`35da3a9`, total historique 11), 3 tests de re-CFP (`420ec61`) et 3 tests d'allocation dynamique (`899e8e5`), soit 17 aujourd'hui.
+- **Liste explicite des 17 tests :** `test_agent_pursues_and_persists_a_bounded_multistep_goal` ; `test_goal_delegates_an_unsupported_follow_up` ; `test_goal_stops_when_the_action_budget_is_exhausted` ; `test_redis_contract_net_reassigns_after_failed_award` ; `test_redis_historical_policy_keeps_utility_then_agent_id` ; `test_redis_utility_load_uses_load_only_between_equal_utilities` ; `test_redis_least_loaded_can_choose_lower_utility` ; `test_agent_message_contract_stays_at_seven_fields` ; `test_reliability_uses_laplace_smoothing` ; `test_contract_net_emits_proposal_refusal_award_and_result` ; `test_failed_award_solicits_agents_busy_at_cfp_time` ; `test_frozen_fallback_policy_keeps_historical_behaviour` ; `test_fallback_does_not_retry_an_agent_twice` ; `test_fail_message_is_emitted_when_no_agent_proposes` ; `test_all_standard_refusal_reasons_are_reachable` ; `test_memory_switch_changes_or_neutralizes_historical_component` ; `test_post_processing_pre_ack_recovery_does_not_repeat_effect`.
+- **Test exécuté :** `.venv\Scripts\python.exe -m pytest tests/test_true_multi_agent.py -q` → `17 passed, 1 warning in 4.45s`. `pytest` a été installé uniquement dans l'environnement virtuel local, après échec attendu de l'interpréteur global qui ne le contenait pas.
+- **Avertissement de test :** `PytestRemovedIn10Warning` dans le plugin tiers préinstallé `anyio.pytest_plugin` (`CallSpec2` renommé). Il ne provient ni du noyau multi-agent ni du fichier testé et n'affecte pas les 17 réussites.
+- **Compilation :** cycle `pdflatex` → `bibtex build/main` → `pdflatex` ×2 réussi. PDF : 143 pages, 4 996 239 octets.
+- **Avertissements LaTeX :** aucune référence/citation indéfinie, aucune demande de relance ; seul `Overfull \hbox (2.71071pt too wide)` à `chapters/annexes.tex:218`, préexistant.
+- **Contrôle PDF :** inspection textuelle et visuelle de la page PDF 69 (page imprimée 48), section 3.12 : « dix-sept tests » est présent, lisible et sans débordement.
+- **Artefacts :** `build/main.pdf`, `build/main.log` et la sortie pytest sont locaux ; les rendus de contrôle temporaires ont été supprimés.
+- **Problèmes non résolus :** aucun pour T-04.
+- **Commit prévu :** `T-04 : actualiser le nombre de tests multi-agents`.
 
