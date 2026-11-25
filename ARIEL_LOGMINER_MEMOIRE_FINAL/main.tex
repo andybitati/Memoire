@@ -276,15 +276,9 @@ ANNÉE ACADÉMIQUE : 2025--2026
 \chapter*{Résumé}
 \addcontentsline{toc}{chapter}{Résumé}
 
-Ce mémoire conçoit et évalue en laboratoire Ariel \logminer{}, une architecture multi-agents légère pour l'analyse de journaux système et réseau de formats différents. Ses agents déclarent leurs capacités, conservent un état et se répartissent les tâches par le protocole Contract Net. La question posée est la suivante : les propriétés qu'une telle architecture semble apporter tiennent-elles à l'organisation en agents, ou à des mécanismes plus simples qu'elle embarque et qu'une organisation centralisée peut reproduire ? Chaque mécanisme est confronté, sur un ou deux hôtes, à une alternative plus simple ; les comparaisons de contrôle suivent des protocoles versionnés avant leur exécution.
+Les architectures multi-agents proposées pour analyser des journaux système et réseau de formats hétérogènes se voient souvent attribuer des propriétés de reprise, d'attribution des tâches, d'adaptation et de détection, sans que l'on sache si elles tiennent à l'organisation en agents ou à des mécanismes plus simples qu'une organisation centralisée peut reproduire. Ce mémoire a pour objectif de concevoir et d'évaluer en laboratoire Ariel \logminer{}, architecture multi-agents légère dont les agents se répartissent les tâches par Contract Net, afin d'attribuer chaque propriété au mécanisme qui la produit. Chaque mécanisme est confronté, sur un ou deux hôtes, à une alternative plus simple, selon des protocoles versionnés avant leur exécution.
 
-Le prototype fonctionne de bout en bout. Ses adaptateurs lisent tous les formats testés, son routeur écarte les sources inconnues au prix de quelques rejets à tort, et chaque résultat se rattache à l'unité de journal qui l'a produit, bien que deux voies de préparation et les incidents corrélés ne conservent pas ce lien. Après une panne contrôlée, aucun effet n'est dupliqué, et la tâche est reprise lorsqu'un autre agent sait la traiter ; la mise à jour des modèles ne remplace le modèle actif que lorsqu'un candidat satisfait la règle de promotion. Mesuré à l'intérieur d'une tâche, le coût de l'organisation en agents est faible : environ $0{,}4$~ms, soit 2~\% d'une inférence de 20~ms ; avec trois workers concurrents, les agents restent toutefois 6~\% plus lents que le monolithe, et ce coût domine entièrement des microtâches presque vides.
-
-Ces propriétés tiennent toutefois à des mécanismes simples. L'absence de doublon provient du magasin d'idempotence : privés de ce magasin, les agents dupliquent l'effet comme les autres architectures. Face à une table statique, Contract Net réduit les échecs, mais un répartiteur au moindre chargé, sans négociation, obtient les mêmes taux d'échec avec un meilleur débit dans un seul processus, et une capacité équivalente sur deux machines virtuelles. Sur ces machines, la politique d'attribution d'origine laisse la seconde inoccupée ; une attribution selon la charge porte la capacité à 1,25 fois la précédente, gain que la règle préenregistrée ne confirme pas, une tâche ayant échoué. Dans Contract Net, la mémoire de fiabilité ne réduit les échecs que lorsque l'agent préféré échoue presque toujours ; greffée sur un répartiteur centralisé, elle les réduit à tous les niveaux de défaillance simulés, ce qui attribue son effet à un compteur simple plutôt qu'à l'organisation en agents.
-
-En détection, les scores dépendent d'abord du protocole. Sur CICIDS2017, le F1 (F1-score, moyenne harmonique entre précision et rappel) d'un Random Forest passe de $0{,}9951$ en séparation aléatoire à $0{,}4374$ lorsque le test porte sur une journée et des attaques absentes de l'entraînement. Lorsqu'un scénario d'attaque est tenu à l'écart, aucun modèle ne dépasse en F1 la prédiction systématiquement positive : l'hypothèse selon laquelle un modèle léger bat la meilleure règle simple est réfutée sous son critère préenregistré. Les modèles classent pourtant mieux que le hasard, mais leur seuil ne se transfère pas à une attaque inconnue.
-
-Ces résultats valent pour un prototype de laboratoire : chaque source est analysée séparément, les flux réseau ne remplissent que deux à quatre des sept champs réseau du schéma, faute d'adresses dans les exports, et la corrélation n'est évaluée que sur des scénarios synthétiques. La contribution est méthodologique et d'ingénierie : une chaîne traçable et une méthode qui attribue chaque propriété au mécanisme qui la produit. Dans les conditions testées, ce mécanisme est le plus souvent une solution simple, que l'organisation en agents embarque sans la rendre nécessaire.
+Le prototype fonctionne, mais ses propriétés tiennent à des mécanismes simples. La reprise sans doublon provient du magasin d'idempotence ; un répartiteur au moindre chargé, sans négociation, obtient les mêmes taux d'échec que Contract Net avec un meilleur débit ; la mémoire de fiabilité produit aussi son effet dans un répartiteur centralisé. Le coût des agents reste d'environ 2~\% d'une inférence réelle, et le rattachement de chaque résultat à son unité d'origine n'est que partiel. En détection, le F1 (F1-score, moyenne harmonique entre précision et rappel) d'un Random Forest sur CICIDS2017 passe de $0{,}9951$ en séparation aléatoire à $0{,}4374$ sur des attaques absentes de l'entraînement ; lorsqu'un scénario est tenu à l'écart, aucun modèle ne dépasse la prédiction systématiquement positive, et l'hypothèse d'un modèle léger supérieur à la meilleure règle simple est réfutée sous son critère préenregistré. Aucun avantage mesuré n'est donc propre à l'organisation en agents. La contribution est méthodologique et d'ingénierie : une chaîne traçable et une méthode d'ablation. Ces résultats valent pour un prototype de laboratoire, où chaque source est analysée séparément et où la corrélation n'est évaluée que sur des scénarios synthétiques.
 
 \bigskip
 
@@ -301,15 +295,9 @@ automatique, reproductibilité.
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-This thesis designs and evaluates in a laboratory Ariel \logminer{}, a lightweight multi-agent architecture for analyzing system and network logs of different formats. Its agents declare capabilities, keep a state and allocate tasks through the Contract Net protocol. The question is whether the properties such an architecture appears to provide come from the agent organization, or from simpler mechanisms it embeds and that a centralized organization can reproduce. Each mechanism is confronted, on one or two hosts, with a simpler alternative; the control comparisons follow protocols versioned before their execution.
+Multi-agent architectures proposed to analyze system and network logs of heterogeneous formats are often credited with recovery, task allocation, adaptation and detection properties, without knowing whether these come from the agent organization or from simpler mechanisms that a centralized organization can reproduce. This thesis aims to design and evaluate in a laboratory Ariel \logminer{}, a lightweight multi-agent architecture whose agents allocate tasks through Contract Net, in order to attribute each property to the mechanism that produces it. Each mechanism is confronted, on one or two hosts, with a simpler alternative, under protocols versioned before their execution.
 
-The prototype works end to end. Its adapters read every tested format, its router rejects unknown sources at the cost of a few wrongful rejections, and every result can be traced to the log unit that produced it, although two preparation paths and the correlated incidents do not keep this link. After a controlled failure, no effect is duplicated, and the task is resumed when another agent can process it; the model update procedure replaces the active model only when a candidate meets the promotion rule. Measured inside a task, the cost of the agent organization is small: about $0.4$~ms, that is 2\,\% of a 20~ms inference; with three concurrent workers, however, the agents remain 6\,\% slower than the monolith, and this cost entirely dominates nearly empty microtasks.
-
-These properties, however, come from simple mechanisms. The absence of duplicates comes from the idempotency store: deprived of it, the agents duplicate the effect like the other architectures. Compared with a static table, Contract Net reduces failures, but a least-loaded dispatcher, without negotiation, reaches the same failure rates with higher throughput within a single process, and an equivalent capacity on two virtual machines. On these machines, the original allocation policy leaves the second one idle; load-aware allocation raises capacity to 1.25 times its previous value, a gain the preregistered rule does not confirm because one task failed. Within Contract Net, reliability memory reduces failures only when the preferred agent almost always fails; grafted onto a centralized dispatcher, it reduces them at every simulated failure level, which attributes its effect to a simple counter rather than to the agent organization.
-
-In detection, scores depend first on the protocol. On CICIDS2017, the F1 (F1 score, harmonic mean of precision and recall) of a Random Forest falls from $0.9951$ under a random split to $0.4374$ when the test covers a day and attacks absent from training. When an attack scenario is held out, no model exceeds the always-positive predictor in F1: the hypothesis that a lightweight model beats the best simple rule is refuted under its preregistered criterion. The models nonetheless rank better than chance, but their threshold does not transfer to an unseen attack.
-
-These results hold for a laboratory prototype: each source is analyzed separately, network flows fill only two to four of the seven network fields of the schema, since the exports carry no addresses, and correlation is evaluated only on synthetic scenarios. The contribution is methodological and in engineering: a traceable pipeline and a method that attributes each property to the mechanism producing it. Under the tested conditions, this mechanism is most often a simple solution, which the agent organization embeds without making it necessary.
+The prototype works, but its properties come from simple mechanisms. Recovery without duplicates comes from the idempotency store; a least-loaded dispatcher, without negotiation, reaches the same failure rates as Contract Net with higher throughput; reliability memory also produces its effect in a centralized dispatcher. The cost of the agents remains about 2\,\% of a real inference, and the link between each result and its source unit is only partial. In detection, the F1 (F1 score, harmonic mean of precision and recall) of a Random Forest on CICIDS2017 falls from $0.9951$ under a random split to $0.4374$ on attacks absent from training; when a scenario is held out, no model exceeds the always-positive predictor, and the hypothesis that a lightweight model beats the best simple rule is refuted under its preregistered criterion. No measured advantage is therefore specific to the agent organization. The contribution is methodological and in engineering: a traceable pipeline and an ablation method. These results hold for a laboratory prototype, in which each source is analyzed separately and correlation is evaluated only on synthetic scenarios.
 
 \bigskip
 
@@ -329,62 +317,32 @@ machine learning, reproducibility.
 
 Mémoire oyo ezali kolimbola mpe komeka na laboratoire Ariel \logminer{},
 architecture multi-agents ya pete mpo na kosala analyse ya ba journaux
-ya système mpe ya réseau oyo ezali na ba formats ndenge na ndenge. Ba
-agents ezali ba composants logiciels oyo elakisaka makoki na yango,
-ebombaka état mpe ekabolaka misala na nzela ya protocole Contract Net.
-Mosala oyo ezali kopesa algorithme ya sika te : ezali komeka nini
-organisation oyo ememaka mpe nini esengaka, na kokokanisa mécanisme moko
-na moko na solution moko ya pete koleka, na hôte moko to mibale.
+ya système mpe ya réseau oyo ezali na ba formats ndenge na ndenge ; ba
+agents na yango ekabolaka misala na nzela ya protocole Contract Net.
 Motuna ya monene ezali boye : makoki oyo architecture yango emonisaka
 ewuti na organisation ya ba agents (E1), to na ba mécanismes ya pete oyo
 yango esalelaka mpe organisation centralisée ekoki kozongela (E2) ?
+Mécanisme moko na moko ekokanisami na solution moko ya pete koleka, na
+hôte moko to mibale, na ba protocoles oyo ekomamaki liboso ya komeka.
 
-Ba scores etalelaka liboso protocole ya évaluation. Na CICIDS2017, F1
-(F1-score, moyenne harmonique entre précision et rappel) ya
-Random Forest ekiti uta $0{,}9951$ na séparation aléatoire kino
-$0{,}4374$ tango test esalemi na mokolo ya mitano (vendredi), nsima ya
-entraînement uta lundi kino jeudi ; na protocole oyo, modèle oyo eleki
-malamu, régression logistique, ekomi kaka $0{,}5566$. Na holdout corrigé
-par scénario, modèle moko te kati na mitano eleki prédiction tout
-positif na F1. Na yango, H4 eréfutami na critère préenregistré, atako ba
-modèles ekabolaka malamu koleka hasard (Matthews Correlation Coefficient,
-MCC ; Area Under the Precision--Recall Curve, PR-AUC) ; seuil na yango
-eleki te na attaque oyo emonanaki te na entraînement. Constat oyo ezongeli
-ba critiques oyo esilaki kobimisama.
+Prototype esalaka mobimba, kasi makoki na yango ewuti na ba mécanismes
+ya pete. Kozanga doublon nsima ya panne ewuti na magasin d'idempotence,
+kasi na ba agents te ; répartiteur ya moindre charge, kozanga
+négociation, ezwi ba taux d'échec kaka wana na Contract Net mpe débit ya
+malamu koleka ; mémoire ememi mpe gain na répartiteur centralisé.
+Surcoût ya ba agents ezali kaka soki 2~\% na inférence ya solo, mpe
+résultat moko na moko ezongaka na unité na yango kaka ndambo. Na
+CICIDS2017, F1 (F1-score, moyenne harmonique entre précision et rappel)
+ya Random Forest ekiti uta $0{,}9951$ na séparation aléatoire kino
+$0{,}4374$ na ba attaques oyo emonanaki te na entraînement ; na holdout
+par scénario, modèle moko te eleki prédiction tout positif, mpe H4
+eréfutami na critère préenregistré. Organisation ya ba agents ememi
+litomba moko te oyo emekami. Contribution ezali méthodologique mpe ya
+ingénierie : chaîne oyo ekoki kolandelama mpe ba comparaisons oyo
+ekabolaka effet ya mécanisme moko na moko. Ba résultats etali kaka
+prototype ya laboratoire : source moko na moko eanalyser séparément, mpe
+corrélation emekami kaka na ba scénarios synthétiques.
 
-Ba adaptateurs etangi ba formats nyonso oyo emekamaki, kasi ba flux réseau
-etondisi kaka ba champs mibale kino minei kati na sambo ya schéma commun. Source moko na moko
-eanalyser séparément : incident moko te ereconstitué na ba journaux ya
-système mpe ba flux réseau esika moko. Routeur eboyi ba fichiers inconnus
-nyonso oyo emekamaki, kasi eboyi mpe ba fichiers connus mosusu na
-libunga. Na ba corpus synthétiques oyo etongami na ba clés na ye moko,
-corrélateur esangisi ba anomalies na précision makasi kasi na rappel
-moke.
-
-Na ba microtâches, organisation ya ba agents ezali malembe koleka
-monolithe ; kasi na inférence ya solo (soki 20~ms), surcoût oyo emekami na kati
-ya tâche ezali kaka soki 2~\%, mpe soki 6~\% na ba workers misato oyo esalaka
-esika moko. Kozanga doublon nsima ya panne ewuti na magasin d'idempotence,
-kasi na ba agents te. Contract Net ekitisi ba échecs liboso ya table
-statique, mpe litomba yango ezongeli na ba graines mosusu ; kasi
-répartiteur ya moindre charge, kozanga négociation, ezwi ba taux d'échec
-kaka wana mpe débit ya malamu koleka na processus moko, mpe capacité kaka
-wana na ba machines virtuelles mibale. Na ba machines yango, politique ya
-kala etikaka oyo ya mibale kozanga mosala ; soki misala ekabolami na kotala
-charge, capacité emati 25~\%, kasi critère préenregistré endimisi yango te.
-Na Contract Net, mémoire ememi gain kaka na probabilité d'échec ya
-$0{,}9$ ; na répartiteur centralisé, ememi gain na ba niveaux nyonso.
-
-Exigence ya reprise esatisfer, kasi tâche ezongelami kaka soki agent mosusu
-ayebi kosala yango ; exigence ya lecture esatisfer kaka ndambo : résultat
-moko na moko ezongaka na unité na yango, kasi ba voies mibale ya préparation
-mpe ba incidents ebombaka lien yango te ; cycle ya gouvernance everifier kaka na jeu moko. Hypothèse ya
-Contract Net eréfutami na processus moko, H4 na critère préenregistré ; effet
-ya mémoire endimisami na Contract Net kaka na condition moko, mpe routage spécialisé etikali kozanga eyano. Contribution ezali
-méthodologique mpe ya ingénierie : chaîne locale oyo ekoki kolandelama
-mpe ba comparaisons oyo ekabolaka effet ya mécanisme moko na moko mpe
-emonisaka ete, na ba conditions oyo emekamaki, solution ya pete ekoki
-mingi mingi.
 
 \bigskip
 
