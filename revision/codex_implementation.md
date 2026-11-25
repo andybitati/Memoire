@@ -117,3 +117,10 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Reprise Claude (2026-11-25, Codex arrêté par sa limite de débit avant le commit) :** relecture du diff ; libellés harmonisés (« Partiellement atteint » pour OS1 et OS4) ; OS1 précisé « (rattachement R1 partiel) » ; OS5 précisé « avec un résultat défavorable (H4 réfutée sous son critère préenregistré) », suivi d'une phrase qui distingue objectif atteint et hypothèse soutenue ; colonnes étroites du tableau 1 alignées à gauche (espaces de justification supprimés). Recompilation : 144 pages, 0 référence/citation indéfinie, seul l'Overfull préexistant de 2,71 pt ; page PDF 27 contrôlée en image.
 - **Commit :** `T-05 : relier objectifs, questions et preuves`.
 
+
+## T-08b — Fidélité de la citation ajoutée en T-08 (Claude)
+
+- **Statut :** `VERIFIED` (implémenté par Claude, revue scientifique faite).
+- **Problème :** T-08 écrivait « Des architectures multi-agents récentes fixent les rôles... » en ne citant qu'un seul travail (`hmimou2025multiagent`) : pluriel non soutenu.
+- **Correction :** `chapitre1_introduction.tex` l. 33 : « Une architecture multi-agents récente fixe les rôles de ses agents à la conception, sans comparer sa politique d'allocation à une alternative \cite{hmimou2025multiagent}. » Caractérisation identique au tableau 5 (« Rôles fixés à la conception ; aucune comparaison de la politique d'allocation »).
+- **Compilation :** voir T-05 (même cycle, 144 pages, sans référence indéfinie).
