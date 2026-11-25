@@ -87,5 +87,17 @@ Branche de travail : `codex-revision-v2-implementation-20261125`, créée depuis
 - **Contrôle PDF :** page PDF 24 (page imprimée 3) inspectée textuellement et visuellement ; les deux renvois à la section 2.7 et le renvoi au chapitre 1 sont résolus, la phrase est lisible et sans débordement.
 - **Artefacts :** `build/main.pdf` et `build/main.log` locaux ; rendu temporaire supprimé.
 - **Problèmes non résolus :** aucun pour T-07.
-- **Commit prévu :** `T-07 : définir le caractère léger de l'architecture`.
+- **Commit :** `bcde9f8` — `T-07 : définir le caractère léger de l'architecture`.
+
+## T-08 — Transitions et ancrage de la problématique
+
+- **Statut Codex :** `VERIFIED`.
+- **Fichier modifié :** `ARIEL_LOGMINER_MEMOIRE_FINAL/chapters/chapitre1_introduction.tex`.
+- **Diff :** quatre phrases ajoutées ou modifiées au total : transition vers le positionnement ; ajout de `le2022logbased` à la phrase sur la fragilité des scores ; phrase sur les rôles multi-agents fixés ; transition des QR/hypothèses vers les objectifs.
+- **Preuves de caractérisation :** Le et Zhang sont déjà décrits à `chapitre2_etat_art.tex:100` comme montrant l'effet de la sélection aléatoire ou chronologique sur le F1 ; Hmimou et al. sont déjà décrits à `chapitre2_etat_art.tex:141` et `:225-227` comme une architecture à rôles fixés sans comparaison de politique d'allocation.
+- **Préservation :** aucune nouvelle entrée bibliographique, aucune autre transition, aucun résultat ou statut scientifique modifié.
+- **Compilation :** cycle complet réussi ; PDF 143 pages, 4 982 296 octets. Aucune référence/citation indéfinie ni demande de relance ; seul l'Overfull préexistant de 2,71071 pt subsiste.
+- **Contrôle PDF :** pages PDF 23, 24 et 28 inspectées visuellement ; citations, transitions et objectifs sont lisibles sans débordement.
+- **Problèmes non résolus :** aucun pour T-08.
+- **Commit prévu :** `T-08 : relier la problématique au positionnement et aux objectifs`.
 

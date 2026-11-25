@@ -28,9 +28,9 @@ C'est dans cette perspective qu'a été développé \textit{Ariel Logminer}, un 
 
 Plusieurs difficultés de l'analyse de journaux ne peuvent pas être traitées séparément. La première tient à la représentation des données : structurés, semi-structurés ou textuels, les journaux exigent pour certains un parsing préalable, et appliquer le même pipeline à toutes les sources conduirait soit à perdre de l'information, soit à multiplier les traitements spécifiques. Cette diversité se prolonge dans la détection : un modèle construit sur des flux réseau ne s'applique pas tel quel à des messages Linux, si bien que le traitement doit rester compatible avec la famille de journaux analysée.
 
-La généralisation est plus délicate encore. Un score obtenu sur une partition aléatoire peut être très différent de celui observé lorsque le test porte sur des données absentes de l'entraînement, et le transfert vers des réseaux opérationnels de résultats obtenus en environnement contrôlé est notoirement fragile \cite{sommer2010outside}. Un score ne s'interprète donc qu'avec le protocole qui l'a produit.
+La généralisation est plus délicate encore. Un score obtenu sur une partition aléatoire peut être très différent de celui observé lorsque le test porte sur des données absentes de l'entraînement, et le transfert vers des réseaux opérationnels de résultats obtenus en environnement contrôlé est notoirement fragile \cite{sommer2010outside,le2022logbased}. Un score ne s'interprète donc qu'avec le protocole qui l'a produit.
 
-L'organisation logicielle intervient ensuite. Séparer la chaîne en composants spécialisés facilite le remplacement d'un traitement, l'identification d'une décision et la reprise d'une tâche, mais introduit un coût d'orchestration qu'il faut mesurer. Une architecture multi-agents va plus loin : elle confie l'attribution des tâches à une négociation entre agents, la reprise à des agents qui conservent leur état, l'adaptation à une mémoire de leurs succès et de leurs échecs. Ces propriétés sont souvent attribuées à l'organisation en agents elle-même. Or chacune repose sur un mécanisme plus simple qu'une organisation centralisée peut aussi embarquer : un magasin d'idempotence, la connaissance de la charge, un compteur de fiabilité ou une règle de décision. Tant que ces deux explications ne sont pas départagées, l'apport d'une architecture multi-agents à l'analyse de journaux reste une affirmation, non une connaissance.
+L'organisation logicielle intervient ensuite. Séparer la chaîne en composants spécialisés facilite le remplacement d'un traitement, l'identification d'une décision et la reprise d'une tâche, mais introduit un coût d'orchestration qu'il faut mesurer. Une architecture multi-agents va plus loin : elle confie l'attribution des tâches à une négociation entre agents, la reprise à des agents qui conservent leur état, l'adaptation à une mémoire de leurs succès et de leurs échecs. Des architectures multi-agents récentes fixent les rôles à la conception sans comparer leur politique d'allocation \cite{hmimou2025multiagent}. Ces propriétés sont souvent attribuées à l'organisation en agents elle-même. Or chacune repose sur un mécanisme plus simple qu'une organisation centralisée peut aussi embarquer : un magasin d'idempotence, la connaissance de la charge, un compteur de fiabilité ou une règle de décision. Tant que ces deux explications ne sont pas départagées, l'apport d'une architecture multi-agents à l'analyse de journaux reste une affirmation, non une connaissance.
 
 La vérifiabilité est enfin une exigence transversale : données, paramètres, partitions, versions des dépendances et résultats doivent être documentés pour qu'une expérience puisse être comprise et, dans une mesure raisonnable, reproduite.
 
@@ -38,6 +38,8 @@ La vérifiabilité est enfin une exigence transversale : données, paramètres, 
 \section*{Positionnement et définition opérationnelle des termes}
 
 \addcontentsline{toc}{section}{Positionnement et définition opérationnelle des termes}
+
+Les termes du titre doivent être fixés avant de formuler la question qui les met en jeu.
 
 Le titre qualifie l'architecture de \textit{multi-agents} et de \textit{légère}, et les journaux d'\textit{hétérogènes}. Ces termes couvrent des réalités très différentes ; leur sens est fixé ici dans le cadre exact du travail.
 
@@ -132,6 +134,8 @@ Ces énoncés n'ont pas tous la même origine. \textbf{H3 et H4 appartiennent au
 \section*{Objectifs}
 
 \addcontentsline{toc}{section}{Objectifs}
+
+Les objectifs traduisent les questions et hypothèses précédentes en résultats de conception et d'évaluation attendus.
 
 L'\textbf{objectif général} est de concevoir, implémenter et évaluer un prototype modulaire, Ariel Logminer, destiné à la détection d'anomalies candidates dans des journaux système et réseau de formats hétérogènes, et d'attribuer chacune de ses propriétés au mécanisme qui la produit. Il se décline en cinq objectifs spécifiques, alignés sur les questions de recherche :
 \begin{enumerate}

@@ -1,5 +1,9 @@
 # HANDOFF — Révision finale du mémoire Ariel Logminer
 
+## Entrée du 2026-11-25 — T-08 V2 TERMINÉE par Codex
+
+Sur `codex-revision-v2-implementation-20261125`, T-08 est `VERIFIED` : quatre phrases ajoutées ou modifiées, avec transitions vers le positionnement et les objectifs, citation de Le et Zhang pour la sensibilité au protocole et de Hmimou et al. pour les rôles fixés sans comparaison de l'allocation. Les caractérisations existaient déjà dans l'état de l'art (`chapitre2_etat_art.tex:100`, `:141`, `:225-227`). Cycle complet réussi : PDF 143 pages (4 982 296 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant. Pages PDF 23, 24 et 28 contrôlées visuellement. Prochaine tâche : T-05.
+
 ## Entrée du 2026-11-25 — T-07 V2 TERMINÉE par Codex
 
 Sur `codex-revision-v2-implementation-20261125`, T-07 est `VERIFIED`. Une phrase de 43 mots définit « légère » par l'exécution locale sans grappe, l'emploi de modèles d'apprentissage classiques plutôt que profonds et un transport distribué reposant sur un Redis unique, avec renvois résolus à `sec:erreurs-topologies` et `chap:etat-art`. Elle précise que le terme ne signifie pas « rapide » et n'ajoute aucune valeur ni revendication de performance. Cycle complet réussi : PDF 143 pages (4 981 531 octets), aucune référence/citation indéfinie, aucune relance, seul l'Overfull préexistant de 2,71071 pt. Page PDF 24 contrôlée visuellement. Prochaine tâche : T-08.
